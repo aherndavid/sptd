@@ -44,6 +44,13 @@
     <!-- Mobile Device Container -->
     <div class="relative w-full max-w-lg h-full bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
 
+        <!-- Wallpaper: a collection car or the spotter's own photo, in orange monotone, behind everything -->
+        <div id="wallpaper" class="hidden absolute inset-0 z-0 pointer-events-none overflow-hidden" style="isolation:isolate">
+            <img id="wallpaper-img" alt="" class="absolute inset-0 w-full h-full" style="filter:grayscale(1) contrast(1.15) brightness(.85)">
+            <div class="absolute inset-0" style="background:#FF6A13;mix-blend-mode:color"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75"></div>
+        </div>
+
         <!-- Version label -->
         
         <!-- LOGIN VIEW -->
@@ -121,7 +128,7 @@
         </header>
 
         <!-- CONTENT AREA -->
-        <main id="main-content" class="flex-1 overflow-y-auto hide-scrollbar pb-28 relative">
+        <main id="main-content" class="flex-1 overflow-y-auto hide-scrollbar pb-28 relative z-10">
 
             <!-- FEED -->
             <section id="view-feed" class="view flex flex-col gap-5 p-4">
@@ -279,6 +286,13 @@
                     <div id="my-spots" class="grid grid-cols-2 gap-3"></div>
                 </div>
 
+                <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5">
+                    <h3 class="font-display uppercase text-2xl tracking-wide">Wallpaper</h3>
+                    <p class="text-sm text-slate-300 mt-1 mb-4">Pick a car for behind the app, or use your own photo. It's saved on this phone.</p>
+                    <div id="wall-grid" class="grid grid-cols-3 gap-3"></div>
+                    <input id="in-wall" type="file" accept="image/*" class="sr-only">
+                </div>
+
                 <div class="flex flex-col gap-3">
                     <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center gap-2 bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl text-lg font-bold py-4"><i class="ph-fill ph-sliders-horizontal"></i> Admin panel</a>
                     <a href="#rules" class="w-full flex items-center justify-center gap-2 bg-slate-800 border-2 border-slate-600 rounded-xl py-4 text-lg font-bold text-white"><i class="ph-fill ph-list-checks text-xl text-neon-blue"></i> Spotting rules</a>
@@ -428,7 +442,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.6.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.7.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -842,6 +856,66 @@
             toast('Saved: @' + name);
             loadProfileView();
         });
+
+        // ---------- Wallpaper (saved on this device only) ----------
+        const WALL_KEY = 'sptd.wallpaper';
+        const WALL_PICKS = [
+            'ferrari-f40-red',
+            'lamborghini-countach-lp500-s-1983-white',
+            'bugatti-chiron-pur-sport-dark-purple',
+            'porsche-911-gt3-rs-weissach-package-steel-grey-la7t',
+            'aston-martin-db5-mid-grey',
+            'lamborghini-huracan-performante-coupe-2018-nero-noctis',
+        ];
+        function getWall() { try { return JSON.parse(localStorage.getItem(WALL_KEY)) || null; } catch (e) { return null; } }
+        function setWall(w) {
+            try { w ? localStorage.setItem(WALL_KEY, JSON.stringify(w)) : localStorage.removeItem(WALL_KEY); }
+            catch (e) { toast('Couldn\'t save that wallpaper on this phone', true); }
+            applyWall(); renderWallGrid();
+        }
+        function applyWall() {
+            const w = getWall(), img = $('wallpaper-img');
+            const c = w?.type === 'car' && catBySlug.get(w.slug);
+            const src = c ? imageUrl(c) : (w?.type === 'own' ? w.data : '');
+            if (!src) { $('wallpaper').classList.add('hidden'); img.removeAttribute('src'); return; }
+            img.src = src;
+            // collection pictures are cut-out cars, so show the whole car; your own photo fills the screen
+            img.className = 'absolute inset-0 w-full h-full ' + (c ? 'object-contain object-center scale-[1.6]' : 'object-cover');
+            $('wallpaper').classList.remove('hidden');
+        }
+        function renderWallGrid() {
+            const w = getWall();
+            const ring = (on) => on ? 'border-neon-blue ring-2 ring-neon-blue' : 'border-slate-600';
+            const tile = 'relative aspect-square rounded-xl border-2 overflow-hidden flex flex-col items-center justify-center text-sm font-bold active:scale-95 transition-transform';
+            const cars = WALL_PICKS.map((slug) => catBySlug.get(slug)).filter(Boolean);
+            $('wall-grid').innerHTML =
+                `<button type="button" data-wall="none" class="${tile} bg-slate-900 ${ring(!w)}"><i class="ph ph-prohibit text-3xl text-slate-400"></i><span class="mt-1">None</span></button>` +
+                cars.map((c) => `<button type="button" data-wall="car" data-slug="${esc(c.slug)}" aria-label="${esc(c.name)}" class="${tile} bg-slate-900 ${ring(w?.type === 'car' && w.slug === c.slug)}">
+                    <img src="${esc(thumbUrl(c))}" alt="" loading="lazy" class="w-full h-full object-contain" style="filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-12deg)">
+                    <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[11px] leading-tight py-1 px-1 text-center truncate">${esc(c.model)}</span></button>`).join('') +
+                `<button type="button" data-wall="own" class="${tile} ${w?.type === 'own' ? 'bg-slate-900 ' + ring(true) : 'bg-neon-blue/15 border-dashed border-neon-blue text-neon-blue'}">
+                    ${w?.type === 'own' ? `<img src="${w.data}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70"><span class="relative bg-black/70 rounded px-2 py-0.5">Change</span>` : '<i class="ph-fill ph-image text-3xl"></i><span class="mt-1">Your photo</span>'}</button>`;
+        }
+        $('wall-grid').addEventListener('click', (e) => {
+            const b = e.target.closest('[data-wall]'); if (!b) return;
+            if (b.dataset.wall === 'none') setWall(null);
+            else if (b.dataset.wall === 'car') setWall({ type: 'car', slug: b.dataset.slug });
+            else $('in-wall').click();
+        });
+        $('in-wall').addEventListener('change', async (e) => {
+            const f = e.target.files[0]; e.target.value = '';
+            if (!f) return;
+            try {
+                const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+                const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                setWall({ type: 'own', data: c.toDataURL('image/jpeg', 0.72) });
+            } catch (err) { toast('Couldn\'t use that photo', true); }
+        });
+        applyWall();
+        catalogueReady.then(() => { applyWall(); renderWallGrid(); });
 
         // ---------- Profile photo (optional; the initial shows without one) ----------
         function renderAvatar(url) {

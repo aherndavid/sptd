@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.6.0)
+Last updated: 18 Dec 2026 (v1.7.0)
 
 ## David to do
 
@@ -24,7 +24,7 @@ Last updated: 18 Dec 2026 (v1.6.0)
 
 ## Ideas / later
 
-- Wallpaper option (asked 18 Dec): pick from a selection of cars in the collection, or upload your own. Still to confirm where it shows
+- Wallpaper: save it to the spotter's account so it follows them to other devices (it's per phone for now)
 - Restyle the car and spot detail pages to match (Feed, Top and Me done in v1.6.0)
 - Automatic number plate detection in photos (would need a plate-recognition model; for now the blur box starts where plates usually are)
 - Cars that people type in themselves have no collection image or fact sheet, so maybe add them to the collection once approved
@@ -32,6 +32,7 @@ Last updated: 18 Dec 2026 (v1.6.0)
 
 ## Done
 
+- **v1.7.0** (18 Dec 2026): wallpaper behind the whole app in orange monotone. Pick from 6 collection cars or your own photo (Me page; saved on the phone)
 - **v1.6.0** (18 Dec 2026): Feed, Top and Me restyled to match Spot a car: big chunky headings, thicker boxes, bigger text
 - **v1.5.3** (18 Dec 2026): bigger bottom menu icons and labels, bigger camera button
 - **v1.5.2** (18 Dec 2026): small browser-tab icons now just the car in the lens, no lettering (it turned to mush that small)

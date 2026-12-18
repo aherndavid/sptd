@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.10.1)
+Last updated: 18 Dec 2026 (v1.10.2)
 
 ## David to do
 
@@ -15,6 +15,7 @@ Last updated: 18 Dec 2026 (v1.10.1)
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
   - `npm run log -- "1.4.0" "Spotting" "Chunkier spot screen, slanted logo, drag-to-blur boxes and profile photos"`
   - `npm run log -- "1.5.0" "Spotting" "Type a number plate and the app finds the car"`
+  - `npm run log -- "1.10.2" "Site" "Top bar no longer gets cut off after typing on the spot form"`
 - [ ] **Test profile photos** on your phone (the SQL was run on 18 Dec)
 - [ ] **Re-send the two screenshots** of the screens you wanted restyled. They never arrived on 18 Dec, so only the Spot a car screen got the chunkier text and boxes.
 
@@ -32,6 +33,7 @@ Last updated: 18 Dec 2026 (v1.10.1)
 
 ## Done
 
+- **v1.10.2** (18 Dec 2026): the top bar (logo and buttons) no longer gets cut off. The page was left pushed up after the phone keyboard closed; it now snaps back, and the bar leaves room for the notch
 - **v1.10.1** (18 Dec 2026): wallpaper cars show the whole front corner (nose to front wheel), with a blurred copy of the photo filling above and below
 - **v1.10.0** (18 Dec 2026): wallpapers zoom in on the front corner of each car so they fit a portrait phone; your own photo opens a framer (pinch and drag to frame the front corner)
 - **v1.9.0** (18 Dec 2026): follow other spotters (spotter pages at #u/name, Follow buttons, Following tab on the Feed, find spotters on Top); Latest spot pop-up once for each new approved spot. Database: `20261219_sptd_follows.sql` (already run)

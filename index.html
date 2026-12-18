@@ -111,7 +111,7 @@
 
 
         <!-- MAIN APP HEADER -->
-        <header id="main-header" class="pt-12 pb-3 px-5 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
+        <header id="main-header" class="safe-top pb-3 px-5 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
             <a href="#feed" class="flex items-baseline gap-2" aria-label="SPTD home"><span class="font-display text-4xl leading-none text-white inline-block -skew-x-12">SPTD</span><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <div class="flex items-center gap-2">
                 <a id="hdr-admin" href="#admin" aria-label="Admin panel" class="hidden items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-neon-pink">
@@ -538,7 +538,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.10.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.10.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -618,6 +618,12 @@
         const needsSignIn = new Set(['spot', 'profile', 'review', 'sent', 'admin']);
         const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile', user: 'top' };
 
+        // iOS can leave the whole page pushed up after the keyboard closes, which cuts off the header. Put it back.
+        function resetPageScroll() { if (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) { window.scrollTo(0, 0); document.body.scrollTop = 0; } }
+        document.addEventListener('focusout', () => setTimeout(resetPageScroll, 100));
+        window.addEventListener('scroll', () => { if (!document.activeElement || !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) resetPageScroll(); }, { passive: true });
+        if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (window.visualViewport.height >= window.innerHeight - 1) resetPageScroll(); });
+
         function route() {
             const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
             let [name, arg] = hash.split('/');
@@ -628,6 +634,7 @@
             if ((name === 'review' || name === 'admin') && !isAdmin) name = 'feed';
             showView(name);
             $('main-content').scrollTop = 0;
+            resetPageScroll();
             if (name === 'feed') loadFeed(true);
             else if (name === 'top') loadTop();
             else if (name === 'profile') loadProfileView();

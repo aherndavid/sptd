@@ -125,16 +125,16 @@
 
             <!-- FEED -->
             <section id="view-feed" class="view flex flex-col gap-5 p-4">
-                <div class="flex items-center justify-between">
-                    <h1 class="text-3xl font-black">Latest spots</h1>
-                    <a href="#rules" class="text-xs text-slate-400 underline">Spotting rules</a>
+                <div>
+                    <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Latest spots</h1>
+                    <p class="text-base text-slate-300 mt-2">The best cars on UK streets. <a href="#rules" class="text-neon-blue font-bold">Spotting rules</a></p>
                 </div>
                 <div id="feed-list" class="flex flex-col gap-5"></div>
-                <button id="feed-more" type="button" class="hidden w-full py-3 rounded-xl bg-slate-800 text-slate-300 font-semibold">Load more</button>
+                <button id="feed-more" type="button" class="hidden w-full py-4 rounded-xl bg-slate-800 rounded-2xl border-2 border-slate-600 text-white text-lg font-bold active:scale-95 transition-transform">Load more</button>
                 <div id="feed-empty" class="hidden text-center text-slate-400 py-16 px-6">
                     <i class="ph ph-binoculars text-5xl text-neon-blue mb-3"></i>
-                    <p class="font-bold text-white mb-1">No spots yet</p>
-                    <p class="text-sm">Be the first. Tap the camera, snap something special.</p>
+                    <p class="font-display uppercase text-2xl tracking-wide text-white mb-1">No spots yet</p>
+                    <p class="text-base">Be the first. Tap the camera, snap something special.</p>
                 </div>
             </section>
 
@@ -237,14 +237,16 @@
 
             <!-- LEADERBOARD -->
             <section id="view-top" class="view hidden flex-col gap-4 p-4">
-                <h1 class="text-3xl font-black">Top spotters</h1>
-                <p class="text-sm text-slate-400 -mt-3">10 points for every approved spot. 50 extra for the first ever spot of a car.</p>
-                <ol id="top-list" class="flex flex-col gap-2"></ol>
+                <div>
+                    <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Top spotters</h1>
+                    <p class="text-base text-slate-300 mt-2"><span class="text-neon-green font-bold">10 points</span> for every approved spot. <span class="text-neon-green font-bold">50 extra</span> for the first ever spot of a car.</p>
+                </div>
+                <ol id="top-list" class="flex flex-col gap-3"></ol>
             </section>
 
             <!-- PROFILE -->
             <section id="view-profile" class="view hidden flex-col gap-6 p-5">
-                <div class="flex flex-col items-center pt-2 pb-5 border-b border-slate-800">
+                <div class="flex flex-col items-center pt-2">
                     <label class="relative w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-neon-blue to-neon-green mb-3 cursor-pointer active:scale-95 transition-transform" aria-label="Change profile photo">
                         <div id="profile-initial" class="w-full h-full rounded-full border-4 border-slate-900 bg-slate-800 flex items-center justify-center font-display text-5xl overflow-hidden">?</div>
                         <img id="profile-avatar" alt="" class="hidden absolute inset-1 w-[calc(100%-0.5rem)] h-[calc(100%-0.5rem)] rounded-full border-4 border-slate-900 object-cover">
@@ -252,37 +254,36 @@
                         <input id="in-avatar" type="file" accept="image/*" class="sr-only">
                     </label>
                     <button id="btn-avatar-remove" type="button" class="hidden -mt-1 mb-2 text-sm text-slate-400 font-semibold underline">Remove photo</button>
-                    <h2 id="profile-name" class="text-2xl font-bold">@spotter</h2>
-                    <p id="profile-email" class="text-slate-400 text-sm mb-4"></p>
-                    <div class="flex gap-8 justify-center text-center">
-                        <div><div id="profile-spots" class="text-2xl font-black">0</div><div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Spots</div></div>
-                        <div class="w-px bg-slate-800"></div>
-                        <div><div id="profile-points" class="text-2xl font-black text-neon-green">0</div><div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Points</div></div>
+                    <h2 id="profile-name" class="font-display text-4xl leading-none tracking-wide">@spotter</h2>
+                    <p id="profile-email" class="text-slate-400 text-base mt-2 mb-5"></p>
+                    <div class="grid grid-cols-2 gap-3 w-full text-center">
+                        <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-spots" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Spots</div></div>
+                        <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-points" class="font-display text-5xl leading-none text-neon-green">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Points</div></div>
                     </div>
                 </div>
 
                 <!-- Username -->
-                <form id="username-form" class="hidden flex-col gap-2 bg-slate-800 rounded-2xl p-4 border border-neon-blue/40">
-                    <label for="username" class="font-bold">Pick your spotter name</label>
-                    <p class="text-xs text-slate-400 -mt-1">Shown on your spots and the leaderboard. Letters, numbers and _ (3 to 20).</p>
+                <form id="username-form" class="hidden flex-col gap-3 bg-slate-800 rounded-2xl p-5 border-2 border-neon-blue">
+                    <label for="username" class="font-display uppercase text-2xl tracking-wide">Pick your spotter name</label>
+                    <p class="text-sm text-slate-300 -mt-1">Shown on your spots and the leaderboard. Letters, numbers and _ (3 to 20).</p>
                     <div class="flex gap-2">
-                        <span class="flex items-center text-slate-400">@</span>
-                        <input id="username" type="text" autocomplete="off" autocapitalize="none" maxlength="20" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue">
-                        <button type="submit" class="bg-neon-blue text-slate-900 font-bold rounded-xl px-4">Save</button>
+                        <span class="flex items-center text-slate-300 text-xl font-bold">@</span>
+                        <input id="username" type="text" autocomplete="off" autocapitalize="none" maxlength="20" class="flex-1 min-w-0 bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
+                        <button type="submit" class="bg-neon-blue text-black font-display uppercase text-xl rounded-xl px-5">Save</button>
                     </div>
                     <p id="username-error" class="hidden text-sm text-red-400" role="alert"></p>
                 </form>
 
-                <div>
-                    <h3 class="text-lg font-bold mb-3">My spots</h3>
+                <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5">
+                    <h3 class="font-display uppercase text-2xl tracking-wide mb-4">My spots</h3>
                     <div id="my-spots" class="grid grid-cols-2 gap-3"></div>
                 </div>
 
-                <div class="pt-4 border-t border-slate-800 flex flex-col gap-1">
-                    <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center gap-2 bg-neon-pink/15 text-neon-pink border border-neon-pink/40 rounded-xl font-bold py-3 mb-2"><i class="ph-fill ph-sliders-horizontal"></i> Admin panel</a>
-                    <a href="#rules" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-white py-3"><i class="ph ph-list-checks"></i> Spotting rules</a>
-                    <button type="button" id="btn-rename" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-white py-3"><i class="ph ph-pencil-simple"></i> Change spotter name</button>
-                    <button type="button" onclick="logout()" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-red-400 py-3"><i class="ph ph-sign-out"></i> Log out</button>
+                <div class="flex flex-col gap-3">
+                    <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center gap-2 bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl text-lg font-bold py-4"><i class="ph-fill ph-sliders-horizontal"></i> Admin panel</a>
+                    <a href="#rules" class="w-full flex items-center justify-center gap-2 bg-slate-800 border-2 border-slate-600 rounded-xl py-4 text-lg font-bold text-white"><i class="ph-fill ph-list-checks text-xl text-neon-blue"></i> Spotting rules</a>
+                    <button type="button" id="btn-rename" class="w-full flex items-center justify-center gap-2 bg-slate-800 border-2 border-slate-600 rounded-xl py-4 text-lg font-bold text-white"><i class="ph-fill ph-pencil-simple text-xl text-neon-blue"></i> Change spotter name</button>
+                    <button type="button" onclick="logout()" class="w-full flex items-center justify-center gap-2 border-2 border-red-500/60 text-red-400 rounded-xl py-4 text-lg font-bold"><i class="ph-fill ph-sign-out text-xl"></i> Log out</button>
                     <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
                 </div>
             </section>
@@ -427,7 +428,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.5.3',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.6.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -655,24 +656,24 @@
             const n = carName(s);
             const by = s.username ? '@' + s.username : 'a spotter';
             return `
-            <article class="bg-slate-800 rounded-3xl overflow-hidden shadow-lg border border-slate-700/50">
+            <article class="bg-slate-800 rounded-2xl border-2 border-slate-600 overflow-hidden shadow-lg">
                 <a href="#s/${s.id}" class="block relative aspect-[4/3] w-full bg-slate-700">
                     <img src="${esc(url)}" alt="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}" loading="lazy" class="w-full h-full object-cover">
                     <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/10">
-                        <i class="ph-fill ph-map-pin text-neon-blue text-sm"></i><span class="text-xs font-medium">${esc(s.area)}</span>
+                        <i class="ph-fill ph-map-pin text-neon-blue"></i><span class="text-sm font-bold">${esc(s.area)}</span>
                     </div>
-                    ${s.first_spot ? '<div class="absolute top-3 right-3 bg-neon-green text-black px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wide">First spot</div>' : ''}
+                    ${s.first_spot ? '<div class="absolute top-3 right-3 bg-neon-green text-black px-3 py-1 rounded-lg font-display text-base uppercase tracking-wide">First spot</div>' : ''}
                     ${s.photos.length > 1 ? `<div class="absolute bottom-3 right-3 bg-black/60 px-2 py-0.5 rounded-full text-xs"><i class="ph ph-images"></i> ${s.photos.length}</div>` : ''}
                 </a>
-                <div class="p-4">
+                <div class="p-5">
                     <a href="#car/${encodeURIComponent(s.car_key)}" class="block">
-                        <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">${esc(n.make)}</p>
-                        <h3 class="text-xl font-bold leading-tight">${esc(n.model)}</h3>
+                        <p class="text-neon-blue text-sm font-bold uppercase tracking-wider">${esc(n.make)}</p>
+                        <h3 class="font-display uppercase text-3xl leading-none tracking-wide mt-1">${esc(n.model)}</h3>
                     </a>
-                    ${s.caption ? `<p class="text-sm text-slate-300 mt-2 line-clamp-2">${esc(s.caption)}</p>` : ''}
-                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-700/50 text-xs text-slate-400">
+                    ${s.caption ? `<p class="text-base text-slate-300 mt-3 line-clamp-2">${esc(s.caption)}</p>` : ''}
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t-2 border-slate-700 text-sm text-slate-300">
                         <span>${esc(by)} · ${timeAgo(s.reviewed_at || s.created_at)}</span>
-                        <button type="button" class="share-btn flex items-center gap-1 text-white font-semibold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}"><i class="ph ph-share-network text-lg"></i> Share</button>
+                        <button type="button" class="share-btn flex items-center gap-1 text-white font-semibold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}"><i class="ph-fill ph-share-network text-xl"></i> Share</button>
                     </div>
                 </div>
             </article>`;
@@ -780,14 +781,16 @@
         // ---------- Leaderboard ----------
         async function loadTop() {
             const { data } = await sb.from('sptd_profiles').select('user_id, username, points, spots').gt('points', 0).order('points', { ascending: false }).limit(50);
-            const medal = ['text-yellow-300', 'text-slate-300', 'text-orange-400'];
+            const medal = ['bg-yellow-400 text-black', 'bg-slate-300 text-black', 'bg-orange-400 text-black'];
             $('top-list').innerHTML = (data || []).map((p, i) => `
-                <li class="flex items-center gap-3 bg-slate-800 rounded-2xl px-4 py-3 border ${user && p.user_id === user.id ? 'border-neon-blue' : 'border-slate-700/50'}">
-                    <span class="w-7 text-center font-black ${medal[i] || 'text-slate-500'}">${i + 1}</span>
-                    <span class="flex-1 font-bold truncate">@${esc(p.username || 'spotter')}</span>
-                    <span class="text-xs text-slate-400">${p.spots} spots</span>
-                    <span class="font-black text-neon-green w-16 text-right">${p.points.toLocaleString('en-GB')}</span>
-                </li>`).join('') || '<li class="text-center text-slate-400 py-8">No points yet. Get spotting.</li>';
+                <li class="flex items-center gap-4 bg-slate-800 rounded-2xl px-4 py-4 border-2 ${user && p.user_id === user.id ? 'border-neon-blue' : 'border-slate-600'}">
+                    <span class="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center font-display text-2xl ${i < 3 ? medal[i] : 'bg-slate-900 text-slate-400'}">${i + 1}</span>
+                    <span class="flex-1 min-w-0">
+                        <span class="block text-lg font-bold truncate">@${esc(p.username || 'spotter')}</span>
+                        <span class="block text-sm text-slate-400">${p.spots} ${p.spots === 1 ? 'spot' : 'spots'}</span>
+                    </span>
+                    <span class="text-right"><span class="block font-display text-3xl leading-none text-neon-green">${p.points.toLocaleString('en-GB')}</span><span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">pts</span></span>
+                </li>`).join('') || '<li class="text-center text-slate-300 text-base py-10">No points yet. Get spotting.</li>';
         }
 
         // ---------- Profile ----------
@@ -812,13 +815,13 @@
                 const n = carName(s);
                 const [label, cls] = badge[s.status];
                 const inner = `<img src="${esc(urls[i])}" alt="" loading="lazy" class="w-full aspect-square object-cover">
-                    <span class="absolute top-2 left-2 ${cls} text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">${label}${s.points_awarded ? ' +' + s.points_awarded : ''}</span>
-                    <span class="block p-2 text-sm font-bold truncate">${esc(n.make + ' ' + n.model)}</span>
+                    <span class="absolute top-2 left-2 ${cls} text-xs font-bold uppercase px-2 py-1 rounded-lg">${label}${s.points_awarded ? ' +' + s.points_awarded : ''}</span>
+                    <span class="block p-3 text-base font-bold leading-tight line-clamp-2">${esc(n.make + ' ' + n.model)}</span>
                     ${s.status === 'declined' && s.decline_reason ? `<span class="block px-2 pb-2 text-xs text-red-300">${esc(s.decline_reason)}</span>` : ''}`;
                 return s.status === 'approved'
-                    ? `<a href="#s/${s.id}" class="relative block bg-slate-800 rounded-2xl overflow-hidden">${inner}</a>`
-                    : `<div class="relative bg-slate-800 rounded-2xl overflow-hidden">${inner}</div>`;
-            }).join('') || '<p class="col-span-2 text-slate-400 text-sm">Nothing yet. Tap the camera to send your first spot.</p>';
+                    ? `<a href="#s/${s.id}" class="relative block bg-slate-900 border-2 border-slate-600 rounded-xl overflow-hidden">${inner}</a>`
+                    : `<div class="relative bg-slate-900 border-2 border-slate-600 rounded-xl overflow-hidden">${inner}</div>`;
+            }).join('') || '<p class="col-span-2 text-slate-300 text-base">Nothing yet. Tap the camera to send your first spot.</p>';
         }
 
         $('btn-rename').addEventListener('click', () => {

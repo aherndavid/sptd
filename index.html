@@ -5,13 +5,13 @@
     <meta property="og:title" content="SPTD | Spotted">
     <meta property="og:description" content="The best cars on UK streets, spotted by you.">
     <meta property="og:image" content="https://www.sptd.uk/Assets/spotted-ferrari.png">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0A0A0A">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>SPTD | Spotted: the best cars on UK streets</title>
     <meta name="description" content="Spot great cars, share them, earn points. Plates blurred, locations kept vague.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css">
     <link rel="stylesheet" href="styles.css">
@@ -50,7 +50,7 @@
             </div>
 
             <!-- Logo -->
-            <div class="relative text-[120px] leading-none font-black tracking-tighter text-white/80 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
+            <div class="relative font-display text-[132px] leading-none text-white/85 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
                 SPTD
             </div>
 
@@ -62,8 +62,8 @@
                         <input id="login-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.co.uk" class="w-full glass-input rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-all">
                     </div>
                     <p id="login-error" class="hidden text-sm text-red-400" role="alert"></p>
-                    <button id="login-btn" type="submit" class="w-full bg-slate-100 text-slate-900 font-bold text-lg rounded-xl px-4 py-3 hover:bg-white active:scale-95 transition-transform flex justify-center items-center gap-2 disabled:opacity-60 disabled:pointer-events-none">
-                        <span id="login-btn-label">Send code</span>
+                    <button id="login-btn" type="submit" class="w-full bg-neon-blue text-black font-bold text-lg rounded-xl px-4 py-3 hover:bg-[#E85A08] active:scale-95 transition-transform flex justify-center items-center gap-2 disabled:opacity-60 disabled:pointer-events-none">
+                        <span id="login-btn-label" class="font-display uppercase text-xl">Send code</span>
                     </button>
                 </form>
 
@@ -76,7 +76,7 @@
                     <div class="space-y-4 mb-6">
                         <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter code" class="w-full text-center glass-input rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-all">
                         <p id="otp-error" class="hidden text-sm text-red-400" role="alert"></p>
-                        <button id="verify" type="button" class="w-full bg-slate-100 text-slate-900 font-bold text-lg rounded-xl px-4 py-3 hover:bg-white active:scale-95 transition-transform flex justify-center items-center gap-2 disabled:opacity-60 disabled:pointer-events-none">Sign in</button>
+                        <button id="verify" type="button" class="font-display uppercase text-xl w-full bg-neon-blue text-black font-bold text-lg rounded-xl px-4 py-3 hover:bg-[#E85A08] active:scale-95 transition-transform flex justify-center items-center gap-2 disabled:opacity-60 disabled:pointer-events-none">Sign in</button>
                     </div>
 
                     <button id="login-retry" type="button" class="text-sm text-neon-blue font-semibold hover:underline">Use a different email</button>
@@ -99,7 +99,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="pt-12 pb-3 px-5 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex items-baseline gap-2" aria-label="SPTD home"><span class="text-2xl font-black italic tracking-tighter text-white">SPTD</span><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex items-baseline gap-2" aria-label="SPTD home"><span class="font-display text-3xl leading-none text-white">SPTD</span><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <div class="flex items-center gap-2">
                 <a id="hdr-admin" href="#admin" aria-label="Admin panel" class="hidden items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-neon-pink">
                     <i class="ph-fill ph-sliders-horizontal text-lg"></i>
@@ -111,7 +111,7 @@
                     <i class="ph-fill ph-star text-neon-green"></i>
                     <span class="font-bold text-sm" id="header-points">0</span>
                 </a>
-                <button id="hdr-signin" type="button" onclick="openLogin()" class="hidden bg-slate-100 text-slate-900 font-bold text-sm rounded-full px-4 py-1.5">Sign in</button>
+                <button id="hdr-signin" type="button" onclick="openLogin()" class="hidden bg-neon-blue text-black font-display uppercase text-base rounded-lg px-4 py-1.5">Sign in</button>
             </div>
         </header>
 
@@ -121,7 +121,7 @@
             <!-- FEED -->
             <section id="view-feed" class="view flex flex-col gap-5 p-4">
                 <div class="flex items-center justify-between">
-                    <h1 class="text-xl font-black">Latest spots</h1>
+                    <h1 class="text-3xl font-black">Latest spots</h1>
                     <a href="#rules" class="text-xs text-slate-400 underline">Spotting rules</a>
                 </div>
                 <div id="feed-list" class="flex flex-col gap-5"></div>
@@ -136,7 +136,7 @@
             <!-- SPOT (upload) -->
             <section id="view-spot" class="view hidden flex-col gap-5 p-4">
                 <div>
-                    <h1 class="text-xl font-black">Spot a car</h1>
+                    <h1 class="text-3xl font-black">Spot a car</h1>
                     <p class="text-sm text-slate-400">Photos, the car, roughly where. That's it.</p>
                 </div>
 
@@ -193,17 +193,17 @@
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 flex flex-col gap-3">
                     <textarea id="spot-caption" rows="2" maxlength="280" placeholder="Anything to add? (optional)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue"></textarea>
                     <label class="flex gap-3 items-start text-sm">
-                        <input id="chk-blur" type="checkbox" class="mt-1 w-5 h-5 accent-cyan-400">
+                        <input id="chk-blur" type="checkbox" class="mt-1 w-5 h-5 accent-neon-blue">
                         <span>I've blurred the number plate, and any faces.</span>
                     </label>
                     <label class="flex gap-3 items-start text-sm">
-                        <input id="chk-rules" type="checkbox" class="mt-1 w-5 h-5 accent-cyan-400">
+                        <input id="chk-rules" type="checkbox" class="mt-1 w-5 h-5 accent-neon-blue">
                         <span>It's on a public road or car park, not a driveway or home, with no kids and no one inside. <a href="#rules" class="text-neon-blue underline">The rules</a></span>
                     </label>
                 </div>
 
                 <p id="spot-error" class="hidden text-sm text-red-400" role="alert"></p>
-                <button id="btn-submit" type="button" class="w-full bg-gradient-to-tr from-neon-blue to-neon-green text-slate-900 font-black text-lg rounded-xl py-4 active:scale-95 transition-transform disabled:opacity-50 disabled:pointer-events-none">
+                <button id="btn-submit" type="button" class="font-display uppercase text-xl w-full bg-gradient-to-tr from-neon-blue to-neon-green text-slate-900 font-black text-lg rounded-xl py-4 active:scale-95 transition-transform disabled:opacity-50 disabled:pointer-events-none">
                     Send for approval
                 </button>
             </section>
@@ -211,7 +211,7 @@
             <!-- SPOT SENT -->
             <section id="view-sent" class="view hidden flex-col items-center text-center gap-4 p-8 pt-16">
                 <i class="ph-fill ph-paper-plane-tilt text-6xl text-neon-green"></i>
-                <h1 class="text-2xl font-black">Sent for approval</h1>
+                <h1 class="text-4xl font-black">Sent for approval</h1>
                 <p class="text-slate-300">Once it's checked, it goes live and your points land. Usually within a day.</p>
                 <a href="#profile" class="mt-4 w-full bg-slate-800 rounded-xl py-3 font-bold">See my spots</a>
                 <a href="#spot" class="w-full text-neon-blue font-bold py-2">Spot another</a>
@@ -225,7 +225,7 @@
 
             <!-- LEADERBOARD -->
             <section id="view-top" class="view hidden flex-col gap-4 p-4">
-                <h1 class="text-xl font-black">Top spotters</h1>
+                <h1 class="text-3xl font-black">Top spotters</h1>
                 <p class="text-sm text-slate-400 -mt-3">10 points for every approved spot. 50 extra for the first ever spot of a car.</p>
                 <ol id="top-list" class="flex flex-col gap-2"></ol>
             </section>
@@ -273,7 +273,7 @@
 
             <!-- RULES -->
             <section id="view-rules" class="view hidden flex-col gap-4 p-5">
-                <h1 class="text-2xl font-black">Spotting rules</h1>
+                <h1 class="text-4xl font-black">Spotting rules</h1>
                 <p class="text-slate-300">SPTD is for celebrating great cars, not watching people. Every spot is checked before it goes live, and anything that breaks these rules is turned down.</p>
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
                     <h2 class="font-bold text-neon-green mb-2"><i class="ph-fill ph-check-circle"></i> Do</h2>
@@ -310,7 +310,7 @@
             <!-- ADMIN PANEL (admins only) -->
             <section id="view-admin" class="view hidden flex-col gap-4 p-4">
                 <div class="flex items-baseline justify-between gap-2">
-                    <h1 class="text-xl font-black">Admin</h1>
+                    <h1 class="text-3xl font-black">Admin</h1>
                     <span id="admin-who" class="text-xs text-slate-400 truncate"></span>
                 </div>
                 <div id="admin-stats" class="grid grid-cols-4 gap-2"></div>
@@ -351,7 +351,7 @@
 
             <!-- REVIEW (admin) -->
             <section id="view-review" class="view hidden flex-col gap-4 p-4">
-                <h1 class="text-xl font-black">Waiting for approval</h1>
+                <h1 class="text-3xl font-black">Waiting for approval</h1>
                 <div id="review-list" class="flex flex-col gap-5"></div>
             </section>
 
@@ -366,7 +366,7 @@
                 <a href="#top" id="nav-top" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
                     <i class="ph-fill ph-trophy text-2xl"></i><span class="text-[10px] font-semibold">Top</span>
                 </a>
-                <a href="#spot" aria-label="Spot a car" class="relative -top-5 w-16 h-16 bg-gradient-to-tr from-neon-blue to-neon-green rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:scale-105 transition-transform border-4 border-slate-900 shrink-0">
+                <a href="#spot" aria-label="Spot a car" class="relative -top-5 w-16 h-16 bg-gradient-to-tr from-neon-blue to-neon-green rounded-full flex items-center justify-center shadow-[0_0_22px_rgba(255,106,19,0.45)] hover:scale-105 transition-transform border-4 border-slate-900 shrink-0">
                     <i class="ph-fill ph-camera text-slate-900 text-2xl"></i>
                 </a>
                 <a href="#rules" id="nav-rules" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
@@ -410,7 +410,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.2.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.3.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -703,7 +703,7 @@
                 <div class="p-5 flex flex-col gap-3">
                     <div>
                         <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">${esc(n.make)}</p>
-                        <h1 class="text-3xl font-black leading-tight">${esc(n.model)}</h1>
+                        <h1 class="text-4xl leading-none">${esc(n.model)}</h1>
                     </div>
                     <div class="flex flex-wrap gap-2 text-sm">
                         <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(s.area)}</span>
@@ -738,7 +738,7 @@
                 <div class="p-5 flex flex-col gap-3">
                     <div>
                         <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">${esc(n.make)}${c && c.year ? ' · ' + esc(c.year) : ''}${c && c.kind === 'b' ? ' · Bike' : ''}</p>
-                        <h1 class="text-3xl font-black leading-tight">${esc(n.model)}</h1>
+                        <h1 class="text-4xl leading-none">${esc(n.model)}</h1>
                     </div>
                     <p class="text-slate-300"><b class="text-white">${spots.length}</b> ${spots.length === 1 ? 'spot' : 'spots'}${areas.length ? ' · ' + areas.map(esc).join(', ') : ''}</p>
                     <div class="grid grid-cols-2 gap-2">
@@ -1123,8 +1123,8 @@
                         ${s.caption ? `<p class="text-sm text-slate-300">"${esc(s.caption)}"</p>` : ''}
                         ${c ? '' : `<div class="flex gap-2"><input type="search" class="rv-car-q flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" placeholder="Link to a Collection car (once it's added)"></div><div class="rv-car-res flex flex-col gap-1"></div>`}
                         <div class="grid grid-cols-2 gap-2 mt-1">
-                            <button type="button" class="rv-decline bg-slate-700 rounded-xl py-3 font-bold">Turn down</button>
-                            <button type="button" class="rv-approve bg-neon-green text-black rounded-xl py-3 font-black">Approve</button>
+                            <button type="button" class="rv-decline font-display uppercase text-lg bg-slate-700 rounded-xl py-3">Turn down</button>
+                            <button type="button" class="rv-approve font-display uppercase text-lg bg-neon-blue text-black rounded-xl py-3">Approve</button>
                         </div>
                     </div>
                 </article>`;

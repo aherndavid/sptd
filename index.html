@@ -165,6 +165,12 @@
                     <h2 class="font-display uppercase text-2xl tracking-wide flex items-center mb-4"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">2</span>Which car?</h2>
                     <div id="car-picked" class="hidden items-center gap-3 bg-slate-900 rounded-xl p-2 mb-2"></div>
                     <div id="car-search-wrap">
+                        <form id="plate-form" class="flex gap-2 mb-2" novalidate>
+                            <input id="plate-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="AB12 CDE" aria-label="Number plate" class="flex-1 min-w-0 bg-yellow-400 text-black placeholder-black/40 border-2 border-black rounded-xl px-4 py-4 text-2xl font-black uppercase tracking-widest text-center focus:outline-none focus:ring-4 focus:ring-neon-blue">
+                            <button id="plate-btn" type="submit" class="bg-neon-blue text-black font-display uppercase text-xl rounded-xl px-5 active:scale-95 transition-transform disabled:opacity-60">Find</button>
+                        </form>
+                        <p id="plate-msg" class="text-sm text-slate-300 mb-4">Type the plate and we'll find the car. The plate is only used to look it up. It's never saved or shown.</p>
+                        <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Or search the list</p>
                         <div class="relative">
                             <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 text-xl"></i>
                             <input id="car-search" type="search" autocomplete="off" placeholder="e.g. Ferrari 360" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl pl-11 pr-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
@@ -416,7 +422,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.4.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.5.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -457,6 +463,7 @@
         let user = null;
         let profile = null;
         let isAdmin = false;
+        const plain = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();   // Huracán -> huracan
         const catalogue = [];
         const catBySlug = new Map();
 
@@ -466,7 +473,7 @@
                 const c = { slug: r[0], make: r[1], model: r[2], variant: r[3], year: r[4], kind: r[5], img: r[6] || r[0] + '.webp' };
                 c.name = `${c.make} ${c.model}`.trim();
                 c.full = [c.make, c.model, c.variant].filter(Boolean).join(' ');
-                c.search = (c.full + ' ' + c.year).toLowerCase();
+                c.search = plain(c.full + ' ' + c.year);
                 catalogue.push(c);
                 catBySlug.set(c.slug, c);
             }
@@ -1066,7 +1073,7 @@
         // ---------- Spot a car: which car ----------
         let pickedCar = null;
         function searchCars(q) {
-            q = q.toLowerCase().trim();
+            q = plain(q).trim();
             if (q.length < 2) return [];
             const words = q.split(/\s+/);
             return catalogue.filter((c) => words.every((w) => c.search.includes(w))).slice(0, 20);
@@ -1105,6 +1112,42 @@
                 $('car-make').value = make; $('car-model').value = rest.join(' ');
             }
             $('car-make').focus();
+        });
+
+        // ---------- Spot a car: number plate lookup (sptd-plate edge function) ----------
+        const titleCase = (t) => String(t || '').toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+        $('plate-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const plate = $('plate-in').value.trim();
+            const msg = $('plate-msg'), btn = $('plate-btn');
+            if (plate.replace(/\s/g, '').length < 2) { msg.textContent = 'Type the number plate first.'; return; }
+            btn.disabled = true; msg.textContent = 'Looking it up…';
+            const { data, error } = await sb.functions.invoke('sptd-plate', { body: { plate } });
+            btn.disabled = false;
+            let info = data;
+            if (error) {
+                try { info = await error.context.json(); } catch (_) { info = { error: 'Plate lookup didn\'t work. Search the list instead.' }; }
+            }
+            if (!info || info.error) { msg.textContent = info?.error || 'No car found for that plate.'; return; }
+            $('plate-in').value = '';   // don't keep the plate on screen
+            const label = [info.make, info.range || info.model].map(titleCase).join(' ');
+            // Best match in the list: make + range ("Porsche 911"), then make + first word of the model
+            const first = (t) => String(t || '').split(/\s+/)[0];
+            const tries = [`${info.make} ${info.range} ${first(info.variant)}`, `${info.make} ${info.range}`, `${info.make} ${first(info.model)}`].map((q) => q.trim());
+            let hits = [];
+            for (const q of tries) { hits = searchCars(q); if (hits.length) break; }
+            if (hits.length === 1) { pickCar(hits[0]); toast('Found it: ' + hits[0].full); return; }
+            if (hits.length) {
+                $('car-search').value = titleCase(tries.find((q) => searchCars(q).length) || '');
+                $('car-results').innerHTML = hits.map(carRow).join('');
+                msg.textContent = `It's a ${label}${info.year ? ' (' + info.year + ')' : ''}. Pick the right one below.`;
+                return;
+            }
+            // Not in the list yet: fill in the "type it in" boxes for them
+            show($('car-custom'), 'grid');
+            $('car-make').value = titleCase(info.make);
+            $('car-model').value = titleCase(info.model || info.range);
+            msg.textContent = `It's a ${label}. It's not in our list yet, so we've filled it in for you below.`;
         });
 
         // ---------- Spot a car: where (rounded to ~1 mile, exact never sent) ----------

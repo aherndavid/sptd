@@ -100,3 +100,14 @@ Car page link: `https://www.sptd.uk/#car/<slug>` (the slug is the Collection one
 ## Styles
 
 Tailwind. After changing classes in index.html: `npm install` once, then `npm run build`.
+
+## Number plate lookup (v1.5.0)
+
+Spotters type a plate and the app finds the car. Uses UK Vehicle Data (paid per lookup, pay-as-you-go top-ups). The plate is never saved or shown.
+
+1. Sign up at ukvehicledata.co.uk, top up, and copy your API key from the control panel. A trial (sandbox) key can't be used on a public site, so use a paid key for sptd.uk.
+2. Supabase → SQL Editor → run `supabase/migrations/20261218d_sptd_plate_lookups.sql` (the daily-limit counter).
+3. Supabase → Edge Functions → Secrets → add `UKVD_API_KEY` = your key. Optional: `PLATE_DAILY_LIMIT` (default 20 lookups per spotter per day).
+4. Supabase → Edge Functions → Deploy a new function → Via editor → name `sptd-plate` → paste `supabase/functions/sptd-plate/index.ts` → deploy. Leave Verify JWT on.
+
+Until it's set up, the plate box just says "Plate lookup isn't set up yet" and the list search works as before.

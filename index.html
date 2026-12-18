@@ -294,10 +294,10 @@
                 </div>
 
                 <div class="flex flex-col gap-3">
-                    <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center gap-2 bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl text-lg font-bold py-4"><i class="ph-fill ph-sliders-horizontal"></i> Admin panel</a>
-                    <a href="#rules" class="w-full flex items-center justify-center gap-2 bg-slate-800 border-2 border-slate-600 rounded-xl py-4 text-lg font-bold text-white"><i class="ph-fill ph-list-checks text-xl text-neon-blue"></i> Spotting rules</a>
-                    <button type="button" id="btn-rename" class="w-full flex items-center justify-center gap-2 bg-slate-800 border-2 border-slate-600 rounded-xl py-4 text-lg font-bold text-white"><i class="ph-fill ph-pencil-simple text-xl text-neon-blue"></i> Change spotter name</button>
-                    <button type="button" onclick="logout()" class="w-full flex items-center justify-center gap-2 border-2 border-red-500/60 text-red-400 rounded-xl py-4 text-lg font-bold"><i class="ph-fill ph-sign-out text-xl"></i> Log out</button>
+                    <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl font-display uppercase text-2xl tracking-wide py-4">Admin panel</a>
+                    <a href="#rules" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Spotting rules</a>
+                    <button type="button" id="btn-rename" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Change spotter name</button>
+                    <button type="button" onclick="logout()" class="w-full flex items-center justify-center border-2 border-red-500/60 text-red-400 rounded-xl py-4 font-display uppercase text-2xl tracking-wide">Log out</button>
                     <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
                 </div>
             </section>
@@ -442,7 +442,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.7.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.7.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',

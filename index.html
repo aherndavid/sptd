@@ -375,21 +375,21 @@
 
         <!-- BOTTOM NAVIGATION -->
         <nav id="bottom-nav" class="bg-slate-900/90 backdrop-blur-xl border-t border-slate-800 absolute bottom-0 w-full z-30 safe-bottom">
-            <div class="flex justify-around items-center h-20 px-2 pb-2">
+            <div class="flex justify-around items-center h-24 px-2 pb-2">
                 <a href="#feed" id="nav-feed" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
-                    <i class="ph-fill ph-house text-2xl"></i><span class="text-[10px] font-semibold">Feed</span>
+                    <i class="ph-fill ph-house text-[32px]"></i><span class="text-xs font-bold">Feed</span>
                 </a>
                 <a href="#top" id="nav-top" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
-                    <i class="ph-fill ph-trophy text-2xl"></i><span class="text-[10px] font-semibold">Top</span>
+                    <i class="ph-fill ph-trophy text-[32px]"></i><span class="text-xs font-bold">Top</span>
                 </a>
-                <a href="#spot" aria-label="Spot a car" class="relative -top-5 w-16 h-16 bg-gradient-to-tr from-neon-blue to-neon-green rounded-full flex items-center justify-center shadow-[0_0_22px_rgba(255,106,19,0.45)] hover:scale-105 transition-transform border-4 border-slate-900 shrink-0">
-                    <i class="ph-fill ph-camera text-slate-900 text-2xl"></i>
+                <a href="#spot" aria-label="Spot a car" class="relative -top-6 w-20 h-20 bg-gradient-to-tr from-neon-blue to-neon-green rounded-full flex items-center justify-center shadow-[0_0_22px_rgba(255,106,19,0.45)] hover:scale-105 transition-transform border-4 border-slate-900 shrink-0">
+                    <i class="ph-fill ph-camera text-slate-900 text-[38px]"></i>
                 </a>
                 <a href="#rules" id="nav-rules" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
-                    <i class="ph-fill ph-list-checks text-2xl"></i><span class="text-[10px] font-semibold">Rules</span>
+                    <i class="ph-fill ph-list-checks text-[32px]"></i><span class="text-xs font-bold">Rules</span>
                 </a>
                 <a href="#profile" id="nav-profile" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
-                    <i class="ph-fill ph-user text-2xl"></i><span class="text-[10px] font-semibold">Me</span>
+                    <i class="ph-fill ph-user text-[32px]"></i><span class="text-xs font-bold">Me</span>
                 </a>
             </div>
         </nav>
@@ -427,7 +427,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.5.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.5.3',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',

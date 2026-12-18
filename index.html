@@ -2,9 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta property="og:title" content="SPTD | Spotted">
+    <meta property="og:description" content="The best cars on UK streets, spotted by you.">
+    <meta property="og:image" content="https://www.sptd.uk/Assets/spotted-ferrari.png">
+    <meta name="theme-color" content="#0f172a">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>SPTD - Car Spotting App</title>
-    <meta name="description" content="Spot rare cars, earn points, build your Dream Garage.">
+    <title>SPTD | Spotted: the best cars on UK streets</title>
+    <meta name="description" content="Spot great cars, share them, earn points. Plates blurred, locations kept vague.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -33,13 +37,13 @@
 <body class="text-slate-100 flex justify-center h-screen h-dvh overflow-hidden antialiased">
 
     <!-- Mobile Device Container -->
-    <div class="relative w-full max-w-md h-full bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
+    <div class="relative w-full max-w-lg h-full bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
 
         <!-- Version label -->
-        <span id="app-version" aria-hidden="true" style="position:absolute; right:8px; bottom:calc(env(safe-area-inset-bottom, 0px) + 4px); z-index:60; font-size:10px; line-height:1; color:rgba(148,163,184,0.5); pointer-events:none; user-select:none;">v1.0.0</span>
+        <span id="app-version" aria-hidden="true" style="position:absolute; right:8px; bottom:calc(env(safe-area-inset-bottom, 0px) + 4px); z-index:60; font-size:10px; line-height:1; color:rgba(148,163,184,0.5); pointer-events:none; user-select:none;">v1.1.0</span>
         
         <!-- LOGIN VIEW -->
-        <div id="view-login" class="absolute inset-0 z-50 flex flex-col justify-between items-center bg-slate-950 px-6 pt-16 pb-10 transition-opacity duration-300 overflow-hidden">
+        <div id="view-login" class="hidden opacity-0 absolute inset-0 z-[60] flex flex-col justify-between items-center bg-slate-950 px-6 pt-16 pb-10 transition-opacity duration-300 overflow-hidden">
             <!-- Full-screen hero: logo sits in the dark space above the car, form sits on the floor below it -->
             <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
                 <img src="Assets/spotted-ferrari.webp" alt="" class="w-full h-full object-cover object-center" fetchpriority="high">
@@ -80,8 +84,9 @@
                 </div>
                 
                 <p class="mt-6 text-xs text-slate-300 text-center">
-                    By joining, you agree to our <span class="text-slate-300 underline">Terms</span> and <span class="text-slate-300 underline">Privacy Policy</span>.
+                    By joining, you agree to the <a href="#rules" onclick="closeLogin()" class="text-slate-200 underline">spotting rules</a>.
                 </p>
+                <button id="login-browse" type="button" class="mt-4 text-sm text-white font-semibold underline underline-offset-4">Have a look around first</button>
             </div>
             
             <!-- Loading Overlay for Login -->
@@ -91,608 +96,1017 @@
             </div>
         </div>
 
+
         <!-- MAIN APP HEADER -->
-        <header id="main-header" class="hidden pt-12 pb-4 px-6 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <div class="text-2xl font-black italic tracking-tighter text-white">SPTD</div>
-            <div class="flex items-center gap-3">
-                <div class="flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
+        <header id="main-header" class="pt-12 pb-3 px-5 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
+            <a href="#feed" class="text-2xl font-black italic tracking-tighter text-white">SPTD</a>
+            <div class="flex items-center gap-2">
+                <a id="hdr-review" href="#review" class="hidden items-center gap-1 bg-neon-pink/20 text-neon-pink px-3 py-1.5 rounded-full border border-neon-pink/40 text-sm font-bold">
+                    <i class="ph-fill ph-seal-check"></i> <span id="hdr-review-count">0</span>
+                </a>
+                <a id="hdr-points" href="#profile" class="hidden items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
                     <i class="ph-fill ph-star text-neon-green"></i>
-                    <span class="font-bold text-sm" id="header-points">1,250</span>
-                </div>
-                <button aria-label="Notifications" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700">
-                    <i class="ph ph-bell text-xl"></i>
-                </button>
+                    <span class="font-bold text-sm" id="header-points">0</span>
+                </a>
+                <button id="hdr-signin" type="button" onclick="openLogin()" class="hidden bg-slate-100 text-slate-900 font-bold text-sm rounded-full px-4 py-1.5">Sign in</button>
             </div>
         </header>
 
         <!-- CONTENT AREA -->
-        <main id="main-content" class="hidden flex-1 overflow-y-auto hide-scrollbar pb-24 relative">
-            
-            <!-- FEED VIEW -->
-            <div id="view-feed" class="flex flex-col gap-6 p-4">
-                
-                <!-- Feed Post 1 -->
-                <div class="bg-slate-800 rounded-3xl overflow-hidden shadow-lg border border-slate-700/50">
-                    <!-- Image Container -->
-                    <div class="relative h-64 w-full bg-slate-700">
-                        <img src="https://images.unsplash.com/photo-1503376713915-05ec324c4d51?auto=format&fit=crop&q=80&w=800" alt="Porsche" class="w-full h-full object-cover">
-                        <!-- Fuzzy Location -->
-                        <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/10">
-                            <i class="ph-fill ph-map-pin text-neon-blue text-sm"></i>
-                            <span class="text-xs font-medium">Near Maidenhead town centre</span>
-                        </div>
-                        <!-- Rarity Badge -->
-                        <div class="absolute top-3 right-3 bg-neon-green text-black px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wide">
-                            +50 Pts
-                        </div>
-                        <!-- Gradient Overlay -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
-                    </div>
-                    
-                    <!-- Content -->
-                    <div class="p-5 relative -mt-4">
-                        <div class="flex justify-between items-end mb-3">
-                            <div>
-                                <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Porsche</p>
-                                <h3 class="text-xl font-bold leading-tight">911 GT3 RS</h3>
-                            </div>
-                            <!-- Blurred Plate Simulation -->
-                            <div class="bg-yellow-500 border-2 border-black rounded px-2 py-1 shadow-inner relative overflow-hidden">
-                                <div class="font-mono text-black font-bold text-sm tracking-widest blur-[3px] select-none opacity-80">
-                                    GT3 RSR
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <p class="text-sm text-slate-400 mb-4 line-clamp-2">Spotted this absolute beast parked outside a coffee shop on the high street. The aero package is insane in person!</p>
-                        
-                        <!-- Actions -->
-                        <div class="flex gap-3 mt-4 pt-4 border-t border-slate-700/50">
-                            <button class="flex-1 flex items-center justify-center gap-2 bg-slate-700/50 hover:bg-slate-700 rounded-xl py-2.5 transition-colors group">
-                                <i class="ph ph-fire text-xl group-hover:text-orange-500 transition-colors"></i>
-                                <span class="font-semibold text-sm">Hot (24)</span>
-                            </button>
-                            <button class="flex-1 flex items-center justify-center gap-2 bg-slate-700/50 hover:bg-slate-700 rounded-xl py-2.5 transition-colors group">
-                                <i class="ph ph-snowflake text-xl group-hover:text-blue-400 transition-colors"></i>
-                                <span class="font-semibold text-sm">Not (2)</span>
-                            </button>
-                        </div>
-                    </div>
+        <main id="main-content" class="flex-1 overflow-y-auto hide-scrollbar pb-28 relative">
+
+            <!-- FEED -->
+            <section id="view-feed" class="view flex flex-col gap-5 p-4">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-xl font-black">Latest spots</h1>
+                    <a href="#rules" class="text-xs text-slate-400 underline">Spotting rules</a>
                 </div>
-
-                <!-- Feed Post 2 -->
-                <div class="bg-slate-800 rounded-3xl overflow-hidden shadow-lg border border-slate-700/50">
-                    <div class="relative h-64 w-full bg-slate-700">
-                        <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&q=80&w=800" alt="Nissan Skyline" class="w-full h-full object-cover">
-                        <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/10">
-                            <i class="ph-fill ph-map-pin text-neon-blue text-sm"></i>
-                            <span class="text-xs font-medium">Near Windsor</span>
-                        </div>
-                        <div class="absolute top-3 right-3 bg-purple-500 text-white px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wide shadow-[0_0_10px_rgba(168,85,247,0.5)]">
-                            +100 Pts
-                        </div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
-                    </div>
-                    
-                    <div class="p-5 relative -mt-4">
-                        <div class="flex justify-between items-end mb-3">
-                            <div>
-                                <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Nissan</p>
-                                <h3 class="text-xl font-bold leading-tight">Skyline GT-R R34</h3>
-                            </div>
-                            <div class="bg-yellow-500 border-2 border-black rounded px-2 py-1 shadow-inner relative overflow-hidden">
-                                <div class="font-mono text-black font-bold text-sm tracking-widest blur-[3px] select-none opacity-80">
-                                    R34 GTR
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <p class="text-sm text-slate-400 mb-4">A true unicorn. Bayside Blue, perfectly clean. JDM legend right here.</p>
-                        
-                        <div class="flex gap-3 mt-4 pt-4 border-t border-slate-700/50">
-                            <button class="flex-1 flex items-center justify-center gap-2 bg-slate-700/50 hover:bg-slate-700 rounded-xl py-2.5 transition-colors group">
-                                <i class="ph ph-fire text-xl text-orange-500"></i>
-                                <span class="font-semibold text-sm">Hot (156)</span>
-                            </button>
-                            <button class="flex-1 flex items-center justify-center gap-2 bg-slate-700/50 hover:bg-slate-700 rounded-xl py-2.5 transition-colors group">
-                                <i class="ph ph-chat-circle text-xl"></i>
-                                <span class="font-semibold text-sm">12</span>
-                            </button>
-                        </div>
-                    </div>
+                <div id="feed-list" class="flex flex-col gap-5"></div>
+                <button id="feed-more" type="button" class="hidden w-full py-3 rounded-xl bg-slate-800 text-slate-300 font-semibold">Load more</button>
+                <div id="feed-empty" class="hidden text-center text-slate-400 py-16 px-6">
+                    <i class="ph ph-binoculars text-5xl text-neon-blue mb-3"></i>
+                    <p class="font-bold text-white mb-1">No spots yet</p>
+                    <p class="text-sm">Be the first. Tap the camera, snap something special.</p>
                 </div>
+            </section>
 
-            </div>
-
-            <!-- SPOT VIEW -->
-            <div id="view-spot" class="hidden h-full flex flex-col relative bg-black">
-                <!-- Camera Feed Placeholder (Simulated) -->
-                <div class="absolute inset-0 bg-slate-900 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1592853625597-7d121af286d9?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover opacity-70 scale-105" alt="Camera view">
-                    
-                    <!-- Viewfinder UI -->
-                    <div class="absolute inset-0 bg-black/20"></div>
-                    <div class="viewfinder-corner tl"></div>
-                    <div class="viewfinder-corner tr"></div>
-                    <div class="viewfinder-corner bl"></div>
-                    <div class="viewfinder-corner br"></div>
-                    
-                    <!-- Scanning Line (Hidden by default) -->
-                    <div id="scan-line" class="hidden absolute top-0 left-0 w-full h-1 bg-neon-green shadow-[0_0_15px_rgba(57,255,20,1)] z-10"></div>
-                    
-                    <!-- Plate Reticle -->
-                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-16 border-2 border-dashed border-white/50 rounded-lg flex items-center justify-center">
-                        <span class="text-white/50 text-xs font-mono uppercase tracking-widest">Align Plate Here</span>
-                    </div>
-                </div>
-
-                <!-- Camera Controls -->
-                <div class="absolute bottom-6 w-full flex justify-center items-center z-20">
-                    <button id="capture-btn" onclick="takePhoto()" aria-label="Take photo" class="disabled:opacity-50 disabled:pointer-events-none w-20 h-20 rounded-full border-4 border-white/50 flex items-center justify-center hover:border-white transition-colors active:scale-95 bg-black/20 backdrop-blur-sm">
-                        <div class="w-16 h-16 rounded-full bg-white"></div>
-                    </button>
-                </div>
-
-                <!-- API Processing Overlay -->
-                <div id="processing-overlay" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-md z-30 flex flex-col items-center justify-center px-6 text-center">
-                    <i class="ph ph-aperture text-6xl text-neon-blue animate-spin mb-6"></i>
-                    <h3 class="text-2xl font-bold mb-2">Analyzing Spot...</h3>
-                    <p class="text-slate-400 text-sm mb-6 max-w-[250px]">Running ALPR and querying registration database...</p>
-                    
-                    <!-- Processing Steps -->
-                    <div class="space-y-3 w-full max-w-[200px] text-left">
-                        <div class="flex items-center gap-3 text-sm text-neon-green">
-                            <i class="ph-fill ph-check-circle"></i> Plate Found
-                        </div>
-                        <div id="step-2" class="flex items-center gap-3 text-sm text-slate-500 transition-colors duration-500">
-                            <i class="ph-fill ph-check-circle"></i> Vehicle Match
-                        </div>
-                        <div id="step-3" class="flex items-center gap-3 text-sm text-slate-500 transition-colors duration-500">
-                            <i class="ph-fill ph-check-circle"></i> Fetching Specs
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Results Card Modal -->
-                <div id="results-card" class="hidden absolute bottom-0 left-0 w-full bg-slate-900 rounded-t-3xl border-t border-slate-700 p-6 z-40 transform transition-transform duration-500 translate-y-full">
-                    <div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-6"></div>
-                    
-                    <div class="flex justify-between items-start mb-6">
-                        <div>
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="bg-yellow-500 text-black font-mono font-bold px-2 py-0.5 rounded text-xs">F355 SPX</span>
-                                <span class="bg-slate-700 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Verified</span>
-                            </div>
-                            <h2 class="text-3xl font-black italic">Ferrari F355</h2>
-                            <p class="text-slate-400">1998 • Berlinetta</p>
-                        </div>
-                        <div class="text-right">
-                            <div class="text-neon-green font-black text-2xl">+75</div>
-                            <div class="text-slate-400 text-xs font-bold uppercase">Points</div>
-                        </div>
-                    </div>
-
-                    <!-- Specs Grid -->
-                    <div class="grid grid-cols-2 gap-3 mb-6">
-                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-                            <div class="text-slate-400 text-xs mb-1">0-60 mph</div>
-                            <div class="font-bold text-lg">4.7s</div>
-                        </div>
-                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-                            <div class="text-slate-400 text-xs mb-1">Top Speed</div>
-                            <div class="font-bold text-lg">183 mph</div>
-                        </div>
-                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-                            <div class="text-slate-400 text-xs mb-1">Engine</div>
-                            <div class="font-bold text-lg">3.5L V8</div>
-                        </div>
-                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-                            <div class="text-slate-400 text-xs mb-1">Rarity</div>
-                            <div class="font-bold text-lg text-purple-400">Rare</div>
-                        </div>
-                    </div>
-
-                    <button onclick="confirmPost()" class="w-full bg-neon-blue text-slate-900 font-bold text-lg rounded-xl py-4 hover:bg-cyan-300 active:scale-95 transition-transform">
-                        Confirm & Post Spot
-                    </button>
-                    <button onclick="cancelSpot()" class="w-full mt-3 text-slate-400 font-medium py-2 hover:text-white transition-colors">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-
-            <!-- PROFILE VIEW -->
-            <div id="view-profile" class="hidden flex-col gap-6 p-6">
-                <!-- Profile Header -->
-                <div class="flex flex-col items-center pt-4 pb-6 border-b border-slate-800">
-                    <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-neon-blue to-neon-green mb-4">
-                        <img id="profile-avatar" src="https://ui-avatars.com/api/?name=Alex+S&background=1e293b&color=fff&size=100" alt="Your avatar" class="w-full h-full rounded-full border-4 border-slate-900">
-                    </div>
-                    <h2 id="profile-name" class="text-2xl font-bold">Alex Spotter</h2>
-                    <p id="profile-email" class="text-slate-400 text-sm mb-4">@alex_spots</p>
-                    
-                    <div class="flex gap-8 w-full max-w-[250px] justify-center text-center">
-                        <div>
-                            <div class="text-2xl font-black text-white">42</div>
-                            <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Spots</div>
-                        </div>
-                        <div class="w-px bg-slate-800"></div>
-                        <div>
-                            <div class="text-2xl font-black text-neon-green">1,250</div>
-                            <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Points</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Dream Garage -->
+            <!-- SPOT (upload) -->
+            <section id="view-spot" class="view hidden flex-col gap-5 p-4">
                 <div>
-                    <div class="flex justify-between items-end mb-4">
-                        <h3 class="text-lg font-bold">Dream Garage</h3>
-                        <button class="text-neon-blue text-sm font-semibold hover:underline">Edit</button>
+                    <h1 class="text-xl font-black">Spot a car</h1>
+                    <p class="text-sm text-slate-400">Photos, the car, roughly where. That's it.</p>
+                </div>
+
+                <!-- 1. Photos -->
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-bold"><span class="text-neon-blue">1.</span> Photos</h2>
+                        <span class="text-xs text-slate-400"><span id="photo-count">0</span> of 4</span>
                     </div>
-                    
-                    <div class="grid gap-4">
-                        <!-- Dream Car 1 -->
-                        <div class="relative h-32 rounded-2xl overflow-hidden group">
-                            <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover opacity-80" alt="Dream 1">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
-                            <div class="absolute bottom-3 left-4">
-                                <p class="text-xs text-neon-blue font-bold uppercase mb-0.5">#1 Dream</p>
-                                <p class="font-bold">Porsche 911 GT3 RS</p>
-                            </div>
-                            <!-- Unspotted overlay -->
-                            <div class="absolute top-3 right-3 bg-slate-800/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold uppercase border border-slate-600 text-slate-400">
-                                Not Spotted Yet
-                            </div>
+                    <div id="photo-grid" class="grid grid-cols-4 gap-2 mb-3"></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-neon-blue text-slate-900 font-bold rounded-xl py-3 active:scale-95 transition-transform">
+                            <i class="ph-fill ph-camera text-lg"></i> Take photo
+                            <input id="in-camera" type="file" accept="image/*" capture="environment" class="sr-only">
+                        </label>
+                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-slate-700 text-white font-bold rounded-xl py-3 active:scale-95 transition-transform">
+                            <i class="ph ph-images text-lg"></i> Choose
+                            <input id="in-library" type="file" accept="image/*" multiple class="sr-only">
+                        </label>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3"><i class="ph-fill ph-shield-check text-neon-green"></i> Tap a photo to blur the number plate and anyone nearby. Hidden location data in the photo is removed before it leaves your phone.</p>
+                </div>
+
+                <!-- 2. Car -->
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
+                    <h2 class="font-bold mb-3"><span class="text-neon-blue">2.</span> Which car?</h2>
+                    <div id="car-picked" class="hidden items-center gap-3 bg-slate-900 rounded-xl p-2 mb-2"></div>
+                    <div id="car-search-wrap">
+                        <div class="relative">
+                            <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input id="car-search" type="search" autocomplete="off" placeholder="e.g. Ferrari 360" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-3 focus:outline-none focus:border-neon-blue">
                         </div>
-                        
-                        <!-- Dream Car 2 -->
-                        <div class="relative h-32 rounded-2xl overflow-hidden group border border-slate-700 bg-slate-800 flex items-center justify-center flex-col">
-                            <i class="ph ph-plus-circle text-3xl text-slate-500 mb-2"></i>
-                            <p class="text-slate-400 text-sm font-medium">Add Dream Car</p>
-                        </div>
-                        
-                        <!-- Dream Car 3 -->
-                        <div class="relative h-32 rounded-2xl overflow-hidden group border border-slate-700 bg-slate-800 flex items-center justify-center flex-col">
-                            <i class="ph ph-plus-circle text-3xl text-slate-500 mb-2"></i>
-                            <p class="text-slate-400 text-sm font-medium">Add Dream Car</p>
-                        </div>
+                        <div id="car-results" class="mt-2 flex flex-col gap-1 max-h-72 overflow-y-auto"></div>
+                        <button id="car-custom-toggle" type="button" class="mt-2 text-sm text-neon-blue font-semibold">Not in the list? Type it in</button>
+                    </div>
+                    <div id="car-custom" class="hidden grid grid-cols-2 gap-2 mt-2">
+                        <input id="car-make" type="text" placeholder="Make (e.g. Gordon Murray)" maxlength="60" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue">
+                        <input id="car-model" type="text" placeholder="Model (e.g. T.50)" maxlength="80" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue">
+                        <p class="col-span-2 text-xs text-slate-400">New cars get added to the list when your spot is approved.</p>
                     </div>
                 </div>
 
-                <!-- Settings / Logout -->
-                <div class="mt-4 pt-6 border-t border-slate-800">
-                    <button onclick="logout()" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-red-400 transition-colors py-3">
-                        <i class="ph ph-sign-out"></i> Log Out
+                <!-- 3. Where -->
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
+                    <h2 class="font-bold mb-3"><span class="text-neon-blue">3.</span> Roughly where?</h2>
+                    <button id="btn-locate" type="button" class="w-full flex items-center justify-center gap-2 bg-slate-700 text-white font-bold rounded-xl py-3 mb-2 active:scale-95 transition-transform">
+                        <i class="ph-fill ph-map-pin text-neon-blue"></i> <span id="btn-locate-label">Use my location</span>
                     </button>
+                    <input id="spot-area" type="text" maxlength="80" placeholder="Or type the area, e.g. Mayfair, London" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue">
+                    <p class="text-xs text-slate-400 mt-2">Only the area within about a mile is ever shown. Never a street or a house.</p>
                 </div>
-            </div>
+
+                <!-- 4. Caption + rules -->
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 flex flex-col gap-3">
+                    <textarea id="spot-caption" rows="2" maxlength="280" placeholder="Anything to add? (optional)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue"></textarea>
+                    <label class="flex gap-3 items-start text-sm">
+                        <input id="chk-blur" type="checkbox" class="mt-1 w-5 h-5 accent-cyan-400">
+                        <span>I've blurred the number plate, and any faces.</span>
+                    </label>
+                    <label class="flex gap-3 items-start text-sm">
+                        <input id="chk-rules" type="checkbox" class="mt-1 w-5 h-5 accent-cyan-400">
+                        <span>It's on a public road or car park, not a driveway or home, with no kids and no one inside. <a href="#rules" class="text-neon-blue underline">The rules</a></span>
+                    </label>
+                </div>
+
+                <p id="spot-error" class="hidden text-sm text-red-400" role="alert"></p>
+                <button id="btn-submit" type="button" class="w-full bg-gradient-to-tr from-neon-blue to-neon-green text-slate-900 font-black text-lg rounded-xl py-4 active:scale-95 transition-transform disabled:opacity-50 disabled:pointer-events-none">
+                    Send for approval
+                </button>
+            </section>
+
+            <!-- SPOT SENT -->
+            <section id="view-sent" class="view hidden flex-col items-center text-center gap-4 p-8 pt-16">
+                <i class="ph-fill ph-paper-plane-tilt text-6xl text-neon-green"></i>
+                <h1 class="text-2xl font-black">Sent for approval</h1>
+                <p class="text-slate-300">Once it's checked, it goes live and your points land. Usually within a day.</p>
+                <a href="#profile" class="mt-4 w-full bg-slate-800 rounded-xl py-3 font-bold">See my spots</a>
+                <a href="#spot" class="w-full text-neon-blue font-bold py-2">Spot another</a>
+            </section>
+
+            <!-- SPOT DETAIL -->
+            <section id="view-detail" class="view hidden flex-col"></section>
+
+            <!-- CAR PAGE -->
+            <section id="view-car" class="view hidden flex-col"></section>
+
+            <!-- LEADERBOARD -->
+            <section id="view-top" class="view hidden flex-col gap-4 p-4">
+                <h1 class="text-xl font-black">Top spotters</h1>
+                <p class="text-sm text-slate-400 -mt-3">10 points for every approved spot. 50 extra for the first ever spot of a car.</p>
+                <ol id="top-list" class="flex flex-col gap-2"></ol>
+            </section>
+
+            <!-- PROFILE -->
+            <section id="view-profile" class="view hidden flex-col gap-6 p-5">
+                <div class="flex flex-col items-center pt-2 pb-5 border-b border-slate-800">
+                    <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-neon-blue to-neon-green mb-3">
+                        <div id="profile-initial" class="w-full h-full rounded-full border-4 border-slate-900 bg-slate-800 flex items-center justify-center text-2xl font-black">?</div>
+                    </div>
+                    <h2 id="profile-name" class="text-2xl font-bold">@spotter</h2>
+                    <p id="profile-email" class="text-slate-400 text-sm mb-4"></p>
+                    <div class="flex gap-8 justify-center text-center">
+                        <div><div id="profile-spots" class="text-2xl font-black">0</div><div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Spots</div></div>
+                        <div class="w-px bg-slate-800"></div>
+                        <div><div id="profile-points" class="text-2xl font-black text-neon-green">0</div><div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Points</div></div>
+                    </div>
+                </div>
+
+                <!-- Username -->
+                <form id="username-form" class="hidden flex-col gap-2 bg-slate-800 rounded-2xl p-4 border border-neon-blue/40">
+                    <label for="username" class="font-bold">Pick your spotter name</label>
+                    <p class="text-xs text-slate-400 -mt-1">Shown on your spots and the leaderboard. Letters, numbers and _ (3 to 20).</p>
+                    <div class="flex gap-2">
+                        <span class="flex items-center text-slate-400">@</span>
+                        <input id="username" type="text" autocomplete="off" autocapitalize="none" maxlength="20" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue">
+                        <button type="submit" class="bg-neon-blue text-slate-900 font-bold rounded-xl px-4">Save</button>
+                    </div>
+                    <p id="username-error" class="hidden text-sm text-red-400" role="alert"></p>
+                </form>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-3">My spots</h3>
+                    <div id="my-spots" class="grid grid-cols-2 gap-3"></div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-800 flex flex-col gap-1">
+                    <a href="#rules" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-white py-3"><i class="ph ph-list-checks"></i> Spotting rules</a>
+                    <button type="button" id="btn-rename" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-white py-3"><i class="ph ph-pencil-simple"></i> Change spotter name</button>
+                    <button type="button" onclick="logout()" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-red-400 py-3"><i class="ph ph-sign-out"></i> Log out</button>
+                </div>
+            </section>
+
+            <!-- RULES -->
+            <section id="view-rules" class="view hidden flex-col gap-4 p-5">
+                <h1 class="text-2xl font-black">Spotting rules</h1>
+                <p class="text-slate-300">SPTD is for celebrating great cars, not watching people. Every spot is checked before it goes live, and anything that breaks these rules is turned down.</p>
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
+                    <h2 class="font-bold text-neon-green mb-2"><i class="ph-fill ph-check-circle"></i> Do</h2>
+                    <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1">
+                        <li>Photograph cars on public roads, in public car parks, at shows and meets.</li>
+                        <li>Blur the number plate before you send (tap the photo). We check it again too.</li>
+                        <li>Use your own photos, taken by you.</li>
+                        <li>Keep it respectful. If an owner asks you not to take a photo, don't.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
+                    <h2 class="font-bold text-red-400 mb-2"><i class="ph-fill ph-x-circle"></i> Don't</h2>
+                    <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1">
+                        <li>No cars on driveways, in front gardens, or outside someone's home.</li>
+                        <li>No photos of people in the car.</li>
+                        <li>No children, ever.</li>
+                        <li>No private or sensitive photos, or anything an owner wouldn't want shared.</li>
+                        <li>No following, waiting for, or trespassing to get a shot.</li>
+                        <li>Don't post the same car again unless it's somewhere else, on another day.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
+                    <h2 class="font-bold text-white">How we keep it private</h2>
+                    <p>Number plates are blurred. Anyone standing near the car is blurred before it goes live. Location is only ever shown as an area of about a square mile, like "Mayfair, London". Hidden location data in your photos is stripped on your phone before upload.</p>
+                    <p>Is your car on here and you'd like it taken down? Email <a class="text-neon-blue underline" href="mailto:hello@sptd.uk">hello@sptd.uk</a> with the link and we'll remove it.</p>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
+                    <h2 class="font-bold text-white">Points</h2>
+                    <p>10 points for every approved spot. 50 extra if you're the first to spot that car on SPTD.</p>
+                </div>
+            </section>
+
+            <!-- REVIEW (admin) -->
+            <section id="view-review" class="view hidden flex-col gap-4 p-4">
+                <h1 class="text-xl font-black">Waiting for approval</h1>
+                <div id="review-list" class="flex flex-col gap-5"></div>
+            </section>
 
         </main>
 
         <!-- BOTTOM NAVIGATION -->
-        <nav id="bottom-nav" class="hidden bg-slate-900/90 backdrop-blur-xl border-t border-slate-800 absolute bottom-0 w-full z-30 safe-bottom">
+        <nav id="bottom-nav" class="bg-slate-900/90 backdrop-blur-xl border-t border-slate-800 absolute bottom-0 w-full z-30 safe-bottom">
             <div class="flex justify-around items-center h-20 px-2 pb-2">
-                <!-- Feed Nav -->
-                <button onclick="switchView('feed')" id="nav-feed" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
-                    <i class="ph-fill ph-house text-2xl"></i>
-                    <span class="text-[10px] font-semibold">Feed</span>
-                </button>
-                
-                <!-- Spot Nav (Camera Button) -->
-                <button onclick="switchView('spot')" aria-label="Spot a car" class="relative -top-5 w-16 h-16 bg-gradient-to-tr from-neon-blue to-neon-green rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.3)] active:scale-95 transition-transform border-4 border-slate-900">
+                <a href="#feed" id="nav-feed" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
+                    <i class="ph-fill ph-house text-2xl"></i><span class="text-[10px] font-semibold">Feed</span>
+                </a>
+                <a href="#top" id="nav-top" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
+                    <i class="ph-fill ph-trophy text-2xl"></i><span class="text-[10px] font-semibold">Top</span>
+                </a>
+                <a href="#spot" aria-label="Spot a car" class="relative -top-5 w-16 h-16 bg-gradient-to-tr from-neon-blue to-neon-green rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:scale-105 transition-transform border-4 border-slate-900 shrink-0">
                     <i class="ph-fill ph-camera text-slate-900 text-2xl"></i>
-                </button>
-                
-                <!-- Profile Nav -->
-                <button onclick="switchView('profile')" id="nav-profile" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
-                    <i class="ph-fill ph-user text-2xl"></i>
-                    <span class="text-[10px] font-semibold">Profile</span>
-                </button>
+                </a>
+                <a href="#rules" id="nav-rules" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
+                    <i class="ph-fill ph-list-checks text-2xl"></i><span class="text-[10px] font-semibold">Rules</span>
+                </a>
+                <a href="#profile" id="nav-profile" class="nav-btn flex-1 flex flex-col items-center gap-1 text-slate-500 hover:text-white transition-colors">
+                    <i class="ph-fill ph-user text-2xl"></i><span class="text-[10px] font-semibold">Me</span>
+                </a>
             </div>
         </nav>
 
-        <!-- Success Toast -->
-        <div id="toast" class="absolute top-20 left-1/2 transform -translate-x-1/2 bg-neon-green text-black px-4 py-2 rounded-full font-bold text-sm shadow-lg transition-all duration-300 -translate-y-20 opacity-0 z-50 flex items-center gap-2">
-            <i class="ph-fill ph-check-circle text-lg"></i>
-            <span>Spot Posted! +75 Pts</span>
+        <!-- BLUR EDITOR -->
+        <div id="editor" class="hidden absolute inset-0 z-[70] bg-black flex-col">
+            <div class="flex items-center justify-between px-4 pt-12 pb-3 text-sm">
+                <button type="button" id="ed-cancel" class="text-slate-300 font-semibold px-2 py-2">Cancel</button>
+                <span class="text-slate-300">Drag a box over the plate and faces</span>
+                <button type="button" id="ed-done" class="bg-neon-blue text-slate-900 font-bold rounded-full px-4 py-2">Done</button>
+            </div>
+            <div id="ed-stage" class="flex-1 flex items-center justify-center overflow-hidden touch-none select-none relative">
+                <canvas id="ed-canvas" class="max-w-full max-h-full"></canvas>
+                <div id="ed-box" class="hidden absolute border-2 border-neon-blue bg-neon-blue/20 pointer-events-none"></div>
+            </div>
+            <div class="flex justify-center gap-3 px-4 pt-3 pb-10">
+                <button type="button" id="ed-undo" class="bg-slate-800 text-white font-semibold rounded-full px-5 py-2 disabled:opacity-40"><i class="ph ph-arrow-counter-clockwise"></i> Undo</button>
+            </div>
         </div>
 
+        <!-- Toast -->
+        <div id="toast" role="status" class="absolute top-20 left-1/2 transform -translate-x-1/2 bg-neon-green text-black px-4 py-2 rounded-full font-bold text-sm shadow-lg transition-all duration-300 -translate-y-20 opacity-0 z-[80] flex items-center gap-2 pointer-events-none max-w-[90%]">
+            <i class="ph-fill ph-check-circle text-lg"></i>
+            <span id="toast-text">Done</span>
+        </div>
     </div>
+
 
     <script>
         // --- Supabase config ---
-        // Project Settings > API in the Supabase dashboard. The anon/publishable key is
-        // safe to expose in the browser; your data is protected by Row Level Security.
+        // The anon key is safe in the browser; data is protected by Row Level Security.
         const SUPABASE_URL = 'https://ucnqhcxsomfelpgmruhb.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjbnFoY3hzb21mZWxwZ21ydWhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTY0MjEsImV4cCI6MjEwMDQ3MjQyMX0.GLjovp90NfWhl9tHgqF4B1nc4xAekLbOBGudrU9OIK0';
-
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // DOM Elements
-        const viewLogin = document.getElementById('view-login');
-        const loginLoader = document.getElementById('login-loader');
-        const loginForm = document.getElementById('login-form');
-        const loginEmail = document.getElementById('login-email');
-        const loginBtn = document.getElementById('login-btn');
-        const loginBtnLabel = document.getElementById('login-btn-label');
-        const loginError = document.getElementById('login-error');
-        const loginSent = document.getElementById('login-sent');
-        const mainHeader = document.getElementById('main-header');
-        const mainContent = document.getElementById('main-content');
-        const bottomNav = document.getElementById('bottom-nav');
-        
-        const views = {
-            feed: document.getElementById('view-feed'),
-            spot: document.getElementById('view-spot'),
-            profile: document.getElementById('view-profile')
+        const SITE = {
+            version: '1.1.0',
+            url: 'https://www.sptd.uk/',
+            collection: 'https://carbonography.co.uk/gallery/',
+            bucket: 'sptd-spots',
+            maxPhotos: 4,
+            maxPx: 2000,          // longest side of an uploaded photo
+            jpegQuality: 0.85,
+            mileDeg: 0.0145,      // ~1 mile of latitude; location is snapped to this grid
+            pageSize: 12,
         };
-        
-        const navButtons = {
-            feed: document.getElementById('nav-feed'),
-            profile: document.getElementById('nav-profile')
-        };
+        document.getElementById('app-version').textContent = 'v' + SITE.version;
 
-        // UI State
-        let currentView = 'feed';
-
-        // --- Visibility helpers ---
-        // Always toggle classes, never inline styles, so one method controls display.
-        function show(el, display = 'block') {
-            el.classList.remove('hidden');
-            el.classList.add(display);
+        // ---------- Small helpers ----------
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        function show(el, display = 'block') { el.classList.remove('hidden'); el.classList.add(display); }
+        function hide(el, display = 'block') { el.classList.remove(display); el.classList.add('hidden'); }
+        function timeAgo(iso) {
+            const s = (Date.now() - new Date(iso).getTime()) / 1000;
+            if (s < 60) return 'just now';
+            if (s < 3600) return Math.floor(s / 60) + ' min ago';
+            if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+            if (s < 86400 * 7) return Math.floor(s / 86400) + ' d ago';
+            return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
         }
-        function hide(el, display = 'block') {
-            el.classList.remove(display);
-            el.classList.add('hidden');
+        let toastTimer;
+        function toast(text, bad = false) {
+            const t = $('toast');
+            $('toast-text').textContent = text;
+            t.classList.toggle('bg-neon-green', !bad);
+            t.classList.toggle('bg-red-400', bad);
+            t.classList.remove('-translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('-translate-y-20', 'opacity-0'), 2600);
         }
 
-        // --- Auth ---
+        // ---------- State ----------
+        let user = null;
+        let profile = null;
+        let isAdmin = false;
+        const catalogue = [];
+        const catBySlug = new Map();
+
+        // ---------- Car list (from the Carbonography Collection) ----------
+        const catalogueReady = fetch('catalogue.json').then((r) => r.json()).then((d) => {
+            for (const r of d.rows) {
+                const c = { slug: r[0], make: r[1], model: r[2], variant: r[3], year: r[4], kind: r[5], img: r[6] || r[0] + '.webp' };
+                c.name = `${c.make} ${c.model}`.trim();
+                c.full = [c.make, c.model, c.variant].filter(Boolean).join(' ');
+                c.search = (c.full + ' ' + c.year).toLowerCase();
+                catalogue.push(c);
+                catBySlug.set(c.slug, c);
+            }
+        }).catch(() => {});
+        const thumbUrl = (c) => SITE.collection + 'thumbs/' + c.slug + '.webp';
+        const imageUrl = (c) => SITE.collection + 'images/' + c.img;
+        const factUrl = (c) => SITE.collection + c.slug + '/';
+        function carName(spot) {
+            const c = spot.car_slug && catBySlug.get(spot.car_slug);
+            return c ? { make: c.make, model: [c.model, c.variant].filter(Boolean).join(' ') } : { make: spot.make, model: spot.model };
+        }
+
+        // ---------- Photos from storage (signed links, cached) ----------
+        const urlCache = new Map();
+        async function photoUrls(paths) {
+            const need = paths.filter((p) => !urlCache.has(p));
+            if (need.length) {
+                const { data } = await sb.storage.from(SITE.bucket).createSignedUrls(need, 3600);
+                (data || []).forEach((d) => d.signedUrl && urlCache.set(d.path, d.signedUrl));
+            }
+            return paths.map((p) => urlCache.get(p) || '');
+        }
+
+        // ---------- Routing (#feed, #spot, #car/<key>, #s/<id> …) ----------
+        const views = ['feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review'];
+        const needsSignIn = new Set(['spot', 'profile', 'review', 'sent']);
+        const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile' };
+
+        function route() {
+            const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+            let [name, arg] = hash.split('/');
+            if (name === 's') name = 'detail';
+            if (!views.includes(name)) name = 'feed';
+            if (needsSignIn.has(name) && !user) { openLogin(); if (!currentView) showView('feed'); return; }
+            if (name === 'review' && !isAdmin) name = 'feed';
+            showView(name);
+            $('main-content').scrollTop = 0;
+            if (name === 'feed') loadFeed(true);
+            else if (name === 'top') loadTop();
+            else if (name === 'profile') loadProfileView();
+            else if (name === 'detail') loadDetail(arg);
+            else if (name === 'car') loadCar(arg);
+            else if (name === 'review') loadReview();
+        }
+        let currentView = null;
+        function showView(name) {
+            views.forEach((v) => { const el = $('view-' + v); el.classList.toggle('hidden', v !== name); if (v === name) el.classList.add('flex'); });
+            document.querySelectorAll('.nav-btn').forEach((b) => { b.classList.remove('text-white'); b.classList.add('text-slate-500'); b.removeAttribute('aria-current'); });
+            const nav = navFor[name] && $('nav-' + navFor[name]);
+            if (nav) { nav.classList.add('text-white'); nav.classList.remove('text-slate-500'); nav.setAttribute('aria-current', 'page'); }
+            currentView = name;
+        }
+        window.addEventListener('hashchange', route);
+
+        // ---------- Login screen (sign-in kept from v1) ----------
+        const viewLogin = $('view-login');
+        const loginLoader = $('login-loader');
+        const loginForm = $('login-form');
+        const loginEmail = $('login-email');
+        const loginBtn = $('login-btn');
+        const loginBtnLabel = $('login-btn-label');
+        const loginError = $('login-error');
+        const loginSent = $('login-sent');
+
+        function openLogin() {
+            show(viewLogin, 'flex');
+            setTimeout(() => viewLogin.classList.remove('opacity-0'), 10);
+        }
+        function closeLogin() {
+            viewLogin.classList.add('opacity-0');
+            setTimeout(() => hide(viewLogin, 'flex'), 300);
+            try { localStorage.setItem('sptd-seen', '1'); } catch (e) {}
+        }
+        $('login-browse').addEventListener('click', () => { closeLogin(); if (needsSignIn.has(currentView)) location.hash = '#feed'; });
 
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = loginEmail.value.trim();
             hide(loginError);
-
             if (!loginEmail.checkValidity() || !email) {
                 loginError.textContent = 'Enter a valid email address.';
-                show(loginError);
-                loginEmail.focus();
-                return;
+                show(loginError); loginEmail.focus(); return;
             }
-
-            loginBtn.disabled = true;
-            loginBtnLabel.textContent = 'Sending...';
-
-            const { error } = await sb.auth.signInWithOtp({
-                email,
-                options: { emailRedirectTo: window.location.origin + window.location.pathname }
-            });
-
-            loginBtn.disabled = false;
-            loginBtnLabel.textContent = 'Send code';
-
+            loginBtn.disabled = true; loginBtnLabel.textContent = 'Sending...';
+            const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
+            loginBtn.disabled = false; loginBtnLabel.textContent = 'Send code';
             if (error) {
-                loginError.textContent = error.status === 429
-                    ? 'Too many sign-in emails sent. Wait a few minutes and try again.'
-                    : error.message;
-                show(loginError);
-                return;
+                loginError.textContent = error.status === 429 ? 'Too many sign-in emails sent. Wait a few minutes and try again.' : error.message;
+                show(loginError); return;
             }
-
-            document.getElementById('login-sent-email').textContent = email;
-            hide(loginForm);
-            show(loginSent);
+            $('login-sent-email').textContent = email;
+            hide(loginForm); show(loginSent);
         });
 
-        const otpInput = document.getElementById('otp');
-        const otpError = document.getElementById('otp-error');
-        const verifyBtn = document.getElementById('verify');
-
-        document.getElementById('login-retry').addEventListener('click', () => {
-            otpInput.value = '';
-            hide(otpError);
-            hide(loginSent);
-            show(loginForm);
-            loginEmail.focus();
+        const otpInput = $('otp');
+        const otpError = $('otp-error');
+        const verifyBtn = $('verify');
+        $('login-retry').addEventListener('click', () => {
+            otpInput.value = ''; hide(otpError); hide(loginSent); show(loginForm); loginEmail.focus();
         });
-
         verifyBtn.addEventListener('click', async () => {
             const token = otpInput.value.trim();
             hide(otpError);
-            if (!token) {
-                otpError.textContent = 'Enter the code from your email.';
-                show(otpError);
-                return;
-            }
-
-            verifyBtn.disabled = true;
-            verifyBtn.textContent = 'Checking...';
-
-            const { error } = await sb.auth.verifyOtp({
-                email: loginEmail.value.trim(),
-                token,
-                type: 'email'
-            });
-
-            verifyBtn.disabled = false;
-            verifyBtn.textContent = 'Sign in';
-
-            if (error) {
-                otpError.textContent = 'That code is invalid or has expired.';
-                show(otpError);
-            }
-            // On success, onAuthStateChange calls enterApp()
+            if (!token) { otpError.textContent = 'Enter the code from your email.'; show(otpError); return; }
+            verifyBtn.disabled = true; verifyBtn.textContent = 'Checking...';
+            const { error } = await sb.auth.verifyOtp({ email: loginEmail.value.trim(), token, type: 'email' });
+            verifyBtn.disabled = false; verifyBtn.textContent = 'Sign in';
+            if (error) { otpError.textContent = 'That code is invalid or has expired.'; show(otpError); }
         });
 
-        function enterApp(user) {
-            // Fill profile from the signed-in user
-            const email = user.email || '';
-            const name = email.split('@')[0];
-            document.getElementById('profile-name').textContent = name;
-            document.getElementById('profile-email').textContent = email;
-            document.getElementById('profile-avatar').src =
-                'https://ui-avatars.com/api/?name=' + encodeURIComponent(name) + '&background=1e293b&color=fff&size=100';
+        async function logout() { await sb.auth.signOut(); }
 
-            hide(loginLoader, 'flex');
-            viewLogin.classList.add('opacity-0');
-            setTimeout(() => {
-                hide(viewLogin, 'flex');
-                show(mainContent);
-                show(bottomNav);
-                switchView('feed'); // handles the header
-            }, 300);
-        }
-
-        function leaveApp() {
-            hide(mainHeader, 'flex');
-            hide(mainContent);
-            hide(bottomNav);
-
-            // Reset login form
-            hide(loginSent);
-            show(loginForm);
-            loginEmail.value = '';
-
-            show(viewLogin, 'flex');
-            setTimeout(() => viewLogin.classList.remove('opacity-0'), 10);
-
-            cancelSpot();
-        }
-
-        async function logout() {
-            await sb.auth.signOut();
-            // onAuthStateChange handles the UI
-        }
-
-        // Returning from a magic link: show the loader while Supabase reads the token from the URL
         if (window.location.hash.includes('access_token') || window.location.search.includes('code=')) {
-            show(loginLoader, 'flex');
+            openLogin(); show(loginLoader, 'flex');
         }
 
-        let inApp = false;
+        let started = false;
         sb.auth.onAuthStateChange((event, session) => {
-            if (session && !inApp) {
-                inApp = true;
-                // Tidy the token out of the address bar
-                if (window.location.hash || window.location.search) {
-                    history.replaceState(null, '', window.location.pathname);
-                }
-                enterApp(session.user);
-            } else if (!session && inApp) {
-                inApp = false;
-                leaveApp();
-            } else if (!session) {
-                hide(loginLoader, 'flex');
+            const newUser = session?.user || null;
+            const changed = (newUser?.id || null) !== (user?.id || null);
+            user = newUser;
+            if (window.location.hash.includes('access_token')) history.replaceState(null, '', window.location.pathname + '#feed');
+            if (!started) { started = true; setTimeout(boot, 0); return; }
+            if (changed) setTimeout(onUserChanged, 0);
+        });
+
+        async function boot() {
+            await catalogueReady;
+            await onUserChanged(true);
+            let seen = false;
+            try { seen = !!localStorage.getItem('sptd-seen'); } catch (e) {}
+            if (!user && !seen && (!location.hash || location.hash === '#feed')) openLogin();
+        }
+
+        async function onUserChanged(first = false) {
+            hide(loginLoader, 'flex');
+            profile = null; isAdmin = false;
+            if (user) {
+                closeLogin();
+                hide(loginSent); show(loginForm); loginEmail.value = ''; otpInput.value = '';
+                const [{ data: prof }, { data: adm }] = await Promise.all([
+                    sb.from('sptd_profiles').select('*').eq('user_id', user.id).maybeSingle(),
+                    sb.rpc('sptd_is_admin'),
+                ]);
+                profile = prof; isAdmin = !!adm;
+            }
+            renderHeader();
+            if (isAdmin) refreshReviewCount();
+            if (!first && !user && needsSignIn.has(currentView)) { location.hash = '#feed'; return; }
+            route();
+        }
+
+        function renderHeader() {
+            $('hdr-signin').classList.toggle('hidden', !!user);
+            $('hdr-points').classList.toggle('hidden', !user);
+            $('hdr-points').classList.add('flex');
+            $('header-points').textContent = (profile?.points || 0).toLocaleString('en-GB');
+            $('hdr-review').classList.toggle('hidden', !isAdmin);
+            $('hdr-review').classList.add('flex');
+        }
+
+        async function refreshReviewCount() {
+            const { count } = await sb.from('sptd_spots').select('id', { count: 'exact', head: true }).eq('status', 'pending');
+            $('hdr-review-count').textContent = count || 0;
+        }
+
+        // ---------- Spot cards ----------
+        function spotCard(s, url) {
+            const n = carName(s);
+            const by = s.username ? '@' + s.username : 'a spotter';
+            return `
+            <article class="bg-slate-800 rounded-3xl overflow-hidden shadow-lg border border-slate-700/50">
+                <a href="#s/${s.id}" class="block relative aspect-[4/3] w-full bg-slate-700">
+                    <img src="${esc(url)}" alt="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}" loading="lazy" class="w-full h-full object-cover">
+                    <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/10">
+                        <i class="ph-fill ph-map-pin text-neon-blue text-sm"></i><span class="text-xs font-medium">${esc(s.area)}</span>
+                    </div>
+                    ${s.first_spot ? '<div class="absolute top-3 right-3 bg-neon-green text-black px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wide">First spot</div>' : ''}
+                    ${s.photos.length > 1 ? `<div class="absolute bottom-3 right-3 bg-black/60 px-2 py-0.5 rounded-full text-xs"><i class="ph ph-images"></i> ${s.photos.length}</div>` : ''}
+                </a>
+                <div class="p-4">
+                    <a href="#car/${encodeURIComponent(s.car_key)}" class="block">
+                        <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">${esc(n.make)}</p>
+                        <h3 class="text-xl font-bold leading-tight">${esc(n.model)}</h3>
+                    </a>
+                    ${s.caption ? `<p class="text-sm text-slate-300 mt-2 line-clamp-2">${esc(s.caption)}</p>` : ''}
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-700/50 text-xs text-slate-400">
+                        <span>${esc(by)} · ${timeAgo(s.reviewed_at || s.created_at)}</span>
+                        <button type="button" class="share-btn flex items-center gap-1 text-white font-semibold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}"><i class="ph ph-share-network text-lg"></i> Share</button>
+                    </div>
+                </div>
+            </article>`;
+        }
+
+        document.addEventListener('click', async (e) => {
+            const b = e.target.closest('.share-btn');
+            if (!b) return;
+            const data = { title: b.dataset.title + ' | SPTD', text: b.dataset.title + ' 📸 on SPTD', url: b.dataset.url };
+            if (navigator.share) { try { await navigator.share(data); } catch (err) {} return; }
+            try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch (err) { prompt('Copy this link', data.url); }
+        });
+
+        // ---------- Feed ----------
+        let feedPage = 0;
+        async function loadFeed(reset) {
+            if (reset) { feedPage = 0; $('feed-list').innerHTML = skeleton(2); }
+            const from = feedPage * SITE.pageSize;
+            const { data, error } = await sb.from('sptd_feed').select('*').order('reviewed_at', { ascending: false }).range(from, from + SITE.pageSize - 1);
+            if (reset) $('feed-list').innerHTML = '';
+            if (error) { $('feed-list').innerHTML = '<p class="text-red-400 text-sm">Couldn\'t load spots. Pull down to try again.</p>'; return; }
+            const urls = await photoUrls(data.map((s) => s.photos[0]));
+            $('feed-list').insertAdjacentHTML('beforeend', data.map((s, i) => spotCard(s, urls[i])).join(''));
+            $('feed-empty').classList.toggle('hidden', !(reset && !data.length));
+            $('feed-more').classList.toggle('hidden', data.length < SITE.pageSize);
+            feedPage++;
+        }
+        $('feed-more').addEventListener('click', () => loadFeed(false));
+        const skeleton = (n) => Array.from({ length: n }, () => '<div class="bg-slate-800 rounded-3xl aspect-[4/3] animate-pulse"></div>').join('');
+
+        // ---------- Spot detail ----------
+        async function loadDetail(id) {
+            const el = $('view-detail');
+            el.innerHTML = '<div class="p-4">' + skeleton(1) + '</div>';
+            const { data: s } = await sb.from('sptd_feed').select('*').eq('id', id).maybeSingle();
+            if (!s) { el.innerHTML = '<p class="p-8 text-center text-slate-400">This spot isn\'t available.</p>'; return; }
+            const urls = await photoUrls(s.photos);
+            const n = carName(s);
+            const title = `${n.make} ${n.model} spotted in ${s.area}`;
+            document.title = title + ' | SPTD';
+            el.innerHTML = `
+                <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar bg-black">
+                    ${urls.map((u) => `<img src="${esc(u)}" alt="${esc(title)}" class="w-full shrink-0 snap-center object-contain max-h-[70vh]">`).join('')}
+                </div>
+                ${urls.length > 1 ? `<p class="text-center text-xs text-slate-500 mt-2">Swipe for ${urls.length} photos</p>` : ''}
+                <div class="p-5 flex flex-col gap-3">
+                    <div>
+                        <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">${esc(n.make)}</p>
+                        <h1 class="text-3xl font-black leading-tight">${esc(n.model)}</h1>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-sm">
+                        <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(s.area)}</span>
+                        <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-clock"></i> ${timeAgo(s.created_at)}</span>
+                        <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-user"></i> ${esc(s.username ? '@' + s.username : 'a spotter')}</span>
+                        ${s.first_spot ? '<span class="bg-neon-green text-black font-bold px-3 py-1 rounded-full">First spot</span>' : ''}
+                    </div>
+                    ${s.caption ? `<p class="text-slate-300">${esc(s.caption)}</p>` : ''}
+                    <div class="grid grid-cols-2 gap-2 mt-2">
+                        <a href="#car/${encodeURIComponent(s.car_key)}" class="bg-slate-800 rounded-xl py-3 text-center font-bold">All spots of this car</a>
+                        <button type="button" class="share-btn bg-neon-blue text-slate-900 rounded-xl py-3 font-bold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(title)}"><i class="ph-bold ph-share-network"></i> Share</button>
+                    </div>
+                </div>`;
+        }
+
+        // ---------- Car page ----------
+        async function loadCar(key) {
+            const el = $('view-car');
+            el.innerHTML = '<div class="p-4">' + skeleton(1) + '</div>';
+            const { data } = await sb.from('sptd_feed').select('*').eq('car_key', key).order('created_at', { ascending: false }).limit(60);
+            const spots = data || [];
+            const c = catBySlug.get(key);
+            const n = c ? { make: c.make, model: [c.model, c.variant].filter(Boolean).join(' ') } : spots[0] ? carName(spots[0]) : { make: '', model: 'Unknown car' };
+            const title = `${n.make} ${n.model}`.trim();
+            document.title = title + ' spotted | SPTD';
+            const urls = await photoUrls(spots.map((s) => s.photos[0]));
+            const areas = [...new Set(spots.map((s) => s.area))].slice(0, 6);
+            el.innerHTML = `
+                ${c ? `<div class="relative bg-gradient-to-b from-slate-800 to-slate-900 pt-4">
+                    <img src="${esc(imageUrl(c))}" alt="${esc(title)}" class="w-full aspect-[16/10] object-contain">
+                </div>` : ''}
+                <div class="p-5 flex flex-col gap-3">
+                    <div>
+                        <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">${esc(n.make)}${c && c.year ? ' · ' + esc(c.year) : ''}${c && c.kind === 'b' ? ' · Bike' : ''}</p>
+                        <h1 class="text-3xl font-black leading-tight">${esc(n.model)}</h1>
+                    </div>
+                    <p class="text-slate-300"><b class="text-white">${spots.length}</b> ${spots.length === 1 ? 'spot' : 'spots'}${areas.length ? ' · ' + areas.map(esc).join(', ') : ''}</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${c ? `<a href="${esc(factUrl(c))}" target="_blank" rel="noopener" class="bg-slate-800 rounded-xl py-3 text-center font-bold"><i class="ph ph-file-text"></i> Fact sheet</a>` : '<span></span>'}
+                        <button type="button" class="share-btn bg-neon-blue text-slate-900 rounded-xl py-3 font-bold" data-url="${SITE.url}#car/${encodeURIComponent(key)}" data-title="${esc(title)}: every spot"><i class="ph-bold ph-share-network"></i> Share</button>
+                    </div>
+                    <a href="#spot" data-car="${esc(key)}" class="spot-this text-center text-neon-blue font-bold py-2">Spotted one? Add yours</a>
+                </div>
+                <div class="grid grid-cols-2 gap-2 px-4 pb-4">
+                    ${spots.map((s, i) => `<a href="#s/${s.id}" class="relative block aspect-square rounded-2xl overflow-hidden bg-slate-800">
+                        <img src="${esc(urls[i])}" alt="" loading="lazy" class="w-full h-full object-cover">
+                        <span class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-2 text-xs">${esc(s.area)}<br><span class="text-slate-400">${timeAgo(s.created_at)}</span></span>
+                    </a>`).join('') || '<p class="col-span-2 text-center text-slate-400 py-8">No spots yet. Be the first.</p>'}
+                </div>`;
+        }
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('.spot-this');
+            if (a && catBySlug.has(a.dataset.car)) pendingCar = catBySlug.get(a.dataset.car);
+        });
+
+        // ---------- Leaderboard ----------
+        async function loadTop() {
+            const { data } = await sb.from('sptd_profiles').select('user_id, username, points, spots').gt('points', 0).order('points', { ascending: false }).limit(50);
+            const medal = ['text-yellow-300', 'text-slate-300', 'text-orange-400'];
+            $('top-list').innerHTML = (data || []).map((p, i) => `
+                <li class="flex items-center gap-3 bg-slate-800 rounded-2xl px-4 py-3 border ${user && p.user_id === user.id ? 'border-neon-blue' : 'border-slate-700/50'}">
+                    <span class="w-7 text-center font-black ${medal[i] || 'text-slate-500'}">${i + 1}</span>
+                    <span class="flex-1 font-bold truncate">@${esc(p.username || 'spotter')}</span>
+                    <span class="text-xs text-slate-400">${p.spots} spots</span>
+                    <span class="font-black text-neon-green w-16 text-right">${p.points.toLocaleString('en-GB')}</span>
+                </li>`).join('') || '<li class="text-center text-slate-400 py-8">No points yet. Get spotting.</li>';
+        }
+
+        // ---------- Profile ----------
+        async function loadProfileView() {
+            const { data: prof } = await sb.from('sptd_profiles').select('*').eq('user_id', user.id).maybeSingle();
+            profile = prof; renderHeader();
+            const name = profile?.username;
+            $('profile-name').textContent = name ? '@' + name : 'New spotter';
+            $('profile-initial').textContent = (name || user.email || '?')[0].toUpperCase();
+            $('profile-email').textContent = user.email || '';
+            $('profile-spots').textContent = profile?.spots || 0;
+            $('profile-points').textContent = (profile?.points || 0).toLocaleString('en-GB');
+            $('username-form').classList.toggle('hidden', !!name);
+            $('username-form').classList.add('flex');
+            $('btn-rename').classList.toggle('hidden', !name);
+            const { data } = await sb.from('sptd_spots').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(60);
+            const mine = data || [];
+            const urls = await photoUrls(mine.map((s) => s.photos[0]));
+            const badge = { pending: ['Waiting', 'bg-yellow-400 text-black'], approved: ['Live', 'bg-neon-green text-black'], declined: ['Not approved', 'bg-red-500 text-white'] };
+            $('my-spots').innerHTML = mine.map((s, i) => {
+                const n = carName(s);
+                const [label, cls] = badge[s.status];
+                const inner = `<img src="${esc(urls[i])}" alt="" loading="lazy" class="w-full aspect-square object-cover">
+                    <span class="absolute top-2 left-2 ${cls} text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">${label}${s.points_awarded ? ' +' + s.points_awarded : ''}</span>
+                    <span class="block p-2 text-sm font-bold truncate">${esc(n.make + ' ' + n.model)}</span>
+                    ${s.status === 'declined' && s.decline_reason ? `<span class="block px-2 pb-2 text-xs text-red-300">${esc(s.decline_reason)}</span>` : ''}`;
+                return s.status === 'approved'
+                    ? `<a href="#s/${s.id}" class="relative block bg-slate-800 rounded-2xl overflow-hidden">${inner}</a>`
+                    : `<div class="relative bg-slate-800 rounded-2xl overflow-hidden">${inner}</div>`;
+            }).join('') || '<p class="col-span-2 text-slate-400 text-sm">Nothing yet. Tap the camera to send your first spot.</p>';
+        }
+
+        $('btn-rename').addEventListener('click', () => {
+            $('username').value = profile?.username || '';
+            show($('username-form'), 'flex');
+            $('username').focus();
+        });
+        $('username-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const err = $('username-error');
+            hide(err);
+            const name = $('username').value.trim().toLowerCase();
+            if (!/^[a-z0-9_]{3,20}$/.test(name)) { err.textContent = 'Use 3 to 20 letters, numbers or _.'; show(err); return; }
+            const res = profile
+                ? await sb.from('sptd_profiles').update({ username: name }).eq('user_id', user.id)
+                : await sb.from('sptd_profiles').insert({ user_id: user.id, username: name });
+            if (res.error) { err.textContent = res.error.code === '23505' ? 'That name is taken. Try another.' : 'Couldn\'t save that. Try again.'; show(err); return; }
+            toast('Saved: @' + name);
+            loadProfileView();
+        });
+
+        // ---------- Spot a car: photos ----------
+        const shots = [];   // { blob, url }
+        let pendingCar = null;
+
+        async function fileToJpeg(file) {
+            // Re-drawing on a canvas also strips EXIF (including GPS) from the photo.
+            let bmp;
+            try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+            catch (e) { bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); }); }
+            const scale = Math.min(1, SITE.maxPx / Math.max(bmp.width, bmp.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+            c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+            return canvasToBlob(c);
+        }
+        const canvasToBlob = (c) => new Promise((res) => c.toBlob(res, 'image/jpeg', SITE.jpegQuality));
+
+        async function addFiles(files) {
+            for (const f of files) {
+                if (shots.length >= SITE.maxPhotos) { toast('Up to 4 photos', true); break; }
+                if (!f.type.startsWith('image/')) continue;
+                try {
+                    const blob = await fileToJpeg(f);
+                    shots.push({ blob, url: URL.createObjectURL(blob), edited: false });
+                } catch (e) { toast('That photo couldn\'t be read', true); }
+            }
+            renderShots();
+            const firstNew = shots.findIndex((s) => !s.edited);
+            if (firstNew >= 0) openEditor(firstNew, 'spot');
+        }
+        $('in-camera').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
+        $('in-library').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
+
+        function renderShots() {
+            $('photo-count').textContent = shots.length;
+            $('photo-grid').innerHTML = shots.map((s, i) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-900">
+                    <button type="button" class="shot-edit w-full h-full" data-i="${i}" aria-label="Blur parts of photo ${i + 1}"><img src="${s.url}" alt="" class="w-full h-full object-cover"></button>
+                    <span class="absolute bottom-1 left-1 text-[10px] font-bold px-1.5 rounded ${s.edited ? 'bg-neon-green text-black' : 'bg-yellow-400 text-black'}">${s.edited ? 'Blurred' : 'Tap to blur'}</span>
+                    <button type="button" class="shot-del absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 text-white text-sm" data-i="${i}" aria-label="Remove photo ${i + 1}">×</button>
+                </div>`).join('');
+        }
+        $('photo-grid').addEventListener('click', (e) => {
+            const del = e.target.closest('.shot-del');
+            if (del) { const [s] = shots.splice(+del.dataset.i, 1); URL.revokeObjectURL(s.url); renderShots(); return; }
+            const ed = e.target.closest('.shot-edit');
+            if (ed) openEditor(+ed.dataset.i, 'spot');
+        });
+
+        // ---------- Blur editor (used by spotters and in review) ----------
+        const ed = { canvas: $('ed-canvas'), stage: $('ed-stage'), box: $('ed-box'), history: [], target: null, start: null };
+        const edCtx = ed.canvas.getContext('2d', { willReadFrequently: true });
+
+        async function openEditor(index, mode, reviewPath) {
+            ed.target = { index, mode, reviewPath };
+            const src = mode === 'spot' ? shots[index].url : (await photoUrls([reviewPath]))[0];
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                ed.canvas.width = img.naturalWidth; ed.canvas.height = img.naturalHeight;
+                edCtx.drawImage(img, 0, 0);
+                ed.history = [];
+                $('ed-undo').disabled = true;
+                show($('editor'), 'flex');
+            };
+            img.onerror = () => toast('Couldn\'t open that photo', true);
+            img.src = src;
+        }
+        function stagePoint(e) {
+            const r = ed.canvas.getBoundingClientRect();
+            return { x: Math.min(Math.max(e.clientX, r.left), r.right), y: Math.min(Math.max(e.clientY, r.top), r.bottom), r };
+        }
+        ed.stage.addEventListener('pointerdown', (e) => {
+            ed.start = stagePoint(e);
+            ed.stage.setPointerCapture(e.pointerId);
+        });
+        ed.stage.addEventListener('pointermove', (e) => {
+            if (!ed.start) return;
+            const p = stagePoint(e), s = ed.start, sr = ed.stage.getBoundingClientRect();
+            Object.assign(ed.box.style, { left: Math.min(s.x, p.x) - sr.left + 'px', top: Math.min(s.y, p.y) - sr.top + 'px', width: Math.abs(p.x - s.x) + 'px', height: Math.abs(p.y - s.y) + 'px' });
+            ed.box.classList.remove('hidden');
+        });
+        ed.stage.addEventListener('pointerup', (e) => {
+            if (!ed.start) return;
+            const p = stagePoint(e), s = ed.start, r = p.r;
+            ed.start = null; ed.box.classList.add('hidden');
+            const k = ed.canvas.width / r.width;
+            let x = (Math.min(s.x, p.x) - r.left) * k, y = (Math.min(s.y, p.y) - r.top) * k;
+            let w = Math.abs(p.x - s.x) * k, h = Math.abs(p.y - s.y) * k;
+            if (w < 12 || h < 8) { // a tap: blur a plate-sized box around it
+                w = ed.canvas.width * 0.16; h = w * 0.3;
+                x = (s.x - r.left) * k - w / 2; y = (s.y - r.top) * k - h / 2;
+            }
+            x = Math.max(0, x); y = Math.max(0, y);
+            w = Math.min(ed.canvas.width - x, w); h = Math.min(ed.canvas.height - y, h);
+            if (ed.history.length >= 6) ed.history.shift();
+            ed.history.push(edCtx.getImageData(0, 0, ed.canvas.width, ed.canvas.height));
+            $('ed-undo').disabled = false;
+            pixelate(x, y, w, h);
+        });
+        function pixelate(x, y, w, h) {
+            x = Math.round(x); y = Math.round(y); w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
+            const block = Math.max(10, Math.round(Math.max(w, h) / 7));
+            const sw = Math.max(1, Math.round(w / block)), shh = Math.max(1, Math.round(h / block));
+            const tmp = document.createElement('canvas');
+            tmp.width = sw; tmp.height = shh;
+            const t = tmp.getContext('2d');
+            t.filter = 'blur(1px)';
+            t.drawImage(ed.canvas, x, y, w, h, 0, 0, sw, shh);
+            edCtx.imageSmoothingEnabled = false;
+            edCtx.drawImage(tmp, 0, 0, sw, shh, x, y, w, h);
+            edCtx.imageSmoothingEnabled = true;
+        }
+        $('ed-undo').addEventListener('click', () => {
+            const last = ed.history.pop();
+            if (last) edCtx.putImageData(last, 0, 0);
+            $('ed-undo').disabled = !ed.history.length;
+        });
+        $('ed-cancel').addEventListener('click', () => hide($('editor'), 'flex'));
+        $('ed-done').addEventListener('click', async () => {
+            const t = ed.target;
+            const blob = await canvasToBlob(ed.canvas);
+            if (t.mode === 'spot') {
+                const s = shots[t.index];
+                URL.revokeObjectURL(s.url);
+                Object.assign(s, { blob, url: URL.createObjectURL(blob), edited: true });
+                renderShots();
+                hide($('editor'), 'flex');
+                const next = shots.findIndex((x) => !x.edited);
+                if (next >= 0) setTimeout(() => openEditor(next, 'spot'), 250);
+            } else {
+                $('ed-done').disabled = true;
+                const { error } = await sb.storage.from(SITE.bucket).upload(t.reviewPath, blob, { upsert: true, contentType: 'image/jpeg' });
+                $('ed-done').disabled = false;
+                if (error) { toast('Couldn\'t save the blur', true); return; }
+                urlCache.delete(t.reviewPath);
+                hide($('editor'), 'flex');
+                toast('Blur saved');
+                loadReview();
             }
         });
 
-        // Handle View Switching
-        function switchView(viewName) {
-            Object.values(views).forEach(el => hide(el, 'flex'));
-            
-            Object.values(navButtons).forEach(el => {
-                el.classList.remove('text-white');
-                el.classList.add('text-slate-500');
-                el.removeAttribute('aria-current');
-            });
-
-            show(views[viewName], 'flex');
-            
-            if (navButtons[viewName]) {
-                navButtons[viewName].classList.remove('text-slate-500');
-                navButtons[viewName].classList.add('text-white');
-                navButtons[viewName].setAttribute('aria-current', 'page');
+        // ---------- Spot a car: which car ----------
+        let pickedCar = null;
+        function searchCars(q) {
+            q = q.toLowerCase().trim();
+            if (q.length < 2) return [];
+            const words = q.split(/\s+/);
+            return catalogue.filter((c) => words.every((w) => c.search.includes(w))).slice(0, 20);
+        }
+        function carRow(c) {
+            return `<button type="button" class="car-opt flex items-center gap-3 text-left bg-slate-900 hover:bg-slate-700 rounded-xl p-2" data-slug="${esc(c.slug)}">
+                <img src="${esc(thumbUrl(c))}" alt="" loading="lazy" class="w-16 h-12 object-cover rounded-lg bg-slate-800">
+                <span class="flex-1 min-w-0"><span class="block font-bold truncate">${esc(c.full)}</span><span class="block text-xs text-slate-400">${esc(c.year)}${c.kind === 'b' ? ' · Bike' : ''}</span></span>
+            </button>`;
+        }
+        $('car-search').addEventListener('input', (e) => {
+            const r = searchCars(e.target.value);
+            $('car-results').innerHTML = r.map(carRow).join('') ||
+                (e.target.value.trim().length >= 2 ? '<p class="text-sm text-slate-400 px-1">Not found. Tap "Not in the list" below.</p>' : '');
+        });
+        $('car-results').addEventListener('click', (e) => {
+            const b = e.target.closest('.car-opt');
+            if (b) pickCar(catBySlug.get(b.dataset.slug));
+        });
+        function pickCar(c) {
+            pickedCar = c;
+            const box = $('car-picked');
+            if (!c) { hide(box, 'flex'); show($('car-search-wrap')); return; }
+            box.innerHTML = `<img src="${esc(thumbUrl(c))}" alt="" class="w-16 h-12 object-cover rounded-lg">
+                <span class="flex-1 min-w-0"><span class="block font-bold truncate">${esc(c.full)}</span><span class="block text-xs text-slate-400">${esc(c.year)}</span></span>
+                <button type="button" id="car-change" class="text-sm text-neon-blue font-semibold px-2">Change</button>`;
+            show(box, 'flex'); hide($('car-search-wrap')); hide($('car-custom'), 'grid');
+            $('car-results').innerHTML = ''; $('car-search').value = '';
+            $('car-change').addEventListener('click', () => { pickCar(null); $('car-search').focus(); });
+        }
+        $('car-custom-toggle').addEventListener('click', () => {
+            const q = $('car-search').value.trim();
+            show($('car-custom'), 'grid');
+            if (q && !$('car-make').value) {
+                const [make, ...rest] = q.split(/\s+/);
+                $('car-make').value = make; $('car-model').value = rest.join(' ');
             }
+            $('car-make').focus();
+        });
 
-            // Hide main header on spot (camera) view for full screen feel
-            if (viewName === 'spot') {
-                hide(mainHeader, 'flex');
-            } else {
-                show(mainHeader, 'flex');
+        // ---------- Spot a car: where (rounded to ~1 mile, exact never sent) ----------
+        let spotCell = null;
+        function snapToMile(lat, lng) {
+            const dLat = SITE.mileDeg, dLng = SITE.mileDeg / Math.cos(lat * Math.PI / 180);
+            return { lat: +((Math.floor(lat / dLat) + 0.5) * dLat).toFixed(4), lng: +((Math.floor(lng / dLng) + 0.5) * dLng).toFixed(4) };
+        }
+        $('btn-locate').addEventListener('click', () => {
+            if (!navigator.geolocation) { toast('Location isn\'t available. Type the area instead.', true); return; }
+            $('btn-locate-label').textContent = 'Finding you...';
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const c = snapToMile(pos.coords.latitude, pos.coords.longitude);
+                spotCell = c;
+                let area = '';
+                try {
+                    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat=${c.lat}&lon=${c.lng}`, { headers: { 'Accept-Language': 'en-GB' } });
+                    const a = (await r.json()).address || {};
+                    const local = a.suburb || a.neighbourhood || a.quarter || a.city_district || a.village || a.town || '';
+                    const city = a.city || a.town || a.county || '';
+                    area = [local, city !== local ? city : ''].filter(Boolean).join(', ');
+                } catch (e) {}
+                $('spot-area').value = area;
+                $('btn-locate-label').textContent = area ? 'Got it. Edit if you like' : 'Use my location';
+                if (!area) { toast('Found you, but not the area name. Type it in.', true); $('spot-area').focus(); }
+            }, () => {
+                $('btn-locate-label').textContent = 'Use my location';
+                toast('Location blocked. Type the area instead.', true);
+            }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+        });
+
+        // ---------- Spot a car: send ----------
+        function spotFormError(msg) { const e = $('spot-error'); e.textContent = msg; show(e); e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        $('btn-submit').addEventListener('click', async () => {
+            hide($('spot-error'));
+            const make = pickedCar ? pickedCar.make : $('car-make').value.trim();
+            const model = pickedCar ? [pickedCar.model, pickedCar.variant].filter(Boolean).join(' ') : $('car-model').value.trim();
+            const area = $('spot-area').value.trim();
+            if (!shots.length) return spotFormError('Add at least one photo.');
+            if (!make || !model) return spotFormError('Pick the car, or type its make and model.');
+            if (area.length < 2) return spotFormError('Add roughly where you saw it.');
+            if (!$('chk-blur').checked || !$('chk-rules').checked) return spotFormError('Tick both boxes to confirm the rules.');
+            if (!profile?.username) { toast('Pick a spotter name first'); location.hash = '#profile'; return; }
+
+            const btn = $('btn-submit');
+            btn.disabled = true; btn.textContent = 'Uploading...';
+            const id = crypto.randomUUID();
+            const paths = [];
+            try {
+                for (let i = 0; i < shots.length; i++) {
+                    const path = `${user.id}/${id}/${i + 1}.jpg`;
+                    btn.textContent = `Uploading photo ${i + 1} of ${shots.length}...`;
+                    const { error } = await sb.storage.from(SITE.bucket).upload(path, shots[i].blob, { contentType: 'image/jpeg' });
+                    if (error) throw error;
+                    paths.push(path);
+                }
+                btn.textContent = 'Sending...';
+                const { error } = await sb.from('sptd_spots').insert({
+                    id, user_id: user.id, car_slug: pickedCar?.slug || null, make, model, area,
+                    cell: spotCell ? `${spotCell.lat},${spotCell.lng}` : null,
+                    photos: paths, caption: $('spot-caption').value.trim() || null,
+                });
+                if (error) throw error;
+                sb.functions.invoke('sptd-notify', { body: { id } }).catch(() => {});
+                resetSpotForm();
+                location.hash = '#sent';
+            } catch (err) {
+                if (paths.length) sb.storage.from(SITE.bucket).remove(paths).catch(() => {});
+                const dup = String(err?.message || '').includes('SPTD_DUPLICATE');
+                spotFormError(dup ? 'You\'ve already posted this car recently. Spot it somewhere else, another day.' : 'Couldn\'t send that. Check your signal and try again.');
+            } finally {
+                btn.disabled = false; btn.textContent = 'Send for approval';
             }
-            
-            currentView = viewName;
+        });
+        function resetSpotForm() {
+            shots.splice(0).forEach((s) => URL.revokeObjectURL(s.url));
+            renderShots(); pickCar(null); spotCell = null;
+            ['car-make', 'car-model', 'spot-area', 'spot-caption', 'car-search'].forEach((id) => ($(id).value = ''));
+            $('chk-blur').checked = false; $('chk-rules').checked = false;
+            hide($('car-custom'), 'grid');
+            $('btn-locate-label').textContent = 'Use my location';
         }
+        window.addEventListener('hashchange', () => {
+            if (location.hash === '#spot' && pendingCar) { pickCar(pendingCar); pendingCar = null; }
+        });
 
-        // --- Camera / Spotting Logic ---
-        const scanLine = document.getElementById('scan-line');
-        const captureBtn = document.getElementById('capture-btn');
-        const processingOverlay = document.getElementById('processing-overlay');
-        const resultsCard = document.getElementById('results-card');
-        const step2 = document.getElementById('step-2');
-        const step3 = document.getElementById('step-3');
-
-        function takePhoto() {
-            // 1. Show scan animation
-            scanLine.classList.remove('hidden');
-            scanLine.classList.add('animate-scan');
-            captureBtn.disabled = true;
-
-            // 2. Show processing overlay after brief scan
-            setTimeout(() => {
-                scanLine.classList.add('hidden');
-                processingOverlay.classList.remove('hidden');
-                
-                // Simulate API chained sequence
-                setTimeout(() => {
-                    step2.classList.remove('text-slate-500');
-                    step2.classList.add('text-neon-green');
-                }, 800);
-
-                setTimeout(() => {
-                    step3.classList.remove('text-slate-500');
-                    step3.classList.add('text-neon-green');
-                }, 1600);
-
-                // 3. Show Result Card
-                setTimeout(() => {
-                    processingOverlay.classList.add('hidden');
-                    resultsCard.classList.remove('hidden');
-                    // Small delay to allow display:block to render before transforming for animation
-                    setTimeout(() => {
-                        resultsCard.classList.remove('translate-y-full');
-                    }, 50);
-                }, 2200);
-
-            }, 1000);
+        // ---------- Review (admin) ----------
+        async function loadReview() {
+            const list = $('review-list');
+            list.innerHTML = skeleton(1);
+            const { data } = await sb.from('sptd_spots').select('*').eq('status', 'pending').order('created_at', { ascending: true }).limit(30);
+            const spots = data || [];
+            const ids = [...new Set(spots.map((s) => s.user_id))];
+            const { data: profs } = ids.length ? await sb.from('sptd_profiles').select('user_id, username, spots').in('user_id', ids) : { data: [] };
+            const who = new Map((profs || []).map((p) => [p.user_id, p]));
+            const allUrls = await photoUrls(spots.flatMap((s) => s.photos));
+            let k = 0;
+            list.innerHTML = spots.map((s) => {
+                const p = who.get(s.user_id);
+                const c = s.car_slug && catBySlug.get(s.car_slug);
+                const pics = s.photos.map((path) => `<button type="button" class="rv-blur relative shrink-0 w-4/5 snap-center" data-path="${esc(path)}">
+                        <img src="${esc(allUrls[k++])}" alt="" class="w-full rounded-xl">
+                        <span class="absolute bottom-2 left-2 bg-black/70 text-xs px-2 py-1 rounded-full"><i class="ph ph-drop-half"></i> Blur more</span>
+                    </button>`).join('');
+                return `<article class="bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden" data-id="${s.id}">
+                    <div class="flex gap-2 overflow-x-auto snap-x p-3 hide-scrollbar">${pics}</div>
+                    <div class="px-4 pb-4 flex flex-col gap-2">
+                        <div class="flex justify-between gap-2">
+                            <div>
+                                <p class="font-bold text-lg leading-tight">${esc(s.make)} ${esc(s.model)}</p>
+                                <p class="text-xs ${c ? 'text-neon-green' : 'text-yellow-300'}">${c ? 'In the Collection' : 'Not in the list yet'}</p>
+                            </div>
+                            <span class="text-xs text-slate-400 text-right">@${esc(p?.username || '?')}<br>${p?.spots || 0} approved</span>
+                        </div>
+                        <p class="text-sm"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(s.area)} · ${timeAgo(s.created_at)}</p>
+                        ${s.caption ? `<p class="text-sm text-slate-300">"${esc(s.caption)}"</p>` : ''}
+                        ${c ? '' : `<div class="flex gap-2"><input type="search" class="rv-car-q flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" placeholder="Link to a Collection car (once it's added)"></div><div class="rv-car-res flex flex-col gap-1"></div>`}
+                        <div class="grid grid-cols-2 gap-2 mt-1">
+                            <button type="button" class="rv-decline bg-slate-700 rounded-xl py-3 font-bold">Turn down</button>
+                            <button type="button" class="rv-approve bg-neon-green text-black rounded-xl py-3 font-black">Approve</button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('') || '<p class="text-center text-slate-400 py-12"><i class="ph ph-check-circle text-4xl text-neon-green block mb-2"></i>All caught up.</p>';
+            $('hdr-review-count').textContent = spots.length;
         }
-
-        function cancelSpot() {
-            // Reset UI
-            resultsCard.classList.add('translate-y-full');
-            setTimeout(() => {
-                resultsCard.classList.add('hidden');
-            }, 500); // Wait for transition
-            
-            captureBtn.disabled = false;
-            
-            // Reset processing steps
-            step2.classList.add('text-slate-500');
-            step2.classList.remove('text-neon-green');
-            step3.classList.add('text-slate-500');
-            step3.classList.remove('text-neon-green');
-        }
-
-        function confirmPost() {
-            // Hide card
-            cancelSpot();
-            
-            // Show toast
-            const toast = document.getElementById('toast');
-            toast.classList.remove('-translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            
-            // Update Points in header
-            document.getElementById('header-points').innerText = '1,325';
-            
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('-translate-y-20', 'opacity-0');
-                // Switch back to feed after posting
-                switchView('feed');
-            }, 2500);
-        }
+        $('review-list').addEventListener('click', async (e) => {
+            const card = e.target.closest('article[data-id]');
+            if (!card) return;
+            const id = card.dataset.id;
+            if (e.target.closest('.rv-blur')) { openEditor(0, 'review', e.target.closest('.rv-blur').dataset.path); return; }
+            const opt = e.target.closest('.car-opt');
+            if (opt) {
+                const c = catBySlug.get(opt.dataset.slug);
+                const { error } = await sb.from('sptd_spots').update({ car_slug: c.slug, make: c.make, model: [c.model, c.variant].filter(Boolean).join(' ') }).eq('id', id);
+                if (error) return toast('Couldn\'t link that car', true);
+                toast('Linked to ' + c.full); loadReview(); return;
+            }
+            if (e.target.closest('.rv-approve')) {
+                const { error } = await sb.from('sptd_spots').update({ status: 'approved' }).eq('id', id);
+                if (error) return toast('Couldn\'t approve', true);
+                toast('Approved and live'); card.remove(); refreshReviewCount(); return;
+            }
+            if (e.target.closest('.rv-decline')) {
+                const reason = prompt('Why? (the spotter sees this)', 'Breaks the spotting rules');
+                if (reason === null) return;
+                const { error } = await sb.from('sptd_spots').update({ status: 'declined', decline_reason: reason.trim() || null }).eq('id', id);
+                if (error) return toast('Couldn\'t update', true);
+                toast('Turned down'); card.remove(); refreshReviewCount();
+            }
+        });
+        $('review-list').addEventListener('input', (e) => {
+            const q = e.target.closest('.rv-car-q');
+            if (!q) return;
+            q.closest('article').querySelector('.rv-car-res').innerHTML = searchCars(q.value).slice(0, 6).map(carRow).join('');
+        });
 
     </script>
 </body>

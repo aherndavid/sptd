@@ -1,0 +1,86 @@
+# SPTD (Spotted): setup
+
+**v1.1.0 (18 Dec 2026).** People spot a car, blur the plate, pick the car, say roughly where, and send it. You approve it on the site and it goes live. Same Supabase project as Carbonography (`ucnqhcxsomfelpgmruhb`), and the same email-code sign-in.
+
+## What's on the site
+
+- **Feed** (`/#feed`): approved spots, newest first. Anyone can look; no sign-in needed.
+- **Spot** (camera button): photos (up to 4), which car, roughly where, two rule ticks, **Send for approval**. Sign-in needed.
+- **Car page** (`/#car/<slug>`): the Collection picture, a **Fact sheet** link to carbonography.co.uk, and every spot of that car. This is the link for Instagram posts.
+- **Spot page** (`/#s/<id>`): one spot, all its photos, Share.
+- **Top**: leaderboard. **Rules**: the spotting rules. **Me**: spotter name, points, my spots with their status.
+- **Review** (pink badge in the header, admins only): pending spots, oldest first.
+
+## Privacy built in
+
+- **Plates**: after picking a photo, the blur editor opens. Drag a box over the plate or a face, or tap for a plate-sized box. Undo works. You can blur more in Review (tap a photo, **Blur more**) and it overwrites the stored photo.
+- **Location**: "Use my location" snaps the phone's position to the middle of a ~1 mile square *on the phone*, then looks up the area name ("Mayfair, London"). The exact position is never sent or stored. People can also just type the area.
+- **Photo data**: every photo is redrawn on the phone before upload, which strips hidden EXIF data, including GPS.
+- **Storage**: photos are private. Anyone can see photos of approved spots; pending ones only the spotter and admins.
+
+## Points
+
+- **10** per approved spot, **+50** if it's the first approved spot of that car ever. Turning down a spot that was approved takes its points back.
+- Change the numbers: `sptd_points_per_spot()` and `sptd_first_spot_bonus()` at the top of the SQL file, then re-run it. Also change the wording on the Top and Rules pages in index.html.
+- **Same car again**: a spotter can't post the same car within 24 hours anywhere, or in the same ~1 mile square within 7 days. Other spotters can. Change the intervals in `sptd_check_duplicate()`.
+
+## 1. Database (2 minutes)
+
+Supabase → **SQL Editor** → New query → paste all of `supabase/migrations/20261218_sptd_spots.sql` → **Run**. Safe to run again.
+
+Creates `sptd_profiles`, `sptd_spots`, the `sptd_feed` view, the private `sptd-spots` bucket and all the security rules. Admins are david@carbonography.co.uk and davidpaulahern@gmail.com (`sptd_admins` table at the top of the file).
+
+## 2. Alert emails (optional, recommended)
+
+Supabase → Edge Functions → **Deploy a new function** → **Via editor** → name `sptd-notify` → paste the code from `supabase/functions/sptd-notify/index.ts` → deploy. Leave **Verify JWT on**.
+
+Or: `npx supabase functions deploy sptd-notify --project-ref ucnqhcxsomfelpgmruhb`
+
+It uses the secrets Carbonography already has (`RESEND_API_KEY`, `NOTIFY_EMAIL`). Each new spot emails you the photos, car, area and a **Review it** button. Without it, check the pink badge on the site.
+
+## 3. Sign-in redirect
+
+Supabase → Authentication → **URL Configuration** → Redirect URLs → add `https://www.sptd.uk/**` (and `http://localhost:8001/**` for testing). Probably done already, since sign-in worked before.
+
+## 4. Test
+
+1. Open the site, sign in, go to **Me** and pick a spotter name.
+2. Camera button → add a photo → blur → pick a car → **Use my location** → tick both → **Send for approval**.
+3. The pink badge shows 1 (and the alert email arrives). Tap it → **Approve**.
+4. The spot is on the Feed; your points show in the header (60 if it's the first of that car).
+
+## Approving
+
+- **Approve**: live straight away, points awarded.
+- **Turn down**: asks for a reason, which the spotter sees under **Me**.
+- **Blur more**: tap any photo first (people standing near the car, a plate they missed).
+- **Not in the list yet** (e.g. a T.50): approve it as it is, and its page lives at `/#car/x-gordon-murray-t-50`. Once you add the car to the Collection and refresh the list (below), type it in that spot's **Link to a Collection car** box, or run:
+  ```sql
+  update public.sptd_spots set car_slug = '<collection slug>' where car_key = 'x-gordon-murray-t-50';
+  ```
+
+## The car list
+
+`catalogue.json` is a small copy of the Collection (cars, bikes, race cars). After adding cars to Carbonography:
+
+```
+node sync-catalogue.mjs
+git add catalogue.json && git commit -m "Car list: sync with Collection" && git push
+```
+
+Pictures and fact sheets load straight from carbonography.co.uk/gallery/.
+
+## Instagram posts
+
+Car page link: `https://www.sptd.uk/#car/<slug>` (the slug is the Collection one, as in carbonography.co.uk/gallery/<slug>/). Spot link: the **Share** button on the spot.
+
+## Not built yet
+
+- **Link previews**: WhatsApp/Instagram show the general SPTD picture for every link, because `#` links are one page. Per-car preview pages (like the Collection's share images) are the next step.
+- Notifications to spotters when a spot is approved.
+- A London-only leaderboard.
+- Takedown requests go to hello@sptd.uk (set up that mailbox or change the address on the Rules page).
+
+## Styles
+
+Tailwind. After changing classes in index.html: `npm install` once, then `npm run build`.

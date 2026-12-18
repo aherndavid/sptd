@@ -136,12 +136,16 @@
                     <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Latest spots</h1>
                     <p class="text-base text-slate-300 mt-2">The best cars on UK streets. <a href="#rules" class="text-neon-blue font-bold">Spotting rules</a></p>
                 </div>
+                <div class="grid grid-cols-2 gap-1 bg-slate-800 border-2 border-slate-600 rounded-2xl p-1" role="tablist" aria-label="Whose spots">
+                    <button type="button" class="feed-tab rounded-xl py-2.5 font-display uppercase tracking-wide text-xl bg-neon-blue text-black" data-mode="all" role="tab" aria-selected="true">Everyone</button>
+                    <button type="button" class="feed-tab rounded-xl py-2.5 font-display uppercase tracking-wide text-xl text-slate-400" data-mode="following" role="tab" aria-selected="false">Following</button>
+                </div>
                 <div id="feed-list" class="flex flex-col gap-5"></div>
                 <button id="feed-more" type="button" class="hidden w-full py-4 rounded-xl bg-slate-800 rounded-2xl border-2 border-slate-600 text-white text-lg font-bold active:scale-95 transition-transform">Load more</button>
                 <div id="feed-empty" class="hidden text-center text-slate-400 py-16 px-6">
                     <i class="ph ph-binoculars text-5xl text-neon-blue mb-3"></i>
-                    <p class="font-display uppercase text-2xl tracking-wide text-white mb-1">No spots yet</p>
-                    <p class="text-base">Be the first. Tap the camera, snap something special.</p>
+                    <p id="feed-empty-title" class="font-display uppercase text-2xl tracking-wide text-white mb-1">No spots yet</p>
+                    <p id="feed-empty-text" class="text-base">Be the first. Tap the camera, snap something special.</p>
                 </div>
             </section>
 
@@ -248,8 +252,18 @@
                     <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Top spotters</h1>
                     <p class="text-base text-slate-300 mt-2"><span class="text-neon-green font-bold">10 points</span> for every approved spot. <span class="text-neon-green font-bold">50 extra</span> for the first ever spot of a car.</p>
                 </div>
+                <div class="bg-slate-800 rounded-2xl p-3 border-2 border-slate-600">
+                    <div class="relative">
+                        <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></i>
+                        <input id="find-q" type="search" autocomplete="off" autocapitalize="none" placeholder="Find a spotter by name" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl pl-11 pr-3 py-3 text-lg focus:outline-none focus:border-neon-blue">
+                    </div>
+                    <div id="find-res" class="flex flex-col gap-2 mt-2 empty:mt-0"></div>
+                </div>
                 <ol id="top-list" class="flex flex-col gap-3"></ol>
             </section>
+
+            <!-- SPOTTER PAGE (#u/<name>) -->
+            <section id="view-user" class="view hidden flex-col"></section>
 
             <!-- PROFILE -->
             <section id="view-profile" class="view hidden flex-col gap-6 p-5">
@@ -266,7 +280,10 @@
                     <div class="grid grid-cols-2 gap-3 w-full text-center">
                         <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-spots" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Spots</div></div>
                         <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-points" class="font-display text-5xl leading-none text-neon-green">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Points</div></div>
+                        <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-followers" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Followers</div></div>
+                        <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-following" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Following</div></div>
                     </div>
+                    <a id="profile-public" href="#top" class="hidden mt-4 font-display uppercase text-xl tracking-wide text-neon-blue">See my spotter page</a>
                 </div>
 
                 <!-- Username -->
@@ -453,6 +470,21 @@
             </div>
         </nav>
 
+        <!-- LATEST SPOT POP-UP: slides up once for each new approved spot -->
+        <div id="latest-pop" class="hidden absolute left-3 right-3 bottom-36 z-40 translate-y-6 opacity-0 transition-all duration-300" role="status" aria-live="polite">
+            <div class="flex items-center gap-3 bg-slate-800/95 backdrop-blur-md border-2 border-neon-blue rounded-2xl p-2 pr-1 shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
+                <a id="latest-link" href="#feed" class="flex items-center gap-3 flex-1 min-w-0">
+                    <img id="latest-img" src="" alt="" class="w-16 h-16 shrink-0 rounded-xl object-cover bg-slate-900">
+                    <span class="flex-1 min-w-0">
+                        <span class="block text-xs font-bold uppercase tracking-widest text-neon-blue">Latest spot</span>
+                        <span id="latest-name" class="block font-display uppercase text-2xl leading-tight tracking-wide truncate"></span>
+                        <span id="latest-meta" class="block text-sm text-slate-300 truncate"></span>
+                    </span>
+                </a>
+                <button type="button" id="latest-close" aria-label="Close" class="w-11 h-11 shrink-0 flex items-center justify-center text-slate-400 hover:text-white text-2xl"><i class="ph ph-x"></i></button>
+            </div>
+        </div>
+
         <!-- BLUR EDITOR: drag blur blocks over the plate and faces -->
         <div id="editor" class="hidden absolute inset-0 z-[70] bg-black flex-col">
             <div class="flex items-center justify-between px-4 pt-12 pb-3">
@@ -486,7 +518,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.8.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.9.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -562,14 +594,15 @@
         }
 
         // ---------- Routing (#feed, #spot, #car/<key>, #s/<id> …) ----------
-        const views = ['feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin'];
+        const views = ['feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin', 'user'];
         const needsSignIn = new Set(['spot', 'profile', 'review', 'sent', 'admin']);
-        const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile' };
+        const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile', user: 'top' };
 
         function route() {
             const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
             let [name, arg] = hash.split('/');
             if (name === 's') name = 'detail';
+            if (name === 'u') name = 'user';
             if (!views.includes(name)) name = 'feed';
             if (needsSignIn.has(name) && !user) { openLogin(); if (!currentView) showView('feed'); return; }
             if ((name === 'review' || name === 'admin') && !isAdmin) name = 'feed';
@@ -580,6 +613,7 @@
             else if (name === 'profile') loadProfileView();
             else if (name === 'detail') loadDetail(arg);
             else if (name === 'car') loadCar(arg);
+            else if (name === 'user') loadUser(arg);
             else if (name === 'review') loadReview();
             else if (name === 'admin') loadAdmin();
         }
@@ -609,7 +643,7 @@
         }
         function closeLogin() {
             viewLogin.classList.add('opacity-0');
-            setTimeout(() => hide(viewLogin, 'flex'), 300);
+            setTimeout(() => { hide(viewLogin, 'flex'); if (started) setTimeout(maybeShowLatest, 800); }, 300);
             try { localStorage.setItem('sptd-seen', '1'); } catch (e) {}
         }
         $('login-browse').addEventListener('click', () => { closeLogin(); if (needsSignIn.has(currentView)) location.hash = '#feed'; });
@@ -671,6 +705,7 @@
             let seen = false;
             try { seen = !!localStorage.getItem('sptd-seen'); } catch (e) {}
             if (!user && !seen && (!location.hash || location.hash === '#feed')) openLogin();
+            setTimeout(maybeShowLatest, 1200);
         }
 
         async function onUserChanged(first = false) {
@@ -684,7 +719,8 @@
                     sb.rpc('sptd_is_admin'),
                 ]);
                 profile = prof; isAdmin = !!adm;
-            }
+                await loadFollowing();
+            } else { following.clear(); if (feedMode === 'following') setFeedMode('all', false); }
             renderHeader();
             if (isAdmin) refreshReviewCount();
             if (!first && !user && needsSignIn.has(currentView)) { location.hash = '#feed'; return; }
@@ -712,7 +748,7 @@
         // ---------- Spot cards ----------
         function spotCard(s, url) {
             const n = carName(s);
-            const by = s.username ? '@' + s.username : 'a spotter';
+            const by = userLink(s.username);
             return `
             <article class="bg-slate-800 rounded-2xl border-2 border-slate-600 overflow-hidden shadow-lg">
                 <a href="#s/${s.id}" class="block relative aspect-[4/3] w-full bg-slate-700">
@@ -730,7 +766,7 @@
                     </a>
                     ${s.caption ? `<p class="text-base text-slate-300 mt-3 line-clamp-2">${esc(s.caption)}</p>` : ''}
                     <div class="flex items-center justify-between mt-4 pt-4 border-t-2 border-slate-700 text-sm text-slate-300">
-                        <span>${esc(by)} · ${timeAgo(s.reviewed_at || s.created_at)}</span>
+                        <span>${by} · ${timeAgo(s.reviewed_at || s.created_at)}</span>
                         <button type="button" class="share-btn flex items-center gap-1 text-white font-semibold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}"><i class="ph-fill ph-share-network text-xl"></i> Share</button>
                     </div>
                 </div>
@@ -750,7 +786,17 @@
         async function loadFeed(reset) {
             if (reset) { feedPage = 0; $('feed-list').innerHTML = skeleton(2); }
             const from = feedPage * SITE.pageSize;
-            const { data, error } = await sb.from('sptd_feed').select('*').order('reviewed_at', { ascending: false }).range(from, from + SITE.pageSize - 1);
+            if (feedMode === 'following' && !following.size) {
+                $('feed-list').innerHTML = ''; $('feed-more').classList.add('hidden');
+                $('feed-empty-title').textContent = 'You\'re not following anyone yet';
+                $('feed-empty-text').innerHTML = 'Find spotters on <a href="#top" class="text-neon-blue font-bold">Top</a>, or tap a name on any spot, then tap Follow.';
+                $('feed-empty').classList.remove('hidden'); return;
+            }
+            $('feed-empty-title').textContent = feedMode === 'following' ? 'Nothing from them yet' : 'No spots yet';
+            $('feed-empty-text').textContent = feedMode === 'following' ? 'Spots from people you follow show up here.' : 'Be the first. Tap the camera, snap something special.';
+            let q = sb.from('sptd_feed').select('*');
+            if (feedMode === 'following') q = q.in('user_id', [...following]);
+            const { data, error } = await q.order('reviewed_at', { ascending: false }).range(from, from + SITE.pageSize - 1);
             if (reset) $('feed-list').innerHTML = '';
             if (error) { $('feed-list').innerHTML = '<p class="text-red-400 text-sm">Couldn\'t load spots. Pull down to try again.</p>'; return; }
             const urls = await photoUrls(data.map((s) => s.photos[0]));
@@ -785,7 +831,7 @@
                     <div class="flex flex-wrap gap-2 text-sm">
                         <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(s.area)}</span>
                         <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-clock"></i> ${timeAgo(s.created_at)}</span>
-                        <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-user"></i> ${esc(s.username ? '@' + s.username : 'a spotter')}</span>
+                        ${s.username ? `<a href="#u/${encodeURIComponent(s.username)}" class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-user"></i> @${esc(s.username)}</a>` : '<span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-user"></i> a spotter</span>'}
                         ${s.first_spot ? '<span class="bg-neon-green text-black font-bold px-3 py-1 rounded-full">First spot</span>' : ''}
                     </div>
                     ${s.caption ? `<p class="text-slate-300">${esc(s.caption)}</p>` : ''}
@@ -841,14 +887,14 @@
             const { data } = await sb.from('sptd_profiles').select('user_id, username, points, spots').gt('points', 0).order('points', { ascending: false }).limit(50);
             const medal = ['bg-yellow-400 text-black', 'bg-slate-300 text-black', 'bg-orange-400 text-black'];
             $('top-list').innerHTML = (data || []).map((p, i) => `
-                <li class="flex items-center gap-4 bg-slate-800 rounded-2xl px-4 py-4 border-2 ${user && p.user_id === user.id ? 'border-neon-blue' : 'border-slate-600'}">
+                <li><a ${p.username ? `href="#u/${encodeURIComponent(p.username)}"` : ''} class="flex items-center gap-4 bg-slate-800 rounded-2xl px-4 py-4 border-2 ${user && p.user_id === user.id ? 'border-neon-blue' : 'border-slate-600'}">
                     <span class="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center font-display text-2xl ${i < 3 ? medal[i] : 'bg-slate-900 text-slate-400'}">${i + 1}</span>
                     <span class="flex-1 min-w-0">
                         <span class="block text-lg font-bold truncate">@${esc(p.username || 'spotter')}</span>
                         <span class="block text-sm text-slate-400">${p.spots} ${p.spots === 1 ? 'spot' : 'spots'}</span>
                     </span>
                     <span class="text-right"><span class="block font-display text-3xl leading-none text-neon-green">${p.points.toLocaleString('en-GB')}</span><span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">pts</span></span>
-                </li>`).join('') || '<li class="text-center text-slate-300 text-base py-10">No points yet. Get spotting.</li>';
+                </a></li>`).join('') || '<li class="text-center text-slate-300 text-base py-10">No points yet. Get spotting.</li>';
         }
 
         // ---------- Profile ----------
@@ -862,6 +908,9 @@
             $('profile-email').textContent = user.email || '';
             $('profile-spots').textContent = profile?.spots || 0;
             $('profile-points').textContent = (profile?.points || 0).toLocaleString('en-GB');
+            $('profile-public').classList.toggle('hidden', !name);
+            if (name) $('profile-public').href = '#u/' + encodeURIComponent(name);
+            followCounts(user.id).then(([fs, fg]) => { $('profile-followers').textContent = fs; $('profile-following').textContent = fg; });
             $('username-form').classList.toggle('hidden', !!name);
             $('username-form').classList.add('flex');
             $('btn-rename').classList.toggle('hidden', !name);
@@ -1548,6 +1597,142 @@
             ['log-summary', 'log-details'].forEach((id) => ($(id).value = ''));
             msg.textContent = 'Added.'; loadLog();
         });
+
+        // ---------- Following other spotters (v1.9.0) ----------
+        const following = new Set();   // user ids I follow
+        let feedMode = 'all';
+        const userLink = (name) => name ? `<a href="#u/${encodeURIComponent(name)}" class="text-white font-bold hover:text-neon-blue">@${esc(name)}</a>` : 'a spotter';
+        async function loadFollowing() {
+            following.clear();
+            if (!user) return;
+            const { data } = await sb.from('sptd_follows').select('followee').eq('follower', user.id);
+            (data || []).forEach((r) => following.add(r.followee));
+        }
+        async function followCounts(uid) {
+            const c = (col) => sb.from('sptd_follows').select('follower', { count: 'exact', head: true }).eq(col, uid).then((r) => r.count || 0);
+            return Promise.all([c('followee'), c('follower')]);
+        }
+        function followBtn(uid, big = false) {
+            if (user && uid === user.id) return '';
+            const on = following.has(uid);
+            const size = big ? 'px-8 py-3 text-2xl' : 'px-4 py-2 text-lg';
+            return `<button type="button" class="follow-btn shrink-0 font-display uppercase tracking-wide rounded-xl active:scale-95 transition-transform ${size} ${on ? 'bg-slate-700 text-white border-2 border-slate-600' : 'bg-neon-blue text-black'}" data-uid="${esc(uid)}" data-big="${big ? 1 : ''}" aria-pressed="${on}">${on ? 'Following' : 'Follow'}</button>`;
+        }
+        document.addEventListener('click', async (e) => {
+            const b = e.target.closest('.follow-btn');
+            if (!b) return;
+            if (!user) { openLogin(); return; }
+            if (!profile?.username) { toast('Pick a spotter name first'); location.hash = '#profile'; return; }
+            const uid = b.dataset.uid, on = following.has(uid);
+            b.disabled = true;
+            const { error } = on
+                ? await sb.from('sptd_follows').delete().eq('follower', user.id).eq('followee', uid)
+                : await sb.from('sptd_follows').insert({ follower: user.id, followee: uid });
+            b.disabled = false;
+            if (error && error.code !== '23505') return toast('Couldn\'t update that. Try again.', true);
+            on ? following.delete(uid) : following.add(uid);
+            document.querySelectorAll(`.follow-btn[data-uid="${CSS.escape(uid)}"]`).forEach((x) => { x.outerHTML = followBtn(uid, !!x.dataset.big); });
+            const fc = $('user-followers');
+            if (fc && fc.dataset.uid === uid) fc.textContent = Math.max(0, (+fc.textContent || 0) + (on ? -1 : 1));
+            toast(on ? 'Unfollowed' : 'Following');
+        });
+
+        function setFeedMode(mode, load = true) {
+            if (mode === 'following' && !user) { openLogin(); return; }
+            feedMode = mode;
+            document.querySelectorAll('.feed-tab').forEach((t) => {
+                const on = t.dataset.mode === mode;
+                t.classList.toggle('bg-neon-blue', on); t.classList.toggle('text-black', on); t.classList.toggle('text-slate-400', !on);
+                t.setAttribute('aria-selected', on);
+            });
+            if (load) loadFeed(true);
+        }
+        document.querySelectorAll('.feed-tab').forEach((t) => t.addEventListener('click', () => setFeedMode(t.dataset.mode)));
+
+        // Spotter page: #u/<name>
+        async function loadUser(name) {
+            const el = $('view-user');
+            el.innerHTML = '<div class="p-4">' + skeleton(1) + '</div>';
+            const { data: p } = await sb.from('sptd_profiles').select('*').eq('username', (name || '').toLowerCase()).maybeSingle();
+            if (!p) { el.innerHTML = '<p class="p-8 text-center text-slate-300 text-lg">No spotter by that name.</p>'; return; }
+            document.title = '@' + p.username + ' | SPTD';
+            const [[fs, fg], { data }] = await Promise.all([
+                followCounts(p.user_id),
+                sb.from('sptd_feed').select('*').eq('user_id', p.user_id).order('reviewed_at', { ascending: false }).limit(60),
+            ]);
+            const spots = data || [];
+            const urls = await photoUrls(spots.map((s) => s.photos[0]));
+            const me = user && user.id === p.user_id;
+            const stat = (n, label, id, cls = '') => `<div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-3"><div ${id ? `id="${id}" data-uid="${esc(p.user_id)}"` : ''} class="font-display text-4xl leading-none ${cls}">${(n || 0).toLocaleString('en-GB')}</div><div class="text-xs text-slate-300 uppercase tracking-wider font-bold mt-1">${label}</div></div>`;
+            const face = p.avatar_url
+                ? `<img src="${esc(p.avatar_url)}" alt="" class="w-full h-full rounded-full border-4 border-slate-900 object-cover">`
+                : `<div class="w-full h-full rounded-full border-4 border-slate-900 bg-slate-800 flex items-center justify-center font-display text-5xl">${esc(p.username[0].toUpperCase())}</div>`;
+            el.innerHTML = `
+                <div class="flex flex-col items-center p-5 gap-4">
+                    <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-neon-blue to-neon-green">${face}</div>
+                    <h1 class="font-display uppercase text-5xl leading-none tracking-wide">@${esc(p.username)}</h1>
+                    <div class="grid grid-cols-4 gap-2 w-full text-center">
+                        ${stat(p.spots, 'Spots')}${stat(p.points, 'Points', '', 'text-neon-green')}${stat(fs, 'Followers', 'user-followers')}${stat(fg, 'Following')}
+                    </div>
+                    ${me ? '<a href="#profile" class="font-display uppercase text-xl tracking-wide text-neon-blue">This is you. Go to Me</a>' : followBtn(p.user_id, true)}
+                </div>
+                <div class="grid grid-cols-2 gap-3 px-4 pb-4">
+                    ${spots.map((s, i) => { const n = carName(s); return `<a href="#s/${s.id}" class="relative block aspect-square rounded-xl overflow-hidden bg-slate-800 border-2 border-slate-600">
+                        <img src="${esc(urls[i])}" alt="" loading="lazy" class="w-full h-full object-cover">
+                        <span class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 to-transparent p-2"><b class="block font-display uppercase text-lg leading-tight tracking-wide truncate">${esc(n.make + ' ' + n.model)}</b><span class="text-xs text-slate-300">${esc(s.area)}</span></span>
+                    </a>`; }).join('') || '<p class="col-span-2 text-center text-slate-300 text-base py-8">No spots yet.</p>'}
+                </div>`;
+        }
+
+        // Find spotters by name (Top page)
+        let findTimer;
+        $('find-q').addEventListener('input', (e) => {
+            clearTimeout(findTimer);
+            const clean = (v) => v.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+            const q = clean(e.target.value);
+            if (q.length < 2) { $('find-res').innerHTML = ''; return; }
+            findTimer = setTimeout(async () => {
+                const { data } = await sb.from('sptd_profiles').select('user_id, username, spots').ilike('username', `%${q.replace(/_/g, '\\_')}%`).order('spots', { ascending: false }).limit(10);
+                if (clean($('find-q').value) !== q) return;
+                $('find-res').innerHTML = (data || []).map((p) => `<div class="flex items-center gap-3 bg-slate-900 rounded-xl border-2 border-slate-700 p-2 pl-4">
+                    <a href="#u/${encodeURIComponent(p.username)}" class="flex-1 min-w-0"><span class="block text-lg font-bold truncate">@${esc(p.username)}</span><span class="block text-sm text-slate-400">${p.spots} ${p.spots === 1 ? 'spot' : 'spots'}</span></a>
+                    ${followBtn(p.user_id)}
+                </div>`).join('') || '<p class="text-base text-slate-400 px-1">No spotters with that name.</p>';
+            }, 250);
+        });
+
+        // ---------- Latest spot pop-up: once for each new approved spot, after the sign-in screen is out of the way ----------
+        const LATEST_KEY = 'sptd-latest-seen';
+        let latestTimer = null, latestChecked = false;
+        async function maybeShowLatest() {
+            if (latestChecked || !viewLogin.classList.contains('hidden')) return;
+            if (['spot', 'review', 'admin', 'detail'].includes(currentView)) return;
+            latestChecked = true;
+            const { data: s } = await sb.from('sptd_feed').select('*').order('reviewed_at', { ascending: false }).limit(1).maybeSingle();
+            if (!s) return;
+            let seen = null;
+            try { seen = localStorage.getItem(LATEST_KEY); } catch (e) {}
+            if (seen === s.id) return;
+            try { localStorage.setItem(LATEST_KEY, s.id); } catch (e) {}
+            const [url] = await photoUrls([s.photos[0]]);
+            const n = carName(s);
+            $('latest-img').src = url;
+            $('latest-name').textContent = `${n.make} ${n.model}`;
+            $('latest-meta').textContent = `${s.area} · ${timeAgo(s.reviewed_at || s.created_at)}${s.username ? ' · @' + s.username : ''}`;
+            $('latest-link').href = '#s/' + s.id;
+            const el = $('latest-pop');
+            el.classList.remove('hidden');
+            requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('translate-y-6', 'opacity-0')));
+            clearTimeout(latestTimer);
+            latestTimer = setTimeout(hideLatest, 9000);
+        }
+        function hideLatest() {
+            const el = $('latest-pop');
+            el.classList.add('translate-y-6', 'opacity-0');
+            setTimeout(() => el.classList.add('hidden'), 300);
+        }
+        $('latest-close').addEventListener('click', hideLatest);
+        $('latest-link').addEventListener('click', hideLatest);
 
     </script>
 </body>

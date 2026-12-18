@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.8.0)
+Last updated: 18 Dec 2026 (v1.9.0)
 
 ## David to do
 
@@ -32,6 +32,7 @@ Last updated: 18 Dec 2026 (v1.8.0)
 
 ## Done
 
+- **v1.9.0** (18 Dec 2026): follow other spotters (spotter pages at #u/name, Follow buttons, Following tab on the Feed, find spotters on Top); Latest spot pop-up once for each new approved spot. Database: `20261219_sptd_follows.sql` (already run)
 - **v1.8.0** (18 Dec 2026): FAQs (10 questions) at the bottom of the Rules page; Me button now says Rules and FAQs
 - **v1.7.1** (18 Dec 2026): Me page buttons (Admin panel, Spotting rules, Change spotter name, Log out) in the chunky font, icons removed
 - **v1.7.0** (18 Dec 2026): wallpaper behind the whole app in orange monotone. Pick from 6 collection cars or your own photo (Me page; saved on the phone)

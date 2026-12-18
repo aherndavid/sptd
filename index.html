@@ -300,6 +300,7 @@
                         <button type="submit" class="bg-neon-blue text-black font-display uppercase text-xl rounded-xl px-5">Save</button>
                     </div>
                     <p id="username-error" class="hidden text-sm text-red-400" role="alert"></p>
+                    <p id="username-limit" class="hidden text-sm text-slate-400">You can change your name once a month.</p>
                 </form>
 
                 <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5">
@@ -317,7 +318,7 @@
                 <div class="flex flex-col gap-3">
                     <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl font-display uppercase text-2xl tracking-wide py-4">Admin panel</a>
                     <a href="#rules" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Rules and FAQs</a>
-                    <button type="button" id="btn-rename" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Change spotter name</button>
+                    <button type="button" id="btn-rename" class="w-full flex flex-col items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white disabled:opacity-60">Change spotter name<span id="rename-when" class="hidden font-sans normal-case tracking-normal text-sm text-slate-400 mt-1"></span></button>
                     <button type="button" onclick="logout()" class="w-full flex items-center justify-center border-2 border-red-500/60 text-red-400 rounded-xl py-4 font-display uppercase text-2xl tracking-wide">Log out</button>
                     <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
                 </div>
@@ -565,7 +566,7 @@
         }
 
         const SITE = {
-            version: '1.13.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.14.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1065,6 +1066,7 @@
             $('username-form').classList.toggle('hidden', !!name);
             $('username-form').classList.add('flex');
             $('btn-rename').classList.toggle('hidden', !name);
+            paintRename();
             const { data } = await sb.from('sptd_spots').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(60);
             const mine = data || [];
             const urls = await photoUrls(mine.map((s) => s.photos[0]));
@@ -1082,7 +1084,24 @@
             }).join('') || '<p class="col-span-2 text-slate-300 text-base">Nothing yet. Tap the camera to send your first spot.</p>';
         }
 
+        // Spotter names: the first pick is free, then one change a month (20261220_sptd_rename_limit.sql checks it too)
+        const RENAME_DAYS = 30;
+        const fmtDay = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+        function nextRename() {
+            const t = profile?.username_changed_at;
+            if (!t) return null;
+            const next = new Date(new Date(t).getTime() + RENAME_DAYS * 864e5);
+            return next > new Date() ? next : null;
+        }
+        function paintRename() {
+            const next = profile?.username ? nextRename() : null;
+            $('btn-rename').disabled = !!next;
+            $('rename-when').textContent = next ? 'Next change from ' + fmtDay(next) : '';
+            $('rename-when').classList.toggle('hidden', !next);
+            $('username-limit').classList.toggle('hidden', !profile?.username);
+        }
         $('btn-rename').addEventListener('click', () => {
+            if (nextRename()) { toast('You can change your name again from ' + fmtDay(nextRename())); return; }
             $('username').value = profile?.username || '';
             show($('username-form'), 'flex');
             $('username').focus();
@@ -1093,10 +1112,18 @@
             hide(err);
             const name = $('username').value.trim().toLowerCase();
             if (!/^[a-z0-9_]{3,20}$/.test(name)) { err.textContent = 'Use 3 to 20 letters, numbers or _.'; show(err); return; }
+            if (profile?.username === name) { hide($('username-form'), 'flex'); return; }
+            if (profile?.username && !confirm('Change to @' + name + '? You can only change your name once a month.')) return;
             const res = profile
                 ? await sb.from('sptd_profiles').update({ username: name }).eq('user_id', user.id)
                 : await sb.from('sptd_profiles').insert({ user_id: user.id, username: name });
-            if (res.error) { err.textContent = res.error.code === '23505' ? 'That name is taken. Try another.' : 'Couldn\'t save that. Try again.'; show(err); return; }
+            if (res.error) {
+                const tooSoon = (res.error.message || '').includes('sptd_rename_too_soon');
+                err.textContent = res.error.code === '23505' ? 'That name is taken. Try another.'
+                    : tooSoon ? 'You can only change your name once a month' + (res.error.hint ? '. Next change from ' + fmtDay(new Date(res.error.hint)) + '.' : '.')
+                    : 'Couldn\'t save that. Try again.';
+                show(err); return;
+            }
             toast('Saved: @' + name);
             loadProfileView();
         });

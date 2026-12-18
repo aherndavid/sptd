@@ -25,6 +25,11 @@ Last updated: 18 Dec 2026 (v1.10.2)
 
 ## Ideas / later
 
+- **Rarity points** (agreed 18 Dec): the rarer the car, the more points. Plan:
+  1. Start simple: hand-set tiers by make and model (e.g. everyday, special, rare, hypercar), each with its own points
+  2. Location as a small bonus only (a supercar in a village beats one in Knightsbridge), kept small so people don't farm quiet areas
+  3. Later: tune the tiers by how often each car actually gets spotted in the app
+  4. Explain the tiers on the Rules page and in the FAQs once it's built
 - Wallpaper: save it to the spotter's account so it follows them to other devices (it's per phone for now)
 - Restyle the car and spot detail pages to match (Feed, Top and Me done in v1.6.0)
 - Automatic number plate detection in photos (would need a plate-recognition model; for now the blur box starts where plates usually are)

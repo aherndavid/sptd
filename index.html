@@ -254,7 +254,7 @@
             <section id="view-top" class="view hidden flex-col gap-4 p-4">
                 <div>
                     <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Top spotters</h1>
-                    <p class="text-base text-slate-300 mt-2">The rarer the car, the more points: <span class="text-neon-green font-bold">10</span> everyday, <span class="text-neon-green font-bold">25</span> special, <span class="text-neon-green font-bold">50</span> rare, <span class="text-neon-green font-bold">100</span> hypercar. <span class="text-neon-green font-bold">50 extra</span> for the first ever spot of a car.</p>
+                    <p class="text-base text-slate-300 mt-2">The rarer the car, the more points: <span class="text-neon-green font-bold">10</span> everyday, <span class="text-neon-green font-bold">25</span> special, <span class="text-neon-green font-bold">50</span> rare, <span class="text-neon-green font-bold">100</span> hypercar. <span class="text-neon-green font-bold">50 extra</span> for the first ever spot of a car, and <span class="text-neon-green font-bold">1</span> for every like your spots get.</p>
                 </div>
                 <div class="bg-slate-800 rounded-2xl p-3 border-2 border-slate-600">
                     <div class="relative">
@@ -354,7 +354,7 @@
                 </div>
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
                     <h2 class="font-bold text-white">Points</h2>
-                    <p>The rarer the car, the more points: 10 for an everyday car, 25 for a special one (Porsche, Lotus, Bentley...), 50 for a rare one (Ferrari, Lamborghini, McLaren...) and 100 for a hypercar (Bugatti, Koenigsegg, LaFerrari...). 50 extra if you're the first to spot that car on SPTD, or 10 extra if you're the first to spot it in that area.</p>
+                    <p>The rarer the car, the more points: 10 for an everyday car, 25 for a special one (Porsche, Lotus, Bentley...), 50 for a rare one (Ferrari, Lamborghini, McLaren...) and 100 for a hypercar (Bugatti, Koenigsegg, LaFerrari...). 50 extra if you're the first to spot that car on SPTD, or 10 extra if you're the first to spot it in that area. You also get 1 point every time another spotter likes one of your spots.</p>
                 </div>
                 <div id="faq" class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 flex flex-col gap-3 scroll-mt-4">
                     <h2 class="font-display uppercase text-3xl tracking-wide">FAQs</h2>
@@ -376,7 +376,7 @@
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do points work?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">The rarer the car, the more you get: <b>10</b> for an everyday car, <b>25</b> special, <b>50</b> rare and <b>100</b> for a hypercar. We set the tier when we check your spot. You get <b>50 extra</b> if you're the first person to spot that car on SPTD, or <b>10 extra</b> if you're the first to spot it in that area. Points put you on the <b>Top</b> leaderboard.</p>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">The rarer the car, the more you get: <b>10</b> for an everyday car, <b>25</b> special, <b>50</b> rare and <b>100</b> for a hypercar. We set the tier when we check your spot. You get <b>50 extra</b> if you're the first person to spot that car on SPTD, or <b>10 extra</b> if you're the first to spot it in that area. Every like another spotter gives one of your spots is <b>1 more</b> (one like per person per spot, and you can't like your own). Points put you on the <b>Top</b> leaderboard.</p>
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How many photos can I add?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
@@ -565,7 +565,7 @@
         }
 
         const SITE = {
-            version: '1.12.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.13.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -806,7 +806,7 @@
                 ]);
                 profile = prof; isAdmin = !!adm;
                 await loadFollowing();
-            } else { following.clear(); if (feedMode === 'following') setFeedMode('all', false); }
+            } else { following.clear(); clearLikes(); if (feedMode === 'following') setFeedMode('all', false); }
             renderHeader();
             if (isAdmin) refreshReviewCount();
             if (!first && !user && needsSignIn.has(currentView)) { location.hash = '#feed'; return; }
@@ -854,7 +854,7 @@
                     ${s.caption ? `<p class="text-base text-slate-300 mt-3 line-clamp-2">${esc(s.caption)}</p>` : ''}
                     <div class="flex items-center justify-between mt-4 pt-4 border-t-2 border-slate-700 text-sm text-slate-300">
                         <span>${by} · ${timeAgo(s.reviewed_at || s.created_at)}</span>
-                        <button type="button" class="share-btn flex items-center gap-1 text-white font-semibold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}"><i class="ph-fill ph-share-network text-xl"></i> Share</button>
+                        <span class="flex items-center gap-4">${likeBtn(s)}<button type="button" class="share-btn flex items-center gap-1 text-white font-semibold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}"><i class="ph-fill ph-share-network text-xl"></i> Share</button></span>
                     </div>
                 </div>
             </article>`;
@@ -867,6 +867,50 @@
             if (navigator.share) { try { await navigator.share(data); } catch (err) {} return; }
             try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch (err) { prompt('Copy this link', data.url); }
         });
+
+        // ---------- Likes: one per spotter per spot, never your own; each gives the spotter a point (20261219c_sptd_likes.sql) ----------
+        const liked = new Set();
+        function likeBtn(s, big = false) {
+            const n = s.likes || 0;
+            return big
+                ? `<button type="button" class="like-btn w-full flex items-center justify-center gap-2 bg-slate-800 border-2 border-slate-600 rounded-xl py-3 font-display uppercase text-2xl tracking-wide" data-id="${s.id}" data-owner="${s.user_id}" data-n="${n}" data-big="1" aria-pressed="false"><i class="ph ph-heart text-2xl"></i><span class="like-label">Like</span><span class="like-n text-slate-400">${n || ''}</span></button>`
+                : `<button type="button" class="like-btn flex items-center gap-1 text-white font-semibold" data-id="${s.id}" data-owner="${s.user_id}" data-n="${n}" aria-pressed="false" aria-label="Like"><i class="ph ph-heart text-xl"></i><span class="like-n">${n || ''}</span></button>`;
+        }
+        function paintLike(b) {
+            const on = liked.has(b.dataset.id), n = +b.dataset.n;
+            b.setAttribute('aria-pressed', on);
+            b.classList.toggle('text-neon-blue', on);
+            b.classList.toggle('border-neon-blue', on && !!b.dataset.big);
+            b.querySelector('i').className = (on ? 'ph-fill' : 'ph') + ' ph-heart ' + (b.dataset.big ? 'text-2xl' : 'text-xl');
+            b.querySelector('.like-n').textContent = n || '';
+            const label = b.querySelector('.like-label');
+            if (label) label.textContent = on ? 'Liked' : 'Like';
+        }
+        async function markLiked(ids) {
+            if (user && ids.length) {
+                const { data } = await sb.from('sptd_likes').select('spot_id').eq('user_id', user.id).in('spot_id', ids);
+                (data || []).forEach((r) => liked.add(r.spot_id));
+            }
+            document.querySelectorAll('.like-btn').forEach(paintLike);
+        }
+        document.addEventListener('click', async (e) => {
+            const b = e.target.closest('.like-btn');
+            if (!b || b.disabled) return;
+            if (!user) { openLogin(); return; }
+            if (b.dataset.owner === user.id) { toast('You can\'t like your own spot'); return; }
+            const id = b.dataset.id, on = !liked.has(id);
+            const all = [...document.querySelectorAll(`.like-btn[data-id="${id}"]`)];
+            const set = (likedNow, d) => { likedNow ? liked.add(id) : liked.delete(id); all.forEach((x) => { x.dataset.n = Math.max(0, +x.dataset.n + d); paintLike(x); }); };
+            set(on, on ? 1 : -1);                       // show it straight away, undo if it fails
+            all.forEach((x) => { x.disabled = true; });
+            const { error } = on
+                ? await sb.from('sptd_likes').insert({ user_id: user.id, spot_id: id })
+                : await sb.from('sptd_likes').delete().eq('user_id', user.id).eq('spot_id', id);
+            all.forEach((x) => { x.disabled = false; });
+            if (error && error.code !== '23505') { set(!on, on ? -1 : 1); toast('Couldn\'t save that like. Try again.', true); }
+        });
+        // forget likes when signed out
+        function clearLikes() { liked.clear(); document.querySelectorAll('.like-btn').forEach(paintLike); }
 
         // ---------- Feed ----------
         let feedPage = 0;
@@ -888,6 +932,7 @@
             if (error) { $('feed-list').innerHTML = '<p class="text-red-400 text-sm">Couldn\'t load spots. Pull down to try again.</p>'; return; }
             const urls = await photoUrls(data.map((s) => s.photos[0]));
             $('feed-list').insertAdjacentHTML('beforeend', data.map((s, i) => spotCard(s, urls[i])).join(''));
+            markLiked(data.map((s) => s.id));
             $('feed-empty').classList.toggle('hidden', !(reset && !data.length));
             $('feed-more').classList.toggle('hidden', data.length < SITE.pageSize);
             feedPage++;
@@ -923,11 +968,13 @@
                         ${s.first_spot ? '<span class="bg-neon-green text-black font-bold px-3 py-1 rounded-full">First spot</span>' : ''}
                     </div>
                     ${s.caption ? `<p class="text-slate-300">${esc(s.caption)}</p>` : ''}
-                    <div class="grid grid-cols-2 gap-2 mt-2">
+                    ${likeBtn(s, true)}
+                    <div class="grid grid-cols-2 gap-2">
                         <a href="#car/${encodeURIComponent(s.car_key)}" class="bg-slate-800 rounded-xl py-3 text-center font-bold">All spots of this car</a>
                         <button type="button" class="share-btn bg-neon-blue text-slate-900 rounded-xl py-3 font-bold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(title)}"><i class="ph-bold ph-share-network"></i> Share</button>
                     </div>
                 </div>`;
+            markLiked([s.id]);
         }
 
         // ---------- Car page ----------

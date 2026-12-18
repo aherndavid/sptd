@@ -46,7 +46,7 @@
 
         <!-- Wallpaper: a collection car or the spotter's own photo, in orange monotone, behind everything -->
         <div id="wallpaper" class="hidden absolute inset-0 z-0 pointer-events-none overflow-hidden" style="isolation:isolate">
-            <img id="wallpaper-img" alt="" class="absolute inset-0 w-full h-full" style="filter:grayscale(1) contrast(1.15) brightness(.85)">
+            <img id="wallpaper-img" alt="" class="absolute max-w-none" style="filter:grayscale(1) contrast(1.15) brightness(.85)">
             <div class="absolute inset-0" style="background:#FF6A13;mix-blend-mode:color"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75"></div>
         </div>
@@ -305,7 +305,7 @@
 
                 <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5">
                     <h3 class="font-display uppercase text-2xl tracking-wide">Wallpaper</h3>
-                    <p class="text-sm text-slate-300 mt-1 mb-4">Pick a car for behind the app, or use your own photo. It's saved on this phone.</p>
+                    <p class="text-sm text-slate-300 mt-1 mb-4">Pick a car for behind the app, close up on its front corner, or use your own photo and frame it yourself. It's saved on this phone.</p>
                     <div id="wall-grid" class="grid grid-cols-3 gap-3"></div>
                     <input id="in-wall" type="file" accept="image/*" class="sr-only">
                 </div>
@@ -485,6 +485,25 @@
             </div>
         </div>
 
+        <!-- WALLPAPER FRAMER: zoom and drag your own photo to frame the front corner of the car, in portrait -->
+        <div id="wpc" class="hidden absolute inset-0 z-[70] bg-black flex-col">
+            <div class="flex items-center justify-between gap-2 px-4 pt-12 pb-3 text-sm">
+                <button type="button" id="wpc-cancel" class="text-slate-300 font-semibold px-2 py-2">Cancel</button>
+                <span class="text-slate-300 text-center leading-snug">Pinch or slide to zoom, drag to frame the front corner</span>
+                <button type="button" id="wpc-done" class="bg-neon-blue text-black font-bold rounded-full px-4 py-2">Done</button>
+            </div>
+            <div id="wpc-stage" class="flex-1 flex items-center justify-center overflow-hidden px-6">
+                <div id="wpc-frame" class="relative overflow-hidden rounded-2xl border-2 border-neon-blue touch-none select-none bg-slate-900 cursor-grab">
+                    <img id="wpc-img" alt="" draggable="false" class="absolute top-0 left-0 max-w-none origin-top-left pointer-events-none grayscale">
+                </div>
+            </div>
+            <div class="flex items-center gap-3 px-8 pt-4 pb-10">
+                <i class="ph ph-magnifying-glass-minus text-slate-400 text-xl"></i>
+                <input id="wpc-zoom" type="range" min="1" max="4" step="0.01" value="2" class="flex-1 accent-neon-blue" aria-label="Zoom">
+                <i class="ph ph-magnifying-glass-plus text-slate-400 text-xl"></i>
+            </div>
+        </div>
+
         <!-- BLUR EDITOR: drag blur blocks over the plate and faces -->
         <div id="editor" class="hidden absolute inset-0 z-[70] bg-black flex-col">
             <div class="flex items-center justify-between px-4 pt-12 pb-3">
@@ -518,7 +537,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.9.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.10.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -952,14 +971,16 @@
 
         // ---------- Wallpaper (saved on this device only) ----------
         const WALL_KEY = 'sptd.wallpaper';
-        const WALL_PICKS = [
-            'ferrari-f40-red',
-            'lamborghini-countach-lp500-s-1983-white',
-            'bugatti-chiron-pur-sport-dark-purple',
-            'porsche-911-gt3-rs-weissach-package-steel-grey-la7t',
-            'aston-martin-db5-mid-grey',
-            'lamborghini-huracan-performante-coupe-2018-nero-noctis',
-        ];
+        // Each car's front corner (headlight and front wheel), as a share of the photo's width and height
+        const WALL_PICKS = {
+            'ferrari-f40-red': [0.46, 0.55],
+            'lamborghini-countach-lp500-s-1983-white': [0.43, 0.56],
+            'bugatti-chiron-pur-sport-dark-purple': [0.41, 0.57],
+            'porsche-911-gt3-rs-weissach-package-steel-grey-la7t': [0.45, 0.55],
+            'aston-martin-db5-mid-grey': [0.35, 0.57],
+            'lamborghini-huracan-performante-coupe-2018-nero-noctis': [0.40, 0.55],
+        };
+        const WALL_ZOOM = 1.4;   // how close in on the corner, on top of filling the screen
         function getWall() { try { return JSON.parse(localStorage.getItem(WALL_KEY)) || null; } catch (e) { return null; } }
         function setWall(w) {
             try { w ? localStorage.setItem(WALL_KEY, JSON.stringify(w)) : localStorage.removeItem(WALL_KEY); }
@@ -971,20 +992,32 @@
             const c = w?.type === 'car' && catBySlug.get(w.slug);
             const src = c ? imageUrl(c) : (w?.type === 'own' ? w.data : '');
             if (!src) { $('wallpaper').classList.add('hidden'); img.removeAttribute('src'); return; }
-            img.src = src;
-            // collection pictures are cut-out cars, so show the whole car; your own photo fills the screen
-            img.className = 'absolute inset-0 w-full h-full ' + (c ? 'object-contain object-center scale-[1.6]' : 'object-cover');
             $('wallpaper').classList.remove('hidden');
+            img.dataset.focus = c ? (WALL_PICKS[c.slug] || [0.5, 0.5]).join(',') : '';
+            img.onload = placeWall;
+            if (img.getAttribute('src') !== src) img.src = src; else placeWall();
         }
+        // Fill the screen with the photo. Collection cars zoom in on the front corner; your own photo is already framed.
+        function placeWall() {
+            const img = $('wallpaper-img'), box = $('wallpaper').getBoundingClientRect();
+            if (!img.naturalWidth || !box.width) return;
+            const f = img.dataset.focus ? img.dataset.focus.split(',').map(Number) : [0.5, 0.5];
+            const s = Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight) * (img.dataset.focus ? WALL_ZOOM : 1);
+            const w = img.naturalWidth * s, h = img.naturalHeight * s;
+            const x = Math.min(0, Math.max(box.width - w, box.width / 2 - f[0] * w));
+            const y = Math.min(0, Math.max(box.height - h, box.height / 2 - f[1] * h));
+            Object.assign(img.style, { width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px' });
+        }
+        window.addEventListener('resize', placeWall);
         function renderWallGrid() {
             const w = getWall();
             const ring = (on) => on ? 'border-neon-blue ring-2 ring-neon-blue' : 'border-slate-600';
             const tile = 'relative aspect-square rounded-xl border-2 overflow-hidden flex flex-col items-center justify-center text-sm font-bold active:scale-95 transition-transform';
-            const cars = WALL_PICKS.map((slug) => catBySlug.get(slug)).filter(Boolean);
+            const cars = Object.keys(WALL_PICKS).map((slug) => catBySlug.get(slug)).filter(Boolean);
             $('wall-grid').innerHTML =
                 `<button type="button" data-wall="none" class="${tile} bg-slate-900 ${ring(!w)}"><i class="ph ph-prohibit text-3xl text-slate-400"></i><span class="mt-1">None</span></button>` +
                 cars.map((c) => `<button type="button" data-wall="car" data-slug="${esc(c.slug)}" aria-label="${esc(c.name)}" class="${tile} bg-slate-900 ${ring(w?.type === 'car' && w.slug === c.slug)}">
-                    <img src="${esc(thumbUrl(c))}" alt="" loading="lazy" class="w-full h-full object-contain" style="filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-12deg)">
+                    <img src="${esc(thumbUrl(c))}" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:${WALL_PICKS[c.slug][0] * 100}% ${WALL_PICKS[c.slug][1] * 100}%;transform:scale(1.6);transform-origin:${WALL_PICKS[c.slug][0] * 100}% ${WALL_PICKS[c.slug][1] * 100}%;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-12deg)">
                     <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[11px] leading-tight py-1 px-1 text-center truncate">${esc(c.model)}</span></button>`).join('') +
                 `<button type="button" data-wall="own" class="${tile} ${w?.type === 'own' ? 'bg-slate-900 ' + ring(true) : 'bg-neon-blue/15 border-dashed border-neon-blue text-neon-blue'}">
                     ${w?.type === 'own' ? `<img src="${w.data}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70"><span class="relative bg-black/70 rounded px-2 py-0.5">Change</span>` : '<i class="ph-fill ph-image text-3xl"></i><span class="mt-1">Your photo</span>'}</button>`;
@@ -995,17 +1028,67 @@
             else if (b.dataset.wall === 'car') setWall({ type: 'car', slug: b.dataset.slug });
             else $('in-wall').click();
         });
-        $('in-wall').addEventListener('change', async (e) => {
+        // The framer: your photo fills a portrait frame shaped like the app; zoom (slider or pinch) and drag to pick the part
+        // that becomes the wallpaper, e.g. the front corner of the car, close up.
+        const wpc = { img: $('wpc-img'), frame: $('wpc-frame'), fw: 0, fh: 0, iw: 0, ih: 0, base: 1, zoom: 2, x: 0, y: 0, ptrs: new Map(), pinch: null };
+        function wpcLayout() {
+            const w = wpc.iw * wpc.base * wpc.zoom, hh = wpc.ih * wpc.base * wpc.zoom;
+            wpc.x = Math.min(0, Math.max(wpc.fw - w, wpc.x));      // the photo always covers the whole frame
+            wpc.y = Math.min(0, Math.max(wpc.fh - hh, wpc.y));
+            Object.assign(wpc.img.style, { width: w + 'px', height: hh + 'px', transform: `translate(${wpc.x}px, ${wpc.y}px)` });
+        }
+        function wpcZoomTo(z, cx = wpc.fw / 2, cy = wpc.fh / 2) {   // zoom around a point in the frame
+            z = Math.min(4, Math.max(1, z));
+            const k = z / wpc.zoom;
+            wpc.x = cx - (cx - wpc.x) * k; wpc.y = cy - (cy - wpc.y) * k;
+            wpc.zoom = z; $('wpc-zoom').value = z; wpcLayout();
+        }
+        function openFramer(file) {
+            const url = URL.createObjectURL(file);
+            wpc.img.onload = () => {
+                show($('wpc'), 'flex');
+                const app = $('wpc').getBoundingClientRect(), stage = $('wpc-stage').getBoundingClientRect();
+                const ratio = app.height / app.width;                    // the same shape as the app on this phone
+                wpc.fh = Math.min(stage.height - 16, (stage.width - 48) * ratio); wpc.fw = wpc.fh / ratio;
+                Object.assign(wpc.frame.style, { width: wpc.fw + 'px', height: wpc.fh + 'px' });
+                wpc.iw = wpc.img.naturalWidth; wpc.ih = wpc.img.naturalHeight;
+                wpc.base = Math.max(wpc.fw / wpc.iw, wpc.fh / wpc.ih);
+                wpc.zoom = 1; wpc.x = (wpc.fw - wpc.iw * wpc.base) / 2; wpc.y = (wpc.fh - wpc.ih * wpc.base) / 2;
+                wpcZoomTo(2);                                            // start a little zoomed in, from the middle
+            };
+            wpc.img.onerror = () => { URL.revokeObjectURL(url); toast('Couldn\'t use that photo', true); };
+            wpc.img.src = url;
+        }
+        function closeFramer() { hide($('wpc'), 'flex'); URL.revokeObjectURL(wpc.img.src); wpc.img.removeAttribute('src'); wpc.ptrs.clear(); }
+        $('wpc-zoom').addEventListener('input', (e) => wpcZoomTo(+e.target.value));
+        wpc.frame.addEventListener('pointerdown', (e) => { wpc.frame.setPointerCapture(e.pointerId); wpc.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); wpc.pinch = null; });
+        wpc.frame.addEventListener('pointermove', (e) => {
+            const p = wpc.ptrs.get(e.pointerId);
+            if (!p) return;
+            if (wpc.ptrs.size === 1) { wpc.x += e.clientX - p.x; wpc.y += e.clientY - p.y; wpcLayout(); }
+            wpc.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (wpc.ptrs.size === 2) {
+                const [a, b] = [...wpc.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), r = wpc.frame.getBoundingClientRect();
+                if (wpc.pinch) wpcZoomTo(wpc.zoom * d / wpc.pinch, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+                wpc.pinch = d;
+            }
+        });
+        const wpcUp = (e) => { wpc.ptrs.delete(e.pointerId); wpc.pinch = null; };
+        wpc.frame.addEventListener('pointerup', wpcUp);
+        wpc.frame.addEventListener('pointercancel', wpcUp);
+        wpc.frame.addEventListener('wheel', (e) => { e.preventDefault(); const r = wpc.frame.getBoundingClientRect(); wpcZoomTo(wpc.zoom * (e.deltaY < 0 ? 1.08 : 0.92), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+        $('wpc-cancel').addEventListener('click', closeFramer);
+        $('wpc-done').addEventListener('click', () => {
+            // what's in the frame, redrawn at 900 px wide (this also strips the photo's location data)
+            const W = 900, H = Math.round(W * wpc.fh / wpc.fw), k = W / wpc.fw;
+            const c = document.createElement('canvas'); c.width = W; c.height = H;
+            c.getContext('2d').drawImage(wpc.img, wpc.x * k, wpc.y * k, wpc.iw * wpc.base * wpc.zoom * k, wpc.ih * wpc.base * wpc.zoom * k);
+            closeFramer();
+            setWall({ type: 'own', data: c.toDataURL('image/jpeg', 0.72) });
+        });
+        $('in-wall').addEventListener('change', (e) => {
             const f = e.target.files[0]; e.target.value = '';
-            if (!f) return;
-            try {
-                const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
-                const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
-                const c = document.createElement('canvas');
-                c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-                setWall({ type: 'own', data: c.toDataURL('image/jpeg', 0.72) });
-            } catch (err) { toast('Couldn\'t use that photo', true); }
+            if (f && f.type.startsWith('image/')) openFramer(f);
         });
         applyWall();
         catalogueReady.then(() => { applyWall(); renderWallGrid(); });

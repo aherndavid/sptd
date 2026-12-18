@@ -2,6 +2,10 @@
 
 www.sptd.uk, served by GitHub Pages from `main` (repo aherndavid/sptd). Same Supabase project as Carbonography (`ucnqhcxsomfelpgmruhb`). Full guide: SETUP.md.
 
+## Check the to-do list
+
+Read TODO.md at the start of every session: what David has to do, what we're waiting for, and ideas for later. Keep it up to date (tick things off, move finished work to Done). It's public on GitHub Pages, so no keys or private details.
+
 ## Always bump the site version
 
 Every change pushed to the site MUST bump `SITE.version` in index.html, in the same commit, and `version` in package.json to match.

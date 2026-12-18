@@ -3,10 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.10.2)
+Last updated: 18 Dec 2026 (v1.11.0)
 
 ## David to do
 
+- [ ] **Switch on rarity points** (v1.11.0): Supabase SQL editor, paste and run `supabase/migrations/20261219b_sptd_rarity.sql`. Until then, approving still works but gives the old flat 10 points
 - [ ] **Number plate lookup: parked** (decided 18 Dec). UK Vehicle Data needs a £50 top-up, so we're waiting for the free DVLA key instead (make, colour, year is enough: spotters know the model). When the DVLA key arrives, switch `sptd-plate` over to DVLA. The UK Vehicle Data version is built (v1.5.0) if we ever want it. Its setup steps: Full steps in SETUP.md:
   1. Sign up at ukvehicledata.co.uk, top up, copy the API key (a paid key, because the trial key isn't allowed on a public site)
   2. Supabase SQL editor: run `supabase/migrations/20261218d_sptd_plate_lookups.sql`
@@ -16,6 +17,7 @@ Last updated: 18 Dec 2026 (v1.10.2)
   - `npm run log -- "1.4.0" "Spotting" "Chunkier spot screen, slanted logo, drag-to-blur boxes and profile photos"`
   - `npm run log -- "1.5.0" "Spotting" "Type a number plate and the app finds the car"`
   - `npm run log -- "1.10.2" "Site" "Top bar no longer gets cut off after typing on the spot form"`
+  - `npm run log -- "1.11.0" "Points" "Rarer cars earn more points: 10 everyday, 25 special, 50 rare, 100 hypercar, plus 10 for the first spot in an area"`
 - [ ] **Test profile photos** on your phone (the SQL was run on 18 Dec)
 - [ ] **Re-send the two screenshots** of the screens you wanted restyled. They never arrived on 18 Dec, so only the Spot a car screen got the chunkier text and boxes.
 
@@ -25,11 +27,9 @@ Last updated: 18 Dec 2026 (v1.10.2)
 
 ## Ideas / later
 
-- **Rarity points** (agreed 18 Dec): the rarer the car, the more points. Plan:
-  1. Start simple: hand-set tiers by make and model (e.g. everyday, special, rare, hypercar), each with its own points
-  2. Location as a small bonus only (a supercar in a village beats one in Knightsbridge), kept small so people don't farm quiet areas
-  3. Later: tune the tiers by how often each car actually gets spotted in the app
-  4. Explain the tiers on the Rules page and in the FAQs once it's built
+- Rarity points, later: tune the tiers by how often each car actually gets spotted in the app
+- **Spotter levels**: Bronze, Silver, Gold, Platinum, then Legend at the top, climbing the more you spot and share. A badge on your profile
+- Short video clips (say 10 seconds max) once people are using it; full phone videos are too big
 - Wallpaper: save it to the spotter's account so it follows them to other devices (it's per phone for now)
 - Restyle the car and spot detail pages to match (Feed, Top and Me done in v1.6.0)
 - Automatic number plate detection in photos (would need a plate-recognition model; for now the blur box starts where plates usually are)
@@ -38,6 +38,7 @@ Last updated: 18 Dec 2026 (v1.10.2)
 
 ## Done
 
+- **v1.11.0** (18 Dec 2026): rarity points. 10 everyday, 25 special, 50 rare, 100 hypercar, plus 50 for the first ever spot and 10 for the first in that area. The tier is picked when approving (suggested from the make, remembered per car) and shows as a badge on spots. Rules and FAQs updated. Database: `20261219b_sptd_rarity.sql` (needs running)
 - **v1.10.2** (18 Dec 2026): the top bar (logo and buttons) no longer gets cut off. The page was left pushed up after the phone keyboard closed; it now snaps back, and the bar leaves room for the notch
 - **v1.10.1** (18 Dec 2026): wallpaper cars show the whole front corner (nose to front wheel), with a blurred copy of the photo filling above and below
 - **v1.10.0** (18 Dec 2026): wallpapers zoom in on the front corner of each car so they fit a portrait phone; your own photo opens a framer (pinch and drag to frame the front corner)

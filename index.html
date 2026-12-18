@@ -251,7 +251,7 @@
             <section id="view-top" class="view hidden flex-col gap-4 p-4">
                 <div>
                     <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Top spotters</h1>
-                    <p class="text-base text-slate-300 mt-2"><span class="text-neon-green font-bold">10 points</span> for every approved spot. <span class="text-neon-green font-bold">50 extra</span> for the first ever spot of a car.</p>
+                    <p class="text-base text-slate-300 mt-2">The rarer the car, the more points: <span class="text-neon-green font-bold">10</span> everyday, <span class="text-neon-green font-bold">25</span> special, <span class="text-neon-green font-bold">50</span> rare, <span class="text-neon-green font-bold">100</span> hypercar. <span class="text-neon-green font-bold">50 extra</span> for the first ever spot of a car.</p>
                 </div>
                 <div class="bg-slate-800 rounded-2xl p-3 border-2 border-slate-600">
                     <div class="relative">
@@ -351,7 +351,7 @@
                 </div>
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
                     <h2 class="font-bold text-white">Points</h2>
-                    <p>10 points for every approved spot. 50 extra if you're the first to spot that car on SPTD.</p>
+                    <p>The rarer the car, the more points: 10 for an everyday car, 25 for a special one (Porsche, Lotus, Bentley...), 50 for a rare one (Ferrari, Lamborghini, McLaren...) and 100 for a hypercar (Bugatti, Koenigsegg, LaFerrari...). 50 extra if you're the first to spot that car on SPTD, or 10 extra if you're the first to spot it in that area.</p>
                 </div>
                 <div id="faq" class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 flex flex-col gap-3 scroll-mt-4">
                     <h2 class="font-display uppercase text-3xl tracking-wide">FAQs</h2>
@@ -373,7 +373,7 @@
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do points work?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">You get 10 points for every approved spot, and 50 extra if you're the first person to spot that car on SPTD. Points put you on the <b>Top</b> leaderboard.</p>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">The rarer the car, the more you get: <b>10</b> for an everyday car, <b>25</b> special, <b>50</b> rare and <b>100</b> for a hypercar. We set the tier when we check your spot. You get <b>50 extra</b> if you're the first person to spot that car on SPTD, or <b>10 extra</b> if you're the first to spot it in that area. Points put you on the <b>Top</b> leaderboard.</p>
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How many photos can I add?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
@@ -537,8 +537,32 @@
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjbnFoY3hzb21mZWxwZ21ydWhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTY0MjEsImV4cCI6MjEwMDQ3MjQyMX0.GLjovp90NfWhl9tHgqF4B1nc4xAekLbOBGudrU9OIK0';
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+        // Rarity tiers: the rarer the car, the more points (database: 20261219b_sptd_rarity.sql)
+        const RARITY = {
+            everyday: { label: 'Everyday', pts: 10, cls: 'bg-slate-600 text-white' },
+            special:  { label: 'Special',  pts: 25, cls: 'bg-sky-400 text-black' },
+            rare:     { label: 'Rare',     pts: 50, cls: 'bg-purple-500 text-white' },
+            hypercar: { label: 'Hypercar', pts: 100, cls: 'bg-yellow-400 text-black' },
+        };
+        const MAKE_TIER = {
+            hypercar: ['bugatti', 'koenigsegg', 'pagani', 'rimac', 'gordon murray', 'gordon murray automotive', 'hennessey', 'ssc'],
+            rare: ['ferrari', 'lamborghini', 'mclaren', 'rolls-royce', 'rolls royce', 'aston martin', 'maybach', 'spyker', 'noble', 'ariel', 'de tomaso', 'lucid'],
+            special: ['porsche', 'maserati', 'lotus', 'bentley', 'alpina', 'morgan', 'tvr', 'caterham', 'alfa romeo', 'polestar', 'genesis'],
+        };
+        function suggestTier(carKey, make, carTiers) {
+            if (carTiers && carTiers.has(carKey)) return carTiers.get(carKey);
+            const m = (make || '').trim().toLowerCase();
+            return Object.keys(MAKE_TIER).find((t) => MAKE_TIER[t].includes(m)) || 'everyday';
+        }
+        function rarityBadge(s, big) {
+            const r = RARITY[s.rarity];
+            if (!r || s.rarity === 'everyday') return '';
+            return big ? `<span class="${r.cls} font-bold px-3 py-1 rounded-full">${r.label}</span>`
+                       : `<div class="absolute bottom-3 left-3 ${r.cls} px-3 py-1 rounded-lg font-display text-base uppercase tracking-wide">${r.label}</div>`;
+        }
+
         const SITE = {
-            version: '1.10.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.11.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -784,6 +808,7 @@
                         <i class="ph-fill ph-map-pin text-neon-blue"></i><span class="text-sm font-bold">${esc(s.area)}</span>
                     </div>
                     ${s.first_spot ? '<div class="absolute top-3 right-3 bg-neon-green text-black px-3 py-1 rounded-lg font-display text-base uppercase tracking-wide">First spot</div>' : ''}
+                    ${rarityBadge(s)}
                     ${s.photos.length > 1 ? `<div class="absolute bottom-3 right-3 bg-black/60 px-2 py-0.5 rounded-full text-xs"><i class="ph ph-images"></i> ${s.photos.length}</div>` : ''}
                 </a>
                 <div class="p-5">
@@ -859,6 +884,7 @@
                         <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(s.area)}</span>
                         <span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-clock"></i> ${timeAgo(s.created_at)}</span>
                         ${s.username ? `<a href="#u/${encodeURIComponent(s.username)}" class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-user"></i> @${esc(s.username)}</a>` : '<span class="bg-slate-800 px-3 py-1 rounded-full"><i class="ph ph-user"></i> a spotter</span>'}
+                        ${rarityBadge(s, true)}
                         ${s.first_spot ? '<span class="bg-neon-green text-black font-bold px-3 py-1 rounded-full">First spot</span>' : ''}
                     </div>
                     ${s.caption ? `<p class="text-slate-300">${esc(s.caption)}</p>` : ''}
@@ -1521,6 +1547,9 @@
             const ids = [...new Set(spots.map((s) => s.user_id))];
             const { data: profs } = ids.length ? await sb.from('sptd_profiles').select('user_id, username, spots').in('user_id', ids) : { data: [] };
             const who = new Map((profs || []).map((p) => [p.user_id, p]));
+            const keys = [...new Set(spots.map((s) => s.car_key))];
+            const { data: tiers } = keys.length ? await sb.from('sptd_car_tiers').select('car_key, tier').in('car_key', keys) : { data: [] };
+            const carTiers = new Map((tiers || []).map((t) => [t.car_key, t.tier]));
             const allUrls = await photoUrls(spots.flatMap((s) => s.photos));
             let k = 0;
             list.innerHTML = spots.map((s) => {
@@ -1543,6 +1572,12 @@
                         <p class="text-sm"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(s.area)} · ${timeAgo(s.created_at)}</p>
                         ${s.caption ? `<p class="text-sm text-slate-300">"${esc(s.caption)}"</p>` : ''}
                         ${c ? '' : `<div class="flex gap-2"><input type="search" class="rv-car-q flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" placeholder="Link to a Collection car (once it's added)"></div><div class="rv-car-res flex flex-col gap-1"></div>`}
+                        <div class="rv-tiers grid grid-cols-4 gap-1.5 mt-1" role="radiogroup" aria-label="How rare is it?">
+                            ${Object.entries(RARITY).map(([t, r]) => {
+                                const on = t === suggestTier(s.car_key, s.make, carTiers);
+                                return `<button type="button" role="radio" aria-checked="${on}" data-tier="${t}" class="rv-tier rounded-xl py-2 text-center border-2 ${on ? 'border-neon-blue bg-neon-blue/20 text-white' : 'border-slate-700 text-slate-400'}"><span class="block text-xs font-bold uppercase">${r.label}</span><span class="block text-sm">${r.pts}</span></button>`;
+                            }).join('')}
+                        </div>
                         <div class="grid grid-cols-2 gap-2 mt-1">
                             <button type="button" class="rv-decline font-display uppercase text-lg bg-slate-700 rounded-xl py-3">Turn down</button>
                             <button type="button" class="rv-approve font-display uppercase text-lg bg-neon-blue text-black rounded-xl py-3">Approve</button>
@@ -1564,8 +1599,21 @@
                 if (error) return toast('Couldn\'t link that car', true);
                 toast('Linked to ' + c.full); loadReview(); return;
             }
+            const tierBtn = e.target.closest('.rv-tier');
+            if (tierBtn) {
+                card.querySelectorAll('.rv-tier').forEach((b) => {
+                    const on = b === tierBtn;
+                    b.setAttribute('aria-checked', on);
+                    b.classList.toggle('border-neon-blue', on); b.classList.toggle('bg-neon-blue/20', on); b.classList.toggle('text-white', on);
+                    b.classList.toggle('border-slate-700', !on); b.classList.toggle('text-slate-400', !on);
+                });
+                return;
+            }
             if (e.target.closest('.rv-approve')) {
-                const { error } = await sb.from('sptd_spots').update({ status: 'approved' }).eq('id', id);
+                const rarity = card.querySelector('.rv-tier[aria-checked="true"]')?.dataset.tier;
+                let { error } = await sb.from('sptd_spots').update({ status: 'approved', rarity }).eq('id', id);
+                // Rarity SQL not run yet: approve the old way (flat 10 points)
+                if (error && /rarity/i.test(error.message || '')) ({ error } = await sb.from('sptd_spots').update({ status: 'approved' }).eq('id', id));
                 if (error) return toast('Couldn\'t approve', true);
                 toast('Approved and live'); card.remove(); refreshReviewCount(); return;
             }

@@ -295,7 +295,7 @@
 
                 <div class="flex flex-col gap-3">
                     <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl font-display uppercase text-2xl tracking-wide py-4">Admin panel</a>
-                    <a href="#rules" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Spotting rules</a>
+                    <a href="#rules" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Rules and FAQs</a>
                     <button type="button" id="btn-rename" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Change spotter name</button>
                     <button type="button" onclick="logout()" class="w-full flex items-center justify-center border-2 border-red-500/60 text-red-400 rounded-xl py-4 font-display uppercase text-2xl tracking-wide">Log out</button>
                     <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
@@ -304,7 +304,7 @@
 
             <!-- RULES -->
             <section id="view-rules" class="view hidden flex-col gap-4 p-5">
-                <h1 class="text-4xl font-black">Spotting rules</h1>
+                <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Spotting rules</h1>
                 <p class="text-slate-300">SPTD is for celebrating great cars, not watching people. Every spot is checked before it goes live, and anything that breaks these rules is turned down.</p>
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
                     <h2 class="font-bold text-neon-green mb-2"><i class="ph-fill ph-check-circle"></i> Do</h2>
@@ -334,6 +334,50 @@
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
                     <h2 class="font-bold text-white">Points</h2>
                     <p>10 points for every approved spot. 50 extra if you're the first to spot that car on SPTD.</p>
+                </div>
+                <div id="faq" class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 flex flex-col gap-3 scroll-mt-4">
+                    <h2 class="font-display uppercase text-3xl tracking-wide">FAQs</h2>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do I sign in?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Type your email and we'll send you a code. Enter it and you're in. There's no password to remember.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Why do I have to blur the number plate?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Number plates can identify the owner, so we never show them. Tap each photo before you send it and drag the blur box over the plate. We check every photo again before it goes live.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Why is my spot waiting?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Every spot is checked by us before it goes live, to make sure it follows the rules. You can see where each one is under <b>Me</b>: Waiting, Live or Not approved.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Why was my spot turned down?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">The reason is shown on the spot under <b>Me</b>. The usual ones are a plate that isn't blurred, people in the car, a car on a driveway or outside someone's home, or the same car posted again.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do points work?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">You get 10 points for every approved spot, and 50 extra if you're the first person to spot that car on SPTD. Points put you on the <b>Top</b> leaderboard.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How many photos can I add?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Up to 4 photos for each spot.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Is my location shown?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Only roughly. Spots show an area of about a square mile, like "Mayfair, London", never an exact spot. Hidden location data in your photos is removed on your phone before they're sent.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Can I change my spotter name?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Yes. Go to <b>Me</b> and tap <b>Change spotter name</b>.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">My car is on SPTD. Can I have it taken down?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Yes. Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> with the link to the spot and we'll remove it.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do I delete my account?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> from the email you sign in with. We'll delete your email address, spotter name, points and all your spots.</p>
+                    </details>
+                    <p class="text-base text-slate-300 pt-1">Anything else? Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a></p>
                 </div>
                 <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
             </section>
@@ -442,7 +486,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.7.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.8.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',

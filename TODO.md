@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.11.0)
+Last updated: 18 Dec 2026 (v1.12.0)
 
 ## David to do
 
@@ -38,6 +38,7 @@ Last updated: 18 Dec 2026 (v1.11.0)
 
 ## Done
 
+- **v1.12.0** (18 Dec 2026): signed out automatically after 30 minutes without use; SPTD logo scrolls right to left on a loop on the sign-in screen
 - **v1.11.0** (18 Dec 2026): rarity points. 10 everyday, 25 special, 50 rare, 100 hypercar, plus 50 for the first ever spot and 10 for the first in that area. The tier is picked when approving (suggested from the make, remembered per car) and shows as a badge on spots. Rules and FAQs updated. Database: `20261219b_sptd_rarity.sql` (needs running)
 - **v1.10.2** (18 Dec 2026): the top bar (logo and buttons) no longer gets cut off. The page was left pushed up after the phone keyboard closed; it now snaps back, and the bar leaves room for the notch
 - **v1.10.1** (18 Dec 2026): wallpaper cars show the whole front corner (nose to front wheel), with a blurred copy of the photo filling above and below

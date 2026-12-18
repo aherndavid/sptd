@@ -31,7 +31,8 @@
   <p>Everything SPTD stores is strictly necessary for the site to work, so the law doesn't require us to ask first. That's why there's no cookie banner. We tell you about them here so you know.</p>
   <div class="table-wrap"><table>
     <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Lasts</th></tr>
-    <tr><td><code>sb-ucnqhcxsomfelpgmruhb-auth-token</code></td><td>Keeps you signed in after you enter your sign-in code. Set by Supabase, which runs our accounts.</td><td>Local storage</td><td>Until you log out</td></tr>
+    <tr><td><code>sb-ucnqhcxsomfelpgmruhb-auth-token</code></td><td>Keeps you signed in after you enter your sign-in code. Set by Supabase, which runs our accounts.</td><td>Local storage</td><td>Until you log out, or 30 minutes without use</td></tr>
+    <tr><td><code>sptd-last-active</code></td><td>Remembers when you last used SPTD, so you're signed out after 30 minutes without use.</td><td>Local storage</td><td>Until you log out</td></tr>
     <tr><td><code>sptd-latest-seen</code></td><td>Remembers the latest spot you've been shown, so the "Latest spot" pop-up only appears for new ones.</td><td>Local storage</td><td>Until you clear it</td></tr>
     <tr><td><code>sptd-seen</code></td><td>Remembers you've seen the welcome screen, so it doesn't open every visit.</td><td>Local storage</td><td>Until you clear it</td></tr>
   </table></div>

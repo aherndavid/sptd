@@ -34,11 +34,16 @@ module.exports = {
       animation: {
         scan: 'scan 2s linear infinite',
         'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        marquee: 'marquee 14s linear infinite',
       },
       keyframes: {
         scan: {
           '0%': { transform: 'translateY(-100%)' },
           '100%': { transform: 'translateY(400%)' },
+        },
+        marquee: {                   // the login logo: slide left by one half, then start again
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
       },
     },

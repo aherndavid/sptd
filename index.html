@@ -62,9 +62,12 @@
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
-            <!-- Logo -->
-            <div class="relative font-display text-[132px] leading-none text-white/85 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] -skew-x-12">
-                SPTD
+            <!-- Logo: SPTD in huge letters, scrolling right to left on a loop (two identical halves, so the loop has no seam) -->
+            <div class="relative -mx-6 self-stretch overflow-hidden pointer-events-none" role="img" aria-label="SPTD">
+                <div class="flex w-max animate-marquee font-display text-[132px] leading-none text-white/85 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]" aria-hidden="true">
+                    <span class="flex shrink-0"><span class="inline-block px-8 -skew-x-12">SPTD</span><span class="inline-block px-8 -skew-x-12">SPTD</span><span class="inline-block px-8 -skew-x-12">SPTD</span></span>
+                    <span class="flex shrink-0"><span class="inline-block px-8 -skew-x-12">SPTD</span><span class="inline-block px-8 -skew-x-12">SPTD</span><span class="inline-block px-8 -skew-x-12">SPTD</span></span>
+                </div>
             </div>
 
             <div class="relative w-full max-w-sm flex flex-col items-center glass-card">
@@ -562,7 +565,7 @@
         }
 
         const SITE = {
-            version: '1.11.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.12.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -740,8 +743,35 @@
             openLogin(); show(loginLoader, 'flex');
         }
 
+        // ---------- Auto sign-out after 30 minutes without using SPTD (shared across tabs via localStorage) ----------
+        const IDLE_KEY = 'sptd-last-active', IDLE_MS = 30 * 60 * 1000;
+        const freshLink = location.hash.includes('access_token') || location.search.includes('code=');
+        let idleMarked = 0;
+        function markActive(force = false) {
+            const now = Date.now();
+            if (!force && now - idleMarked < 15000) return;   // no need to write on every touch
+            idleMarked = now;
+            try { localStorage.setItem(IDLE_KEY, String(now)); } catch (e) {}
+        }
+        function idleTooLong() {
+            let last = 0;
+            try { last = +localStorage.getItem(IDLE_KEY) || 0; } catch (e) {}
+            return !!last && Date.now() - last > IDLE_MS;
+        }
+        async function idleSignOut() {
+            try { localStorage.removeItem(IDLE_KEY); } catch (e) {}
+            await sb.auth.signOut();
+            openLogin();
+            toast('Signed out after 30 minutes without use');
+        }
+        function checkIdle() { if (user && idleTooLong()) idleSignOut(); }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => addEventListener(ev, () => markActive(), { passive: true, capture: true }));
+        setInterval(checkIdle, 60000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) checkIdle(); });
+
         let started = false;
         sb.auth.onAuthStateChange((event, session) => {
+            if (event === 'SIGNED_IN' && session && !user) markActive(true);   // a real new sign-in, not Supabase re-checking on tab focus
             const newUser = session?.user || null;
             const changed = (newUser?.id || null) !== (user?.id || null);
             user = newUser;
@@ -752,6 +782,11 @@
 
         async function boot() {
             await catalogueReady;
+            if (user && !freshLink && idleTooLong()) {           // came back after more than 30 minutes away
+                try { localStorage.removeItem(IDLE_KEY); } catch (e) {}
+                await sb.auth.signOut(); user = null;
+                setTimeout(() => { openLogin(); toast('Signed out after 30 minutes without use'); }, 300);
+            } else if (user) markActive(true);
             await onUserChanged(true);
             let seen = false;
             try { seen = !!localStorage.getItem('sptd-seen'); } catch (e) {}

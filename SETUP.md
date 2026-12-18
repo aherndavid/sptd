@@ -1,6 +1,6 @@
 # SPTD (Spotted): setup
 
-**v1.1.0 (18 Dec 2026).** People spot a car, blur the plate, pick the car, say roughly where, and send it. You approve it on the site and it goes live. Same Supabase project as Carbonography (`ucnqhcxsomfelpgmruhb`), and the same email-code sign-in.
+**v1.2.0 (18 Dec 2026).** People spot a car, blur the plate, pick the car, say roughly where, and send it. You approve it on the site and it goes live. Same Supabase project as Carbonography (`ucnqhcxsomfelpgmruhb`), and the same email-code sign-in.
 
 ## What's on the site
 
@@ -10,6 +10,9 @@
 - **Spot page** (`/#s/<id>`): one spot, all its photos, Share.
 - **Top**: leaderboard. **Rules**: the spotting rules. **Me**: spotter name, points, my spots with their status.
 - **Review** (pink badge in the header, admins only): pending spots, oldest first.
+- **Admin panel** (`/#admin`, the sliders button in the header or **Admin panel** under Me, admins only): counts (waiting, live, turned down, spotters), a link to Review, **Live spots** with **Take down** (hides it and takes its points back), and the **Build log**.
+- **Version**: shown beside the SPTD logo (and on the sign-in screen). Change `SITE.version` in index.html on every update.
+- **Terms, Privacy, Cookies**: terms.html, privacy.html, cookies.html, linked from the sign-in screen, Rules and Me. SPTD only stores what it needs to sign you in, so there's no cookie banner. If analytics are ever added, add a banner first.
 
 ## Privacy built in
 
@@ -29,6 +32,18 @@
 Supabase → **SQL Editor** → New query → paste all of `supabase/migrations/20261218_sptd_spots.sql` → **Run**. Safe to run again.
 
 Creates `sptd_profiles`, `sptd_spots`, the `sptd_feed` view, the private `sptd-spots` bucket and all the security rules. Admins are david@carbonography.co.uk and davidpaulahern@gmail.com (`sptd_admins` table at the top of the file).
+
+## 1b. Admin and build log (v1.2.0)
+
+Supabase → **SQL Editor** → paste all of `supabase/migrations/20261218b_sptd_admin.sql` → **Run**. Safe to run again. It adds **david@sptd.uk** as an admin (the mailbox must exist to receive the sign-in code) and creates the private build log table `sptd_changelog`. Only admins can read or add to it.
+
+Add log entries from the **Build log** box in the admin panel, or from this Mac:
+
+```
+npm run log -- "1.2.0" "Admin" "Admin panel with build log" "Optional details"
+```
+
+The entries live in Supabase only, never in the repo (GitHub Pages publishes every file).
 
 ## 2. Alert emails (optional, recommended)
 
@@ -79,7 +94,8 @@ Car page link: `https://www.sptd.uk/#car/<slug>` (the slug is the Collection one
 - **Link previews**: WhatsApp/Instagram show the general SPTD picture for every link, because `#` links are one page. Per-car preview pages (like the Collection's share images) are the next step.
 - Notifications to spotters when a spot is approved.
 - A London-only leaderboard.
-- Takedown requests go to hello@sptd.uk (set up that mailbox or change the address on the Rules page).
+- Takedown requests go to support@sptd.uk (set up that mailbox, or change the address on the Rules page, terms.html and privacy.html).
+- Deleting an account on request: Supabase → Authentication → Users → delete the user (their profile and spots go with it), then delete their folder (named with their user id) in Storage → sptd-spots.
 
 ## Styles
 

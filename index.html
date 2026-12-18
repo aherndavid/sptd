@@ -40,7 +40,6 @@
     <div class="relative w-full max-w-lg h-full bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
 
         <!-- Version label -->
-        <span id="app-version" aria-hidden="true" style="position:absolute; right:8px; bottom:calc(env(safe-area-inset-bottom, 0px) + 4px); z-index:60; font-size:10px; line-height:1; color:rgba(148,163,184,0.5); pointer-events:none; user-select:none;">v1.1.0</span>
         
         <!-- LOGIN VIEW -->
         <div id="view-login" class="hidden opacity-0 absolute inset-0 z-[60] flex flex-col justify-between items-center bg-slate-950 px-6 pt-16 pb-10 transition-opacity duration-300 overflow-hidden">
@@ -84,9 +83,10 @@
                 </div>
                 
                 <p class="mt-6 text-xs text-slate-300 text-center">
-                    By joining, you agree to the <a href="#rules" onclick="closeLogin()" class="text-slate-200 underline">spotting rules</a>.
+                    By joining, you agree to the <a href="#rules" onclick="closeLogin()" class="text-slate-200 underline">spotting rules</a> and our <a href="terms.html" class="text-slate-200 underline">terms</a>. See how we use your details in our <a href="privacy.html" class="text-slate-200 underline">privacy policy</a>.
                 </p>
                 <button id="login-browse" type="button" class="mt-4 text-sm text-white font-semibold underline underline-offset-4">Have a look around first</button>
+                <span id="login-version" class="mt-4 text-[11px] text-slate-400 tabular-nums"></span>
             </div>
             
             <!-- Loading Overlay for Login -->
@@ -99,8 +99,11 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="pt-12 pb-3 px-5 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="text-2xl font-black italic tracking-tighter text-white">SPTD</a>
+            <a href="#feed" class="flex items-baseline gap-2" aria-label="SPTD home"><span class="text-2xl font-black italic tracking-tighter text-white">SPTD</span><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <div class="flex items-center gap-2">
+                <a id="hdr-admin" href="#admin" aria-label="Admin panel" class="hidden items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-neon-pink">
+                    <i class="ph-fill ph-sliders-horizontal text-lg"></i>
+                </a>
                 <a id="hdr-review" href="#review" class="hidden items-center gap-1 bg-neon-pink/20 text-neon-pink px-3 py-1.5 rounded-full border border-neon-pink/40 text-sm font-bold">
                     <i class="ph-fill ph-seal-check"></i> <span id="hdr-review-count">0</span>
                 </a>
@@ -260,9 +263,11 @@
                 </div>
 
                 <div class="pt-4 border-t border-slate-800 flex flex-col gap-1">
+                    <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center gap-2 bg-neon-pink/15 text-neon-pink border border-neon-pink/40 rounded-xl font-bold py-3 mb-2"><i class="ph-fill ph-sliders-horizontal"></i> Admin panel</a>
                     <a href="#rules" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-white py-3"><i class="ph ph-list-checks"></i> Spotting rules</a>
                     <button type="button" id="btn-rename" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-white py-3"><i class="ph ph-pencil-simple"></i> Change spotter name</button>
                     <button type="button" onclick="logout()" class="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-red-400 py-3"><i class="ph ph-sign-out"></i> Log out</button>
+                    <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
                 </div>
             </section>
 
@@ -293,12 +298,55 @@
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
                     <h2 class="font-bold text-white">How we keep it private</h2>
                     <p>Number plates are blurred. Anyone standing near the car is blurred before it goes live. Location is only ever shown as an area of about a square mile, like "Mayfair, London". Hidden location data in your photos is stripped on your phone before upload.</p>
-                    <p>Is your car on here and you'd like it taken down? Email <a class="text-neon-blue underline" href="mailto:hello@sptd.uk">hello@sptd.uk</a> with the link and we'll remove it.</p>
+                    <p>Is your car on here and you'd like it taken down? Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> with the link and we'll remove it.</p>
                 </div>
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
                     <h2 class="font-bold text-white">Points</h2>
                     <p>10 points for every approved spot. 50 extra if you're the first to spot that car on SPTD.</p>
                 </div>
+                <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
+            </section>
+
+            <!-- ADMIN PANEL (admins only) -->
+            <section id="view-admin" class="view hidden flex-col gap-4 p-4">
+                <div class="flex items-baseline justify-between gap-2">
+                    <h1 class="text-xl font-black">Admin</h1>
+                    <span id="admin-who" class="text-xs text-slate-400 truncate"></span>
+                </div>
+                <div id="admin-stats" class="grid grid-cols-4 gap-2"></div>
+                <a href="#review" class="flex items-center justify-between bg-neon-pink/15 border border-neon-pink/40 text-neon-pink rounded-2xl px-4 py-3 font-bold">
+                    <span><i class="ph-fill ph-seal-check"></i> Review waiting spots</span><span id="admin-pending" class="tabular-nums">0</span>
+                </a>
+                <details id="admin-live-box" class="bg-slate-800 rounded-2xl border border-slate-700/60">
+                    <summary class="px-4 py-3 font-bold cursor-pointer"><i class="ph ph-broadcast text-neon-green"></i> Live spots</summary>
+                    <p class="px-4 text-xs text-slate-400">Taking one down hides it from the site and takes its points back. The spotter sees your reason under Me.</p>
+                    <div id="admin-live" class="flex flex-col gap-2 p-3"></div>
+                </details>
+                <details id="admin-log-box" class="bg-slate-800 rounded-2xl border border-slate-700/60" open>
+                    <summary class="px-4 py-3 font-bold cursor-pointer"><i class="ph ph-clock-counter-clockwise text-neon-blue"></i> Build log</summary>
+                    <div class="px-4 pb-4 flex flex-col gap-3">
+                        <p id="log-lead" class="text-xs text-slate-400"></p>
+                        <details class="bg-slate-900 rounded-xl border border-slate-700/60">
+                            <summary class="px-3 py-2 text-sm font-semibold cursor-pointer">Add an entry</summary>
+                            <form id="log-add" class="grid grid-cols-2 gap-2 p-3">
+                                <input id="log-summary" class="col-span-2 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" maxlength="300" required placeholder="What was done, e.g. Set up support@sptd.uk">
+                                <input id="log-area" list="log-areas" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" maxlength="40" required placeholder="Area, e.g. Site">
+                                <input id="log-version" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" maxlength="30" placeholder="Version (optional)">
+                                <input id="log-date" type="date" class="col-span-2 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" required>
+                                <textarea id="log-details" rows="2" maxlength="4000" class="col-span-2 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" placeholder="Details (optional)"></textarea>
+                                <datalist id="log-areas"></datalist>
+                                <button type="submit" class="col-span-2 bg-neon-blue text-slate-900 font-bold rounded-xl py-2">Add entry</button>
+                                <p id="log-msg" class="col-span-2 text-xs text-slate-400" role="status"></p>
+                            </form>
+                        </details>
+                        <div class="grid grid-cols-[2fr_1fr] gap-2">
+                            <input id="log-q" type="search" placeholder="Search, e.g. points, 1.1" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+                            <select id="log-filter" class="bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-sm"></select>
+                        </div>
+                        <p id="log-count" class="text-xs text-slate-400" role="status"></p>
+                        <div id="log-list" class="flex flex-col gap-2"></div>
+                    </div>
+                </details>
             </section>
 
             <!-- REVIEW (admin) -->
@@ -362,7 +410,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.1.0',
+            version: '1.2.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -373,6 +421,7 @@
             pageSize: 12,
         };
         document.getElementById('app-version').textContent = 'v' + SITE.version;
+        document.getElementById('login-version').textContent = 'v' + SITE.version;
 
         // ---------- Small helpers ----------
         const $ = (id) => document.getElementById(id);
@@ -436,8 +485,8 @@
         }
 
         // ---------- Routing (#feed, #spot, #car/<key>, #s/<id> …) ----------
-        const views = ['feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review'];
-        const needsSignIn = new Set(['spot', 'profile', 'review', 'sent']);
+        const views = ['feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin'];
+        const needsSignIn = new Set(['spot', 'profile', 'review', 'sent', 'admin']);
         const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile' };
 
         function route() {
@@ -446,7 +495,7 @@
             if (name === 's') name = 'detail';
             if (!views.includes(name)) name = 'feed';
             if (needsSignIn.has(name) && !user) { openLogin(); if (!currentView) showView('feed'); return; }
-            if (name === 'review' && !isAdmin) name = 'feed';
+            if ((name === 'review' || name === 'admin') && !isAdmin) name = 'feed';
             showView(name);
             $('main-content').scrollTop = 0;
             if (name === 'feed') loadFeed(true);
@@ -455,6 +504,7 @@
             else if (name === 'detail') loadDetail(arg);
             else if (name === 'car') loadCar(arg);
             else if (name === 'review') loadReview();
+            else if (name === 'admin') loadAdmin();
         }
         let currentView = null;
         function showView(name) {
@@ -571,6 +621,10 @@
             $('header-points').textContent = (profile?.points || 0).toLocaleString('en-GB');
             $('hdr-review').classList.toggle('hidden', !isAdmin);
             $('hdr-review').classList.add('flex');
+            $('hdr-admin').classList.toggle('hidden', !isAdmin);
+            $('hdr-admin').classList.add('flex');
+            $('me-admin').classList.toggle('hidden', !isAdmin);
+            $('me-admin').classList.add('flex');
         }
 
         async function refreshReviewCount() {
@@ -1106,6 +1160,124 @@
             const q = e.target.closest('.rv-car-q');
             if (!q) return;
             q.closest('article').querySelector('.rv-car-res').innerHTML = searchCars(q.value).slice(0, 6).map(carRow).join('');
+        });
+
+        // ---------- Admin panel (#admin) ----------
+        async function loadAdmin() {
+            $('admin-who').textContent = user.email || '';
+            const count = (q) => q.then((r) => r.count || 0);
+            const spots = () => sb.from('sptd_spots').select('id', { count: 'exact', head: true });
+            const [pending, live, down, spotters] = await Promise.all([
+                count(spots().eq('status', 'pending')),
+                count(spots().eq('status', 'approved')),
+                count(spots().eq('status', 'declined')),
+                count(sb.from('sptd_profiles').select('user_id', { count: 'exact', head: true }).not('username', 'is', null)),
+            ]);
+            const tile = (n, label, cls) => `<div class="bg-slate-800 rounded-2xl border border-slate-700/60 px-2 py-3 text-center"><div class="text-xl font-black tabular-nums ${cls}">${n.toLocaleString('en-GB')}</div><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${label}</div></div>`;
+            $('admin-stats').innerHTML = tile(pending, 'Waiting', 'text-neon-pink') + tile(live, 'Live', 'text-neon-green') + tile(down, 'Turned down', 'text-slate-300') + tile(spotters, 'Spotters', 'text-neon-blue');
+            $('admin-pending').textContent = pending;
+            $('hdr-review-count').textContent = pending;
+            if ($('admin-live-box').open) loadAdminLive();
+            loadLog();
+        }
+
+        // Live spots, newest first, with Take down (the database takes the points back)
+        async function loadAdminLive() {
+            const box = $('admin-live');
+            box.innerHTML = skeleton(1);
+            const { data } = await sb.from('sptd_feed').select('*').order('reviewed_at', { ascending: false }).limit(40);
+            const spots = data || [];
+            const urls = await photoUrls(spots.map((s) => s.photos[0]));
+            box.innerHTML = spots.map((s, i) => {
+                const n = carName(s);
+                return `<div class="flex items-center gap-3 bg-slate-900 rounded-xl p-2" data-id="${s.id}">
+                    <a href="#s/${s.id}" class="shrink-0"><img src="${esc(urls[i])}" alt="" loading="lazy" class="w-16 h-12 object-cover rounded-lg bg-slate-800"></a>
+                    <span class="flex-1 min-w-0"><span class="block font-bold text-sm truncate">${esc(n.make + ' ' + n.model)}</span><span class="block text-xs text-slate-400 truncate">${esc(s.area)} · @${esc(s.username || '?')} · ${timeAgo(s.reviewed_at || s.created_at)}</span></span>
+                    <button type="button" class="adm-down shrink-0 text-xs font-bold text-red-300 bg-red-500/15 border border-red-500/30 rounded-full px-3 py-1.5">Take down</button>
+                </div>`;
+            }).join('') || '<p class="text-sm text-slate-400 text-center py-4">Nothing live yet.</p>';
+        }
+        $('admin-live-box').addEventListener('toggle', () => { if ($('admin-live-box').open) loadAdminLive(); });
+        $('admin-live').addEventListener('click', async (e) => {
+            const b = e.target.closest('.adm-down');
+            if (!b) return;
+            const row = b.closest('[data-id]');
+            const reason = prompt('Take this spot down? Its points are taken back. Reason (the spotter sees this):', 'Taken down on request');
+            if (reason === null) return;
+            const { error } = await sb.from('sptd_spots').update({ status: 'declined', decline_reason: reason.trim() || null }).eq('id', row.dataset.id);
+            if (error) return toast('Couldn\'t take it down', true);
+            toast('Taken down'); row.remove(); loadAdmin();
+        });
+
+        // Build log: every change to SPTD, newest first. Only admins can read it (sptd_changelog).
+        const LOG_AREAS = ['Site', 'Spotting', 'Feed', 'Review', 'Admin', 'Points', 'Car list', 'Emails', 'Database', 'Legal'];
+        let logEntries = [];
+        const logDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        const isV = (v) => /^\d+(\.\d+)+$/.test(v);
+        const byVersion = (a, b) => (isV(a) && isV(b) ? b.localeCompare(a, 'en', { numeric: true }) : isV(b) - isV(a));
+        async function loadLog() {
+            if (!$('log-date').value) $('log-date').value = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+            if (!$('log-version').value) $('log-version').value = SITE.version;
+            const { data, error } = await sb.from('sptd_changelog').select('id, version, released_on, area, summary, details, commit').order('released_on', { ascending: false }).order('id', { ascending: false }).limit(1000);
+            if (error) { $('log-lead').textContent = 'The build log isn\'t set up yet. Run supabase/migrations/20261218b_sptd_admin.sql in Supabase.'; $('log-list').innerHTML = ''; return; }
+            logEntries = (data || []).sort((a, b) => b.released_on.localeCompare(a.released_on) || byVersion(a.version, b.version) || b.id - a.id);
+            const areas = [...new Set(logEntries.map((e) => e.area))].sort();
+            const keep = $('log-filter').value;
+            $('log-filter').innerHTML = '<option value="">All areas</option>' + areas.map((a) => `<option>${esc(a)}</option>`).join('');
+            $('log-filter').value = areas.includes(keep) ? keep : '';
+            $('log-areas').innerHTML = [...new Set([...areas, ...LOG_AREAS])].sort().map((a) => `<option value="${esc(a)}">`).join('');
+            const first = logEntries[logEntries.length - 1];
+            $('log-lead').textContent = first ? `Every change to SPTD since ${logDay(first.released_on)}, newest first.` : 'Nothing in the log yet.';
+            renderLog();
+        }
+        function renderLog() {
+            const words = $('log-q').value.toLowerCase().split(/\s+/).filter(Boolean), area = $('log-filter').value;
+            const hits = logEntries.filter((e) => {
+                const t = `${e.version} ${e.released_on} ${logDay(e.released_on)} ${e.area} ${e.summary} ${e.details || ''} ${e.commit || ''}`.toLowerCase();
+                return (!area || e.area === area) && words.every((w) => t.includes(w));
+            });
+            $('log-count').textContent = hits.length === logEntries.length ? `${logEntries.length} entries` : `${hits.length} of ${logEntries.length} entries`;
+            let html = '', last = '';
+            for (const e of hits) {
+                const key = e.released_on + '|' + e.version;
+                if (key !== last) {
+                    const head = isV(e.version) ? `v${esc(e.version)} <span class="text-xs font-normal text-slate-400">${logDay(e.released_on)}</span>` : e.version === e.released_on ? logDay(e.released_on) : `${esc(e.version)} <span class="text-xs font-normal text-slate-400">${logDay(e.released_on)}</span>`;
+                    html += `<h3 class="font-black text-base mt-3">${head}</h3>`;
+                    last = key;
+                }
+                const line = `<span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-slate-700 text-slate-200 rounded px-1.5 py-0.5 mr-2 align-middle">${esc(e.area)}</span>${esc(e.summary)}`;
+                const more = [e.details, e.commit && 'Commit ' + e.commit].filter(Boolean).join('\n');
+                html += `<details class="bg-slate-900 rounded-xl px-3 py-2 text-sm leading-snug"><summary class="cursor-pointer">${line}</summary>
+                    ${more ? `<p class="whitespace-pre-line text-xs text-slate-400 mt-2">${esc(more)}</p>` : ''}
+                    <button type="button" class="log-del text-xs text-red-300 underline mt-2" data-id="${e.id}">Delete this entry</button></details>`;
+            }
+            $('log-list').innerHTML = html || '<p class="text-sm text-slate-400">Nothing matches.</p>';
+        }
+        $('log-q').addEventListener('input', renderLog);
+        $('log-filter').addEventListener('change', renderLog);
+        $('log-list').addEventListener('click', async (e) => {
+            const b = e.target.closest('.log-del');
+            if (!b || !confirm('Delete this entry from the build log?')) return;
+            const { error } = await sb.from('sptd_changelog').delete().eq('id', b.dataset.id);
+            if (error) return toast('Couldn\'t delete it', true);
+            toast('Deleted'); loadLog();
+        });
+        $('log-add').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button'), msg = $('log-msg');
+            const released_on = $('log-date').value;
+            const row = {
+                summary: $('log-summary').value.trim(), area: $('log-area').value.trim(), released_on,
+                version: $('log-version').value.trim().replace(/^v(?=\d)/i, '') || released_on,
+                details: $('log-details').value.trim() || null,
+            };
+            if (!row.summary || !row.area || !released_on) { msg.textContent = 'Fill in what was done, the area and the date.'; return; }
+            btn.disabled = true; msg.textContent = 'Saving...';
+            const { error } = await sb.from('sptd_changelog').insert(row);
+            btn.disabled = false;
+            if (error) { msg.textContent = error.code === '23505' ? 'That entry is already in the log.' : 'Couldn\'t save it. Try again.'; return; }
+            ['log-summary', 'log-details'].forEach((id) => ($(id).value = ''));
+            msg.textContent = 'Added.'; loadLog();
         });
 
     </script>

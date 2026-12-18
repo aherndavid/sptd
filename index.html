@@ -50,7 +50,7 @@
             </div>
 
             <!-- Logo -->
-            <div class="relative font-display text-[132px] leading-none text-white/85 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
+            <div class="relative font-display text-[132px] leading-none text-white/85 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] -skew-x-12">
                 SPTD
             </div>
 
@@ -99,7 +99,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="pt-12 pb-3 px-5 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex items-baseline gap-2" aria-label="SPTD home"><span class="font-display text-3xl leading-none text-white">SPTD</span><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex items-baseline gap-2" aria-label="SPTD home"><span class="font-display text-4xl leading-none text-white inline-block -skew-x-12">SPTD</span><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <div class="flex items-center gap-2">
                 <a id="hdr-admin" href="#admin" aria-label="Admin panel" class="hidden items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-neon-pink">
                     <i class="ph-fill ph-sliders-horizontal text-lg"></i>
@@ -136,74 +136,75 @@
             <!-- SPOT (upload) -->
             <section id="view-spot" class="view hidden flex-col gap-5 p-4">
                 <div>
-                    <h1 class="text-3xl font-black">Spot a car</h1>
-                    <p class="text-sm text-slate-400">Photos, the car, roughly where. That's it.</p>
+                    <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Spot a car</h1>
+                    <p class="text-base text-slate-300 mt-2">Photos, the car, roughly where. That's it.</p>
                 </div>
 
                 <!-- 1. Photos -->
-                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
+                <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
                     <div class="flex items-center justify-between mb-3">
-                        <h2 class="font-bold"><span class="text-neon-blue">1.</span> Photos</h2>
-                        <span class="text-xs text-slate-400"><span id="photo-count">0</span> of 4</span>
+                        <h2 class="font-display uppercase text-2xl tracking-wide flex items-center"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">1</span>Photos</h2>
+                        <span class="text-base font-bold text-slate-300"><span id="photo-count">0</span> of 4</span>
                     </div>
                     <div id="photo-grid" class="grid grid-cols-4 gap-2 mb-3"></div>
                     <div class="grid grid-cols-2 gap-2">
-                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-neon-blue text-slate-900 font-bold rounded-xl py-3 active:scale-95 transition-transform">
+                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-neon-blue text-slate-900 font-bold text-lg rounded-xl py-4 active:scale-95 transition-transform">
                             <i class="ph-fill ph-camera text-lg"></i> Take photo
                             <input id="in-camera" type="file" accept="image/*" capture="environment" class="sr-only">
                         </label>
-                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-slate-700 text-white font-bold rounded-xl py-3 active:scale-95 transition-transform">
+                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-slate-700 text-white font-bold text-lg rounded-xl py-4 active:scale-95 transition-transform">
                             <i class="ph ph-images text-lg"></i> Choose
                             <input id="in-library" type="file" accept="image/*" multiple class="sr-only">
                         </label>
                     </div>
-                    <p class="text-xs text-slate-400 mt-3"><i class="ph-fill ph-shield-check text-neon-green"></i> Tap a photo to blur the number plate and anyone nearby. Hidden location data in the photo is removed before it leaves your phone.</p>
+                    <p class="text-sm text-slate-300 mt-4 leading-snug"><i class="ph-fill ph-shield-check text-neon-green"></i> Tap a photo to blur the number plate and anyone nearby. Hidden location data in the photo is removed before it leaves your phone.</p>
                 </div>
 
                 <!-- 2. Car -->
-                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
-                    <h2 class="font-bold mb-3"><span class="text-neon-blue">2.</span> Which car?</h2>
+                <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
+                    <h2 class="font-display uppercase text-2xl tracking-wide flex items-center mb-4"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">2</span>Which car?</h2>
                     <div id="car-picked" class="hidden items-center gap-3 bg-slate-900 rounded-xl p-2 mb-2"></div>
                     <div id="car-search-wrap">
                         <div class="relative">
-                            <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                            <input id="car-search" type="search" autocomplete="off" placeholder="e.g. Ferrari 360" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-3 focus:outline-none focus:border-neon-blue">
+                            <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 text-xl"></i>
+                            <input id="car-search" type="search" autocomplete="off" placeholder="e.g. Ferrari 360" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl pl-11 pr-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
                         </div>
                         <div id="car-results" class="mt-2 flex flex-col gap-1 max-h-72 overflow-y-auto"></div>
-                        <button id="car-custom-toggle" type="button" class="mt-2 text-sm text-neon-blue font-semibold">Not in the list? Type it in</button>
+                        <button id="car-custom-toggle" type="button" class="mt-3 text-base text-neon-blue font-bold">Not in the list? Type it in</button>
                     </div>
                     <div id="car-custom" class="hidden grid grid-cols-2 gap-2 mt-2">
-                        <input id="car-make" type="text" placeholder="Make (e.g. Gordon Murray)" maxlength="60" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue">
-                        <input id="car-model" type="text" placeholder="Model (e.g. T.50)" maxlength="80" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue">
-                        <p class="col-span-2 text-xs text-slate-400">New cars get added to the list when your spot is approved.</p>
+                        <input id="car-make" type="text" placeholder="Make (e.g. Gordon Murray)" maxlength="60" class="bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
+                        <input id="car-model" type="text" placeholder="Model (e.g. T.50)" maxlength="80" class="bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
+                        <p class="col-span-2 text-sm text-slate-300">New cars get added to the list when your spot is approved.</p>
                     </div>
                 </div>
 
                 <!-- 3. Where -->
-                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
-                    <h2 class="font-bold mb-3"><span class="text-neon-blue">3.</span> Roughly where?</h2>
+                <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
+                    <h2 class="font-display uppercase text-2xl tracking-wide flex items-center mb-4"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">3</span>Roughly where?</h2>
                     <button id="btn-locate" type="button" class="w-full flex items-center justify-center gap-2 bg-slate-700 text-white font-bold rounded-xl py-3 mb-2 active:scale-95 transition-transform">
                         <i class="ph-fill ph-map-pin text-neon-blue"></i> <span id="btn-locate-label">Use my location</span>
                     </button>
-                    <input id="spot-area" type="text" maxlength="80" placeholder="Or type the area, e.g. Mayfair, London" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue">
-                    <p class="text-xs text-slate-400 mt-2">Only the area within about a mile is ever shown. Never a street or a house.</p>
+                    <input id="spot-area" type="text" maxlength="80" placeholder="Or type the area, e.g. Mayfair, London" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
+                    <p class="text-sm text-slate-300 mt-3">Only the area within about a mile is ever shown. Never a street or a house.</p>
                 </div>
 
                 <!-- 4. Caption + rules -->
-                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 flex flex-col gap-3">
-                    <textarea id="spot-caption" rows="2" maxlength="280" placeholder="Anything to add? (optional)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 focus:outline-none focus:border-neon-blue"></textarea>
-                    <label class="flex gap-3 items-start text-sm">
-                        <input id="chk-blur" type="checkbox" class="mt-1 w-5 h-5 accent-neon-blue">
+                <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600 flex flex-col gap-4">
+                    <h2 class="font-display uppercase text-2xl tracking-wide flex items-center"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">4</span>Finish off</h2>
+                    <textarea id="spot-caption" rows="2" maxlength="280" placeholder="Anything to add? (optional)" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue"></textarea>
+                    <label class="flex gap-3 items-start text-base leading-snug bg-slate-900 border-2 border-slate-600 rounded-xl p-4">
+                        <input id="chk-blur" type="checkbox" class="mt-0.5 w-6 h-6 shrink-0 accent-neon-blue">
                         <span>I've blurred the number plate, and any faces.</span>
                     </label>
-                    <label class="flex gap-3 items-start text-sm">
-                        <input id="chk-rules" type="checkbox" class="mt-1 w-5 h-5 accent-neon-blue">
+                    <label class="flex gap-3 items-start text-base leading-snug bg-slate-900 border-2 border-slate-600 rounded-xl p-4">
+                        <input id="chk-rules" type="checkbox" class="mt-0.5 w-6 h-6 shrink-0 accent-neon-blue">
                         <span>It's on a public road or car park, not a driveway or home, with no kids and no one inside. <a href="#rules" class="text-neon-blue underline">The rules</a></span>
                     </label>
                 </div>
 
-                <p id="spot-error" class="hidden text-sm text-red-400" role="alert"></p>
-                <button id="btn-submit" type="button" class="font-display uppercase text-xl w-full bg-gradient-to-tr from-neon-blue to-neon-green text-slate-900 font-black text-lg rounded-xl py-4 active:scale-95 transition-transform disabled:opacity-50 disabled:pointer-events-none">
+                <p id="spot-error" class="hidden text-base font-semibold text-red-400" role="alert"></p>
+                <button id="btn-submit" type="button" class="font-display uppercase text-2xl tracking-wide w-full bg-gradient-to-tr from-neon-blue to-neon-green text-slate-900 rounded-2xl py-5 active:scale-95 transition-transform disabled:opacity-50 disabled:pointer-events-none">
                     Send for approval
                 </button>
             </section>
@@ -233,9 +234,13 @@
             <!-- PROFILE -->
             <section id="view-profile" class="view hidden flex-col gap-6 p-5">
                 <div class="flex flex-col items-center pt-2 pb-5 border-b border-slate-800">
-                    <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-neon-blue to-neon-green mb-3">
-                        <div id="profile-initial" class="w-full h-full rounded-full border-4 border-slate-900 bg-slate-800 flex items-center justify-center text-2xl font-black">?</div>
-                    </div>
+                    <label class="relative w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-neon-blue to-neon-green mb-3 cursor-pointer active:scale-95 transition-transform" aria-label="Change profile photo">
+                        <div id="profile-initial" class="w-full h-full rounded-full border-4 border-slate-900 bg-slate-800 flex items-center justify-center font-display text-5xl overflow-hidden">?</div>
+                        <img id="profile-avatar" alt="" class="hidden absolute inset-1 w-[calc(100%-0.5rem)] h-[calc(100%-0.5rem)] rounded-full border-4 border-slate-900 object-cover">
+                        <span class="absolute bottom-0 right-0 w-10 h-10 rounded-full bg-neon-blue text-black border-4 border-slate-900 flex items-center justify-center text-lg"><i class="ph-fill ph-camera"></i></span>
+                        <input id="in-avatar" type="file" accept="image/*" class="sr-only">
+                    </label>
+                    <button id="btn-avatar-remove" type="button" class="hidden -mt-1 mb-2 text-sm text-slate-400 font-semibold underline">Remove photo</button>
                     <h2 id="profile-name" class="text-2xl font-bold">@spotter</h2>
                     <p id="profile-email" class="text-slate-400 text-sm mb-4"></p>
                     <div class="flex gap-8 justify-center text-center">
@@ -378,19 +383,20 @@
             </div>
         </nav>
 
-        <!-- BLUR EDITOR -->
+        <!-- BLUR EDITOR: drag blur blocks over the plate and faces -->
         <div id="editor" class="hidden absolute inset-0 z-[70] bg-black flex-col">
-            <div class="flex items-center justify-between px-4 pt-12 pb-3 text-sm">
-                <button type="button" id="ed-cancel" class="text-slate-300 font-semibold px-2 py-2">Cancel</button>
-                <span class="text-slate-300">Drag a box over the plate and faces</span>
-                <button type="button" id="ed-done" class="bg-neon-blue text-slate-900 font-bold rounded-full px-4 py-2">Done</button>
+            <div class="flex items-center justify-between px-4 pt-12 pb-3">
+                <button type="button" id="ed-cancel" class="text-slate-200 text-lg font-bold px-2 py-2">Cancel</button>
+                <span class="font-display uppercase text-xl tracking-wide">Blur the plate</span>
+                <button type="button" id="ed-done" class="bg-neon-blue text-black font-display uppercase text-lg rounded-xl px-5 py-2 disabled:opacity-50">Done</button>
             </div>
+            <p class="px-5 pb-3 text-base text-slate-300 text-center leading-snug">Drag the blur box onto the number plate. Pull the corner to resize. Add more for faces.</p>
             <div id="ed-stage" class="flex-1 flex items-center justify-center overflow-hidden touch-none select-none relative">
                 <canvas id="ed-canvas" class="max-w-full max-h-full"></canvas>
-                <div id="ed-box" class="hidden absolute border-2 border-neon-blue bg-neon-blue/20 pointer-events-none"></div>
+                <div id="ed-blocks" class="absolute inset-0 pointer-events-none"></div>
             </div>
-            <div class="flex justify-center gap-3 px-4 pt-3 pb-10">
-                <button type="button" id="ed-undo" class="bg-slate-800 text-white font-semibold rounded-full px-5 py-2 disabled:opacity-40"><i class="ph ph-arrow-counter-clockwise"></i> Undo</button>
+            <div class="flex justify-center gap-3 px-4 pt-4 pb-10">
+                <button type="button" id="ed-add" class="bg-slate-800 border-2 border-slate-600 text-white text-lg font-bold rounded-xl px-6 py-3 active:scale-95 transition-transform"><i class="ph-fill ph-plus-circle"></i> Add blur</button>
             </div>
         </div>
 
@@ -410,7 +416,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.3.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.4.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -779,6 +785,7 @@
             const name = profile?.username;
             $('profile-name').textContent = name ? '@' + name : 'New spotter';
             $('profile-initial').textContent = (name || user.email || '?')[0].toUpperCase();
+            renderAvatar(profile?.avatar_url);
             $('profile-email').textContent = user.email || '';
             $('profile-spots').textContent = profile?.spots || 0;
             $('profile-points').textContent = (profile?.points || 0).toLocaleString('en-GB');
@@ -821,6 +828,49 @@
             loadProfileView();
         });
 
+        // ---------- Profile photo (optional; the initial shows without one) ----------
+        function renderAvatar(url) {
+            const img = $('profile-avatar');
+            if (url) { img.src = url; img.classList.remove('hidden'); } else { img.removeAttribute('src'); img.classList.add('hidden'); }
+            $('btn-avatar-remove').classList.toggle('hidden', !url);
+        }
+        $('profile-avatar').addEventListener('error', () => renderAvatar(null));
+        async function saveAvatarUrl(url) {
+            return profile
+                ? sb.from('sptd_profiles').update({ avatar_url: url }).eq('user_id', user.id)
+                : sb.from('sptd_profiles').insert({ user_id: user.id, avatar_url: url });
+        }
+        $('in-avatar').addEventListener('change', async (e) => {
+            const f = e.target.files[0]; e.target.value = '';
+            if (!f || !user) return;
+            try {
+                // square, centre-cropped, 400px, re-drawn so location data is stripped
+                const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+                const side = Math.min(bmp.width, bmp.height), c = document.createElement('canvas');
+                c.width = c.height = 400;
+                c.getContext('2d').drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 400, 400);
+                const blob = await canvasToBlob(c);
+                const path = `${user.id}/avatar.jpg`;
+                const up = await sb.storage.from('sptd-avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg' });
+                if (up.error) throw up.error;
+                const url = sb.storage.from('sptd-avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
+                const res = await saveAvatarUrl(url);
+                if (res.error) throw res.error;
+                if (profile) profile.avatar_url = url; else profile = { user_id: user.id, avatar_url: url };
+                renderAvatar(url);
+                toast('Profile photo updated');
+            } catch (err) { console.error(err); toast('Couldn\'t update your photo', true); }
+        });
+        $('btn-avatar-remove').addEventListener('click', async () => {
+            if (!user || !confirm('Remove your profile photo?')) return;
+            await sb.storage.from('sptd-avatars').remove([`${user.id}/avatar.jpg`]);
+            const res = await saveAvatarUrl(null);
+            if (res.error) { toast('Couldn\'t remove your photo', true); return; }
+            if (profile) profile.avatar_url = null;
+            renderAvatar(null);
+            toast('Photo removed');
+        });
+
         // ---------- Spot a car: photos ----------
         const shots = [];   // { blob, url }
         let pendingCar = null;
@@ -859,8 +909,8 @@
             $('photo-grid').innerHTML = shots.map((s, i) => `
                 <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-900">
                     <button type="button" class="shot-edit w-full h-full" data-i="${i}" aria-label="Blur parts of photo ${i + 1}"><img src="${s.url}" alt="" class="w-full h-full object-cover"></button>
-                    <span class="absolute bottom-1 left-1 text-[10px] font-bold px-1.5 rounded ${s.edited ? 'bg-neon-green text-black' : 'bg-yellow-400 text-black'}">${s.edited ? 'Blurred' : 'Tap to blur'}</span>
-                    <button type="button" class="shot-del absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 text-white text-sm" data-i="${i}" aria-label="Remove photo ${i + 1}">×</button>
+                    <span class="absolute bottom-1 left-1 text-xs font-bold px-2 py-0.5 rounded ${s.edited ? 'bg-neon-green text-black' : 'bg-yellow-400 text-black'}">${s.edited ? 'Blurred' : 'Tap to blur'}</span>
+                    <button type="button" class="shot-del absolute top-1 right-1 w-8 h-8 rounded-full bg-black/80 text-white text-lg" data-i="${i}" aria-label="Remove photo ${i + 1}">×</button>
                 </div>`).join('');
         }
         $('photo-grid').addEventListener('click', (e) => {
@@ -871,8 +921,11 @@
         });
 
         // ---------- Blur editor (used by spotters and in review) ----------
-        const ed = { canvas: $('ed-canvas'), stage: $('ed-stage'), box: $('ed-box'), history: [], target: null, start: null };
+        // Blur blocks sit over the photo (live preview via backdrop-filter). Drag to move, pull the corner to resize.
+        // On Done each block is baked into the photo with a heavy Gaussian blur before anything is uploaded.
+        const ed = { canvas: $('ed-canvas'), stage: $('ed-stage'), layer: $('ed-blocks'), blocks: [], target: null, drag: null, active: null };
         const edCtx = ed.canvas.getContext('2d', { willReadFrequently: true });
+        const canFilter = (() => { const c = document.createElement('canvas').getContext('2d'); if (!c || !('filter' in c)) return false; c.filter = 'blur(2px)'; return c.filter === 'blur(2px)'; })();
 
         async function openEditor(index, mode, reviewPath) {
             ed.target = { index, mode, reviewPath };
@@ -882,66 +935,113 @@
             img.onload = () => {
                 ed.canvas.width = img.naturalWidth; ed.canvas.height = img.naturalHeight;
                 edCtx.drawImage(img, 0, 0);
-                ed.history = [];
-                $('ed-undo').disabled = true;
+                ed.blocks = []; ed.layer.innerHTML = '';
                 show($('editor'), 'flex');
+                requestAnimationFrame(() => addBlock(true));
             };
             img.onerror = () => toast('Couldn\'t open that photo', true);
             img.src = src;
         }
-        function stagePoint(e) {
-            const r = ed.canvas.getBoundingClientRect();
-            return { x: Math.min(Math.max(e.clientX, r.left), r.right), y: Math.min(Math.max(e.clientY, r.top), r.bottom), r };
+        function edScale() {   // canvas pixels per screen pixel, and where the photo sits inside the stage
+            const r = ed.canvas.getBoundingClientRect(), sr = ed.stage.getBoundingClientRect();
+            return { k: ed.canvas.width / r.width, ox: r.left - sr.left, oy: r.top - sr.top, r };
         }
-        ed.stage.addEventListener('pointerdown', (e) => {
-            ed.start = stagePoint(e);
-            ed.stage.setPointerCapture(e.pointerId);
-        });
-        ed.stage.addEventListener('pointermove', (e) => {
-            if (!ed.start) return;
-            const p = stagePoint(e), s = ed.start, sr = ed.stage.getBoundingClientRect();
-            Object.assign(ed.box.style, { left: Math.min(s.x, p.x) - sr.left + 'px', top: Math.min(s.y, p.y) - sr.top + 'px', width: Math.abs(p.x - s.x) + 'px', height: Math.abs(p.y - s.y) + 'px' });
-            ed.box.classList.remove('hidden');
-        });
-        ed.stage.addEventListener('pointerup', (e) => {
-            if (!ed.start) return;
-            const p = stagePoint(e), s = ed.start, r = p.r;
-            ed.start = null; ed.box.classList.add('hidden');
-            const k = ed.canvas.width / r.width;
-            let x = (Math.min(s.x, p.x) - r.left) * k, y = (Math.min(s.y, p.y) - r.top) * k;
-            let w = Math.abs(p.x - s.x) * k, h = Math.abs(p.y - s.y) * k;
-            if (w < 12 || h < 8) { // a tap: blur a plate-sized box around it
-                w = ed.canvas.width * 0.16; h = w * 0.3;
-                x = (s.x - r.left) * k - w / 2; y = (s.y - r.top) * k - h / 2;
+        function addBlock(plate) {
+            const W = ed.canvas.width, H = ed.canvas.height;
+            // first block lands where a plate usually is (lower middle); extra ones land in the middle, face-sized
+            const w = plate ? W * 0.38 : W * 0.2, h = plate ? w * 0.3 : w;
+            const b = { x: (W - w) / 2 + ed.blocks.length * W * 0.03, y: (plate ? H * 0.7 : H * 0.4) - h / 2, w, h };
+            const el = document.createElement('div');
+            el.className = 'blur-block absolute pointer-events-auto rounded-lg border-[3px] border-dashed border-neon-blue touch-none';
+            el.style.cssText += '-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:rgba(255,106,19,.12);box-shadow:0 0 0 2px rgba(0,0,0,.5);cursor:move';
+            el.innerHTML = `<button type="button" class="bb-del absolute -top-4 -right-4 w-9 h-9 rounded-full bg-black border-2 border-white text-white text-xl leading-none" aria-label="Remove blur">×</button>
+                <span class="bb-size absolute -bottom-4 -right-4 w-9 h-9 rounded-full bg-neon-blue border-2 border-black flex items-center justify-center text-black" style="cursor:nwse-resize" aria-label="Resize"><i class="ph-fill ph-arrows-out-simple"></i></span>`;
+            b.el = el; ed.blocks.push(b); ed.layer.appendChild(el);
+            placeBlock(b); setActive(b);
+        }
+        function placeBlock(b) {
+            const { k, ox, oy } = edScale();
+            Object.assign(b.el.style, { left: ox + b.x / k + 'px', top: oy + b.y / k + 'px', width: b.w / k + 'px', height: b.h / k + 'px' });
+        }
+        function setActive(b) {
+            ed.active = b;
+            ed.blocks.forEach((x) => x.el.classList.toggle('border-white', x !== b));
+        }
+        function clampBlock(b) {
+            const W = ed.canvas.width, H = ed.canvas.height, min = Math.max(24, W * 0.04);
+            b.w = Math.min(Math.max(b.w, min), W); b.h = Math.min(Math.max(b.h, min * 0.5), H);
+            b.x = Math.min(Math.max(b.x, 0), W - b.w); b.y = Math.min(Math.max(b.y, 0), H - b.h);
+        }
+        ed.layer.addEventListener('pointerdown', (e) => {
+            const el = e.target.closest('.blur-block'); if (!el) return;
+            const b = ed.blocks.find((x) => x.el === el);
+            if (e.target.closest('.bb-del')) {
+                ed.blocks = ed.blocks.filter((x) => x !== b); el.remove();
+                setActive(ed.blocks[ed.blocks.length - 1] || null); return;
             }
-            x = Math.max(0, x); y = Math.max(0, y);
-            w = Math.min(ed.canvas.width - x, w); h = Math.min(ed.canvas.height - y, h);
-            if (ed.history.length >= 6) ed.history.shift();
-            ed.history.push(edCtx.getImageData(0, 0, ed.canvas.width, ed.canvas.height));
-            $('ed-undo').disabled = false;
-            pixelate(x, y, w, h);
+            e.preventDefault(); e.stopPropagation();
+            setActive(b);
+            ed.drag = { b, resize: !!e.target.closest('.bb-size'), sx: e.clientX, sy: e.clientY, x: b.x, y: b.y, w: b.w, h: b.h, k: edScale().k };
+            el.setPointerCapture(e.pointerId);
         });
-        function pixelate(x, y, w, h) {
-            x = Math.round(x); y = Math.round(y); w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
-            const block = Math.max(10, Math.round(Math.max(w, h) / 7));
-            const sw = Math.max(1, Math.round(w / block)), shh = Math.max(1, Math.round(h / block));
-            const tmp = document.createElement('canvas');
-            tmp.width = sw; tmp.height = shh;
-            const t = tmp.getContext('2d');
-            t.filter = 'blur(1px)';
-            t.drawImage(ed.canvas, x, y, w, h, 0, 0, sw, shh);
-            edCtx.imageSmoothingEnabled = false;
-            edCtx.drawImage(tmp, 0, 0, sw, shh, x, y, w, h);
-            edCtx.imageSmoothingEnabled = true;
+        ed.layer.addEventListener('pointermove', (e) => {
+            const d = ed.drag; if (!d) return;
+            const dx = (e.clientX - d.sx) * d.k, dy = (e.clientY - d.sy) * d.k;
+            if (d.resize) { d.b.w = d.w + dx; d.b.h = d.h + dy; d.b.x = d.x; d.b.y = d.y; }
+            else { d.b.x = d.x + dx; d.b.y = d.y + dy; }
+            clampBlock(d.b); placeBlock(d.b);
+        });
+        const endDrag = () => { ed.drag = null; };
+        ed.layer.addEventListener('pointerup', endDrag);
+        ed.layer.addEventListener('pointercancel', endDrag);
+        // tap anywhere on the photo: the selected blur box jumps there
+        ed.stage.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.blur-block') || !ed.active) return;
+            const { k, r } = edScale();
+            const b = ed.active;
+            b.x = (e.clientX - r.left) * k - b.w / 2; b.y = (e.clientY - r.top) * k - b.h / 2;
+            clampBlock(b); placeBlock(b);
+        });
+        window.addEventListener('resize', () => ed.blocks.forEach(placeBlock));
+        $('ed-add').addEventListener('click', () => addBlock(false));
+
+        function bakeBlur(b) {   // heavy Gaussian blur inside the box, a little past its edges
+            const pad = Math.round(Math.min(b.w, b.h) * 0.15);
+            const x = Math.max(0, Math.round(b.x - pad)), y = Math.max(0, Math.round(b.y - pad));
+            const w = Math.min(ed.canvas.width - x, Math.round(b.w + pad * 2)), h = Math.min(ed.canvas.height - y, Math.round(b.h + pad * 2));
+            const radius = Math.max(12, Math.round(Math.min(w, h) * 0.3));
+            const src = document.createElement('canvas'); src.width = w + radius * 4; src.height = h + radius * 4;
+            const sc = src.getContext('2d');
+            sc.drawImage(ed.canvas, x - radius * 2, y - radius * 2, src.width, src.height, 0, 0, src.width, src.height);
+            const out = document.createElement('canvas'); out.width = w; out.height = h;
+            const oc = out.getContext('2d');
+            if (canFilter) {
+                oc.filter = `blur(${radius}px)`;
+                oc.drawImage(src, -radius * 2, -radius * 2);
+                oc.filter = 'none';
+                            } else {   // Safari without canvas filters: shrink hard, then scale back up smoothly (twice)
+                const tiny = document.createElement('canvas');
+                tiny.width = Math.max(2, Math.round(src.width / radius)); tiny.height = Math.max(2, Math.round(src.height / radius));
+                const tc = tiny.getContext('2d'); tc.imageSmoothingQuality = 'high';
+                tc.drawImage(src, 0, 0, tiny.width, tiny.height);
+                const mid = document.createElement('canvas'); mid.width = tiny.width * 4; mid.height = tiny.height * 4;
+                const mc = mid.getContext('2d'); mc.imageSmoothingQuality = 'high';
+                mc.drawImage(tiny, 0, 0, mid.width, mid.height);
+                oc.imageSmoothingQuality = 'high';
+                oc.drawImage(mid, 0, 0, mid.width, mid.height, -radius * 2, -radius * 2, src.width, src.height);
+            }
+            edCtx.save();
+            edCtx.beginPath(); edCtx.rect(Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)); edCtx.clip();
+            edCtx.drawImage(out, x, y);
+            edCtx.restore();
         }
-        $('ed-undo').addEventListener('click', () => {
-            const last = ed.history.pop();
-            if (last) edCtx.putImageData(last, 0, 0);
-            $('ed-undo').disabled = !ed.history.length;
-        });
+
         $('ed-cancel').addEventListener('click', () => hide($('editor'), 'flex'));
         $('ed-done').addEventListener('click', async () => {
             const t = ed.target;
+            if (!ed.blocks.length && !confirm('No blur added. Use this photo as it is?')) return;
+            ed.blocks.forEach(bakeBlur);
+            ed.blocks = []; ed.layer.innerHTML = '';
             const blob = await canvasToBlob(ed.canvas);
             if (t.mode === 'spot') {
                 const s = shots[t.index];

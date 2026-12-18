@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.5.0)
+Last updated: 18 Dec 2026 (v1.5.1)
 
 ## David to do
 
@@ -31,5 +31,6 @@ Last updated: 18 Dec 2026 (v1.5.0)
 
 ## Done
 
+- **v1.5.1** (18 Dec 2026): favicons and home-screen icon linked up; app named SPTD with a black theme
 - **v1.5.0** (18 Dec 2026): number plate lookup with UK Vehicle Data. Plate never saved, limit of 20 a day per spotter
 - **v1.4.0** (18 Dec 2026): chunkier Spot a car screen, slanted SPTD logo, drag-to-blur boxes, profile photos

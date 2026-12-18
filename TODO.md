@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.13.0)
+Last updated: 18 Dec 2026 (v1.13.1)
 
 ## David to do
 
@@ -17,6 +17,7 @@ Last updated: 18 Dec 2026 (v1.13.0)
   - `npm run log -- "1.4.0" "Spotting" "Chunkier spot screen, slanted logo, drag-to-blur boxes and profile photos"`
   - `npm run log -- "1.5.0" "Spotting" "Type a number plate and the app finds the car"`
   - `npm run log -- "1.10.2" "Site" "Top bar no longer gets cut off after typing on the spot form"`
+  - `npm run log -- "1.13.1" "Feed" "Swipe through a spot's photos right in the feed, no need to tap in first"`
   - `npm run log -- "1.11.0" "Points" "Rarer cars earn more points: 10 everyday, 25 special, 50 rare, 100 hypercar, plus 10 for the first spot in an area"`
 - [ ] **Test profile photos** on your phone (the SQL was run on 18 Dec)
 - [ ] **Re-send the two screenshots** of the screens you wanted restyled. They never arrived on 18 Dec, so only the Spot a car screen got the chunkier text and boxes.
@@ -38,6 +39,7 @@ Last updated: 18 Dec 2026 (v1.13.0)
 
 ## Done
 
+- **v1.13.1** (18 Dec 2026): photos on a feed card now swipe left and right straight away, no need to open the spot first; the counter shows which photo you're on (e.g. 2/3), and a tap still opens the spot
 - **v1.13.0** (18 Dec 2026): likes. Heart on every spot (Feed and spot page); one like per spotter per spot, not your own; each like gives the spotter 1 point on the leaderboard, taken back if unliked or the spot is taken down. Database: `20261219c_sptd_likes.sql` (already run)
 - **v1.12.0** (18 Dec 2026): signed out automatically after 30 minutes without use; SPTD logo scrolls right to left on a loop on the sign-in screen
 - **v1.11.0** (18 Dec 2026): rarity points. 10 everyday, 25 special, 50 rare, 100 hypercar, plus 50 for the first ever spot and 10 for the first in that area. The tier is picked when approving (suggested from the make, remembered per car) and shows as a badge on spots. Rules and FAQs updated. Database: `20261219b_sptd_rarity.sql` (needs running)

@@ -565,7 +565,7 @@
         }
 
         const SITE = {
-            version: '1.13.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.13.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -832,20 +832,26 @@
         }
 
         // ---------- Spot cards ----------
-        function spotCard(s, url) {
+        // The photos swipe left and right right there in the feed (no need to open the spot first); a tap still opens it
+        function spotCard(s, urls) {
             const n = carName(s);
             const by = userLink(s.username);
+            const alt = esc(n.make + ' ' + n.model) + ' spotted in ' + esc(s.area);
             return `
             <article class="bg-slate-800 rounded-2xl border-2 border-slate-600 overflow-hidden shadow-lg">
-                <a href="#s/${s.id}" class="block relative aspect-[4/3] w-full bg-slate-700">
-                    <img src="${esc(url)}" alt="${esc(n.make + ' ' + n.model)} spotted in ${esc(s.area)}" loading="lazy" class="w-full h-full object-cover">
+                <div class="relative aspect-[4/3] w-full bg-slate-700">
+                    <div class="feed-photos flex w-full h-full overflow-x-auto snap-x snap-mandatory hide-scrollbar" data-n="${urls.length}">
+                        ${urls.map((u, i) => `<a href="#s/${s.id}" class="block w-full h-full shrink-0 snap-center"><img src="${esc(u)}" alt="${alt}${urls.length > 1 ? ` (photo ${i + 1} of ${urls.length})` : ''}" loading="lazy" draggable="false" class="w-full h-full object-cover"></a>`).join('')}
+                    </div>
+                    <div class="absolute inset-0 pointer-events-none">
                     <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/10">
                         <i class="ph-fill ph-map-pin text-neon-blue"></i><span class="text-sm font-bold">${esc(s.area)}</span>
                     </div>
                     ${s.first_spot ? '<div class="absolute top-3 right-3 bg-neon-green text-black px-3 py-1 rounded-lg font-display text-base uppercase tracking-wide">First spot</div>' : ''}
                     ${rarityBadge(s)}
-                    ${s.photos.length > 1 ? `<div class="absolute bottom-3 right-3 bg-black/60 px-2 py-0.5 rounded-full text-xs"><i class="ph ph-images"></i> ${s.photos.length}</div>` : ''}
-                </a>
+                    ${urls.length > 1 ? `<div class="absolute bottom-3 right-3 bg-black/60 px-2 py-0.5 rounded-full text-xs tabular-nums"><i class="ph ph-images"></i> <span class="photo-at">1</span>/${urls.length}</div>` : ''}
+                    </div>
+                </div>
                 <div class="p-5">
                     <a href="#car/${encodeURIComponent(s.car_key)}" class="block">
                         <p class="text-neon-blue text-sm font-bold uppercase tracking-wider">${esc(n.make)}</p>
@@ -859,6 +865,15 @@
                 </div>
             </article>`;
         }
+
+        // keep the "2/3" counter on a feed card in step with the photo showing
+        document.addEventListener('scroll', (e) => {
+            const strip = e.target.closest && e.target.closest('.feed-photos');
+            if (!strip) return;
+            const i = Math.round(strip.scrollLeft / strip.clientWidth) + 1;
+            const at = strip.parentElement.querySelector('.photo-at');
+            if (at) at.textContent = Math.min(i, +strip.dataset.n);
+        }, { capture: true, passive: true });
 
         document.addEventListener('click', async (e) => {
             const b = e.target.closest('.share-btn');
@@ -930,8 +945,9 @@
             const { data, error } = await q.order('reviewed_at', { ascending: false }).range(from, from + SITE.pageSize - 1);
             if (reset) $('feed-list').innerHTML = '';
             if (error) { $('feed-list').innerHTML = '<p class="text-red-400 text-sm">Couldn\'t load spots. Pull down to try again.</p>'; return; }
-            const urls = await photoUrls(data.map((s) => s.photos[0]));
-            $('feed-list').insertAdjacentHTML('beforeend', data.map((s, i) => spotCard(s, urls[i])).join(''));
+            const all = await photoUrls(data.flatMap((s) => s.photos));
+            let at = 0;
+            $('feed-list').insertAdjacentHTML('beforeend', data.map((s) => spotCard(s, all.slice(at, at += s.photos.length))).join(''));
             markLiked(data.map((s) => s.id));
             $('feed-empty').classList.toggle('hidden', !(reset && !data.length));
             $('feed-more').classList.toggle('hidden', data.length < SITE.pageSize);

@@ -46,6 +46,7 @@
 
         <!-- Wallpaper: a collection car or the spotter's own photo, in orange monotone, behind everything -->
         <div id="wallpaper" class="hidden absolute inset-0 z-0 pointer-events-none overflow-hidden" style="isolation:isolate">
+            <img id="wallpaper-bg" alt="" class="hidden absolute inset-0 w-full h-full object-cover scale-125" style="filter:grayscale(1) contrast(1.15) brightness(.85) blur(28px)">
             <img id="wallpaper-img" alt="" class="absolute max-w-none" style="filter:grayscale(1) contrast(1.15) brightness(.85)">
             <div class="absolute inset-0" style="background:#FF6A13;mix-blend-mode:color"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75"></div>
@@ -537,7 +538,7 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const SITE = {
-            version: '1.10.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.10.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -971,16 +972,16 @@
 
         // ---------- Wallpaper (saved on this device only) ----------
         const WALL_KEY = 'sptd.wallpaper';
-        // Each car's front corner (headlight and front wheel), as a share of the photo's width and height
+        // Each car's whole front corner, from the tip of the nose to just behind the front wheel, as shares of the photo's
+        // width [left, right], and the height of the car's middle. All six photos face front-left.
         const WALL_PICKS = {
-            'ferrari-f40-red': [0.46, 0.55],
-            'lamborghini-countach-lp500-s-1983-white': [0.43, 0.56],
-            'bugatti-chiron-pur-sport-dark-purple': [0.41, 0.57],
-            'porsche-911-gt3-rs-weissach-package-steel-grey-la7t': [0.45, 0.55],
-            'aston-martin-db5-mid-grey': [0.35, 0.57],
-            'lamborghini-huracan-performante-coupe-2018-nero-noctis': [0.40, 0.55],
+            'ferrari-f40-red': [0.08, 0.63, 0.58],
+            'lamborghini-countach-lp500-s-1983-white': [0.08, 0.61, 0.58],
+            'bugatti-chiron-pur-sport-dark-purple': [0.08, 0.61, 0.60],
+            'porsche-911-gt3-rs-weissach-package-steel-grey-la7t': [0.08, 0.63, 0.58],
+            'aston-martin-db5-mid-grey': [0.07, 0.53, 0.60],
+            'lamborghini-huracan-performante-coupe-2018-nero-noctis': [0.08, 0.60, 0.58],
         };
-        const WALL_ZOOM = 1.4;   // how close in on the corner, on top of filling the screen
         function getWall() { try { return JSON.parse(localStorage.getItem(WALL_KEY)) || null; } catch (e) { return null; } }
         function setWall(w) {
             try { w ? localStorage.setItem(WALL_KEY, JSON.stringify(w)) : localStorage.removeItem(WALL_KEY); }
@@ -993,20 +994,32 @@
             const src = c ? imageUrl(c) : (w?.type === 'own' ? w.data : '');
             if (!src) { $('wallpaper').classList.add('hidden'); img.removeAttribute('src'); return; }
             $('wallpaper').classList.remove('hidden');
-            img.dataset.focus = c ? (WALL_PICKS[c.slug] || [0.5, 0.5]).join(',') : '';
+            img.dataset.focus = c ? (WALL_PICKS[c.slug] || [0, 1, 0.5]).join(',') : '';
             img.onload = placeWall;
             if (img.getAttribute('src') !== src) img.src = src; else placeWall();
+            const bg = $('wallpaper-bg');                       // a blurred copy fills the space above and below a car
+            if (c) { if (bg.getAttribute('src') !== src) bg.src = src; bg.classList.remove('hidden'); }
+            else { bg.classList.add('hidden'); bg.removeAttribute('src'); }
         }
-        // Fill the screen with the photo. Collection cars zoom in on the front corner; your own photo is already framed.
+        // Collection cars: fit the whole front corner across the screen, with the car in the middle; the photo's top and
+        // bottom edges fade into the blurred copy behind. Your own photo is already framed to the phone, so it fills the screen.
         function placeWall() {
             const img = $('wallpaper-img'), box = $('wallpaper').getBoundingClientRect();
             if (!img.naturalWidth || !box.width) return;
-            const f = img.dataset.focus ? img.dataset.focus.split(',').map(Number) : [0.5, 0.5];
-            const s = Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight) * (img.dataset.focus ? WALL_ZOOM : 1);
-            const w = img.naturalWidth * s, h = img.naturalHeight * s;
-            const x = Math.min(0, Math.max(box.width - w, box.width / 2 - f[0] * w));
-            const y = Math.min(0, Math.max(box.height - h, box.height / 2 - f[1] * h));
-            Object.assign(img.style, { width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px' });
+            const iw = img.naturalWidth, ih = img.naturalHeight, cover = Math.max(box.width / iw, box.height / ih);
+            let s = cover, x, y;
+            if (img.dataset.focus) {
+                const [l, r, cy] = img.dataset.focus.split(',').map(Number);
+                s = box.width / ((r - l) * iw);
+                x = -l * iw * s;
+                y = box.height / 2 - cy * ih * s;
+                if (ih * s >= box.height) y = Math.min(0, Math.max(box.height - ih * s, y));
+                img.style.maskImage = img.style.webkitMaskImage = 'linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent)';
+            } else {
+                x = (box.width - iw * s) / 2; y = (box.height - ih * s) / 2;
+                img.style.maskImage = img.style.webkitMaskImage = '';
+            }
+            Object.assign(img.style, { width: iw * s + 'px', height: ih * s + 'px', left: x + 'px', top: y + 'px' });
         }
         window.addEventListener('resize', placeWall);
         function renderWallGrid() {
@@ -1017,7 +1030,7 @@
             $('wall-grid').innerHTML =
                 `<button type="button" data-wall="none" class="${tile} bg-slate-900 ${ring(!w)}"><i class="ph ph-prohibit text-3xl text-slate-400"></i><span class="mt-1">None</span></button>` +
                 cars.map((c) => `<button type="button" data-wall="car" data-slug="${esc(c.slug)}" aria-label="${esc(c.name)}" class="${tile} bg-slate-900 ${ring(w?.type === 'car' && w.slug === c.slug)}">
-                    <img src="${esc(thumbUrl(c))}" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:${WALL_PICKS[c.slug][0] * 100}% ${WALL_PICKS[c.slug][1] * 100}%;transform:scale(1.6);transform-origin:${WALL_PICKS[c.slug][0] * 100}% ${WALL_PICKS[c.slug][1] * 100}%;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-12deg)">
+                    <img src="${esc(thumbUrl(c))}" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:${(WALL_PICKS[c.slug][0] + WALL_PICKS[c.slug][1]) * 50}% ${WALL_PICKS[c.slug][2] * 100}%;transform:scale(1.35);transform-origin:${(WALL_PICKS[c.slug][0] + WALL_PICKS[c.slug][1]) * 50}% ${WALL_PICKS[c.slug][2] * 100}%;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-12deg)">
                     <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[11px] leading-tight py-1 px-1 text-center truncate">${esc(c.model)}</span></button>`).join('') +
                 `<button type="button" data-wall="own" class="${tile} ${w?.type === 'own' ? 'bg-slate-900 ' + ring(true) : 'bg-neon-blue/15 border-dashed border-neon-blue text-neon-blue'}">
                     ${w?.type === 'own' ? `<img src="${w.data}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70"><span class="relative bg-black/70 rounded px-2 py-0.5">Change</span>` : '<i class="ph-fill ph-image text-3xl"></i><span class="mt-1">Your photo</span>'}</button>`;

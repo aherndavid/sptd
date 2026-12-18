@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.10.0)
+Last updated: 18 Dec 2026 (v1.10.1)
 
 ## David to do
 
@@ -32,6 +32,7 @@ Last updated: 18 Dec 2026 (v1.10.0)
 
 ## Done
 
+- **v1.10.1** (18 Dec 2026): wallpaper cars show the whole front corner (nose to front wheel), with a blurred copy of the photo filling above and below
 - **v1.10.0** (18 Dec 2026): wallpapers zoom in on the front corner of each car so they fit a portrait phone; your own photo opens a framer (pinch and drag to frame the front corner)
 - **v1.9.0** (18 Dec 2026): follow other spotters (spotter pages at #u/name, Follow buttons, Following tab on the Feed, find spotters on Top); Latest spot pop-up once for each new approved spot. Database: `20261219_sptd_follows.sql` (already run)
 - **v1.8.0** (18 Dec 2026): FAQs (10 questions) at the bottom of the Rules page; Me button now says Rules and FAQs

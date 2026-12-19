@@ -58,9 +58,10 @@
         <div id="view-login" class="hidden opacity-0 absolute inset-0 z-[60] flex flex-col justify-end items-center bg-slate-950 px-6 pt-16 pb-10 transition-opacity duration-300 overflow-hidden">
             <!-- Full-screen hero: the SPTD Lambo video (logo sweeps across it), form sits on the floor below it -->
             <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-                <!-- Phones: the video on a loop. Desktop: a still frame, and the video is never downloaded (its src is only set on small screens) -->
+                <!-- Phones: the video on a loop. Desktop: the spotted Ferrari side view with the SPTD logo see-through on top, and the video is never downloaded (its src is only set on small screens) -->
                 <video id="login-video" data-src="Assets/sptd%20lambo.webm" poster="Assets/sptd-lambo-poster.jpg" class="lg:hidden w-full h-full object-cover object-center" muted loop playsinline preload="none"></video>
-                <img src="Assets/sptd-lambo-still.jpg" alt="" class="hidden lg:block w-full h-full object-cover object-center" loading="lazy">
+                <img src="Assets/sptd-ferrari-desktop.jpg" alt="" class="hidden lg:block w-full h-full object-cover object-center" loading="lazy">
+                <img src="Assets/sptd-logo.webp" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -620,7 +621,7 @@
         }
 
         const SITE = {
-            version: '1.19.3',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.19.4',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -632,7 +633,7 @@
         };
         document.getElementById('app-version').textContent = 'v' + SITE.version;
         document.getElementById('login-version').textContent = 'v' + SITE.version;
-        // Sign-in video: phones only (desktop shows a still), so desktops never download it
+        // Sign-in video: phones only (desktop shows the Ferrari photo), so desktops never download it
         (() => {
             const v = document.getElementById('login-video');
             if (!v || matchMedia('(min-width: 1024px)').matches) return;

@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 19 Dec 2026 (v1.20.0)
+Last updated: 19 Dec 2026 (v1.21.0)
 
 ## David to do
 
@@ -49,6 +49,7 @@ Last updated: 19 Dec 2026 (v1.20.0)
 
 ## Done
 
+- **v1.21.0** (19 Dec 2026): desktop: bigger top menu and Sign in button, feed title and Everyone/Following on one row, slimmer footer, so the feed fits a 1280×800 screen or larger without scrolling (while there are only a few spots). Phones: sign-in video plays once, fades to the spotted Ferrari, and plays again a minute later
 - **v1.20.0** (19 Dec 2026): desktop feed filter panel: bigger text, rarity colours as bigger rounded squares, and it never scrolls (Make and Area show as many as fit, the rest go in More…)
 - **v1.19.5** (19 Dec 2026): sign-in video shrunk from 9 MB to about 0.6 MB (silent, 540×960): `Assets/sptd-lambo.webm`, with `sptd-lambo.mp4` for phones that can't play WebM. The original `sptd lambo.webm` is kept on David's computer but no longer published
 - **v1.19.4** (19 Dec 2026): on computers the sign-in screen shows the spotted Ferrari side view (`Assets/sptd-ferrari-desktop.jpg`, from `2.png`) with the SPTD logo see-through across the car

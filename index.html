@@ -58,8 +58,9 @@
         <div id="view-login" class="hidden opacity-0 absolute inset-0 z-[60] flex flex-col justify-end items-center bg-slate-950 px-6 pt-16 pb-10 transition-opacity duration-300 overflow-hidden">
             <!-- Full-screen hero: the SPTD Lambo video (logo sweeps across it), form sits on the floor below it -->
             <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-                <!-- Phones: the video on a loop. Desktop: the spotted Ferrari side view with the SPTD logo see-through on top, and the video is never downloaded (its src is only set on small screens) -->
-                <video id="login-video" data-webm="Assets/sptd-lambo.webm" data-mp4="Assets/sptd-lambo.mp4" poster="Assets/sptd-lambo-poster.jpg" class="lg:hidden w-full h-full object-cover object-center" muted loop playsinline preload="none"></video>
+                <!-- Phones: the video plays once, then the spotted Ferrari shows, and the video plays again a minute later. Desktop: the spotted Ferrari side view with the SPTD logo see-through on top, and the video is never downloaded (its src is only set on small screens) -->
+                <video id="login-video" data-webm="Assets/sptd-lambo.webm" data-mp4="Assets/sptd-lambo.mp4" poster="Assets/sptd-lambo-poster.jpg" class="lg:hidden w-full h-full object-cover object-center" muted playsinline preload="none"></video>
+                <img id="login-still" src="Assets/spotted-ferrari.webp" alt="" class="lg:hidden absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" loading="lazy">
                 <img src="Assets/sptd-ferrari-desktop.jpg" alt="" class="hidden lg:block w-full h-full object-cover object-center" loading="lazy">
                 <img src="Assets/sptd-logo.webp" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
@@ -109,16 +110,16 @@
 
 
         <!-- MAIN APP HEADER -->
-        <header id="main-header" class="safe-top pb-3 px-5 lg:pt-4 lg:px-10 gap-6 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex items-end gap-2" aria-label="SPTD home"><img src="Assets/sptd-logo.webp" alt="SPTD" class="h-7 w-auto" width="109" height="28"><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+        <header id="main-header" class="safe-top pb-3 px-5 lg:py-4 lg:px-8 xl:px-10 gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
+            <a href="#feed" class="flex items-end gap-2" aria-label="SPTD home"><img src="Assets/sptd-logo.webp" alt="SPTD" class="h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
-            <nav class="hidden lg:flex items-center gap-1 flex-1" aria-label="Main">
-                <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-white transition-colors font-display uppercase text-lg tracking-wide"><i class="ph-fill ph-house"></i>Feed</a>
-                <a href="#top" id="dnav-top" class="dnav-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-white transition-colors font-display uppercase text-lg tracking-wide"><i class="ph-fill ph-trophy"></i>Top</a>
-                <a href="#rules" id="dnav-rules" class="dnav-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-white transition-colors font-display uppercase text-lg tracking-wide"><i class="ph-fill ph-list-checks"></i>Rules</a>
-                <a href="#shop" id="dnav-shop" class="dnav-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-white transition-colors font-display uppercase text-lg tracking-wide"><i class="ph-fill ph-shopping-bag"></i>Shop</a>
-                <a href="#profile" id="dnav-profile" class="dnav-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-white transition-colors font-display uppercase text-lg tracking-wide"><i class="ph-fill ph-user"></i>Me</a>
-                <a href="#spot" class="ml-3 flex items-center gap-2 bg-gradient-to-tr from-neon-blue to-neon-green text-black rounded-full px-5 py-2 font-display uppercase text-lg tracking-wide hover:scale-105 transition-transform"><i class="ph-fill ph-camera text-xl"></i>Spot a car</a>
+            <nav class="hidden lg:flex items-center gap-2 flex-1" aria-label="Main">
+                <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-house"></i>Feed</a>
+                <a href="#top" id="dnav-top" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-trophy"></i>Top</a>
+                <a href="#rules" id="dnav-rules" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-list-checks"></i>Rules</a>
+                <a href="#shop" id="dnav-shop" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-shopping-bag"></i>Shop</a>
+                <a href="#profile" id="dnav-profile" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-user"></i>Me</a>
+                <a href="#spot" class="ml-4 flex items-center gap-2 bg-gradient-to-tr from-neon-blue to-neon-green text-black rounded-full px-5 xl:px-7 py-3 font-display uppercase text-xl xl:text-2xl tracking-wide whitespace-nowrap hover:scale-105 transition-transform"><i class="ph-fill ph-camera text-2xl"></i>Spot a car</a>
             </nav>
             <div class="flex items-center gap-2">
                 <a id="hdr-shop" href="#shop" aria-label="Shop" class="flex lg:hidden items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-white hover:text-neon-blue transition-colors">
@@ -134,26 +135,28 @@
                     <i class="ph-fill ph-star text-neon-green"></i>
                     <span class="font-bold text-sm" id="header-points">0</span>
                 </a>
-                <button id="hdr-signin" type="button" onclick="openLogin()" class="hidden bg-neon-blue text-black font-display uppercase text-base rounded-lg px-4 py-1.5">Sign in</button>
+                <button id="hdr-signin" type="button" onclick="openLogin()" class="hidden bg-neon-blue text-black font-display uppercase text-base rounded-lg px-4 py-1.5 lg:text-xl xl:text-2xl lg:rounded-xl lg:px-6 xl:px-8 lg:py-3 whitespace-nowrap hover:bg-[#E85A08] transition-colors">Sign in</button>
             </div>
         </header>
 
         <!-- CONTENT AREA -->
-        <main id="main-content" class="flex-1 overflow-y-auto hide-scrollbar pb-28 lg:pb-16 relative z-10">
+        <main id="main-content" class="flex-1 overflow-y-auto hide-scrollbar pb-28 lg:pb-0 relative z-10">
 
             <!-- FEED -->
-            <section id="view-feed" class="view flex flex-col gap-5 p-4 lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-10">
+            <section id="view-feed" class="view flex flex-col gap-5 p-4 lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-5 lg:gap-5">
+                <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                     <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Latest spots</h1>
-                    <p class="text-base text-slate-300 mt-2">The best cars on UK streets. <a href="#rules" class="text-neon-blue font-bold">Spotting rules</a></p>
+                    <p class="text-base text-slate-300 mt-2 lg:hidden">The best cars on UK streets. <a href="#rules" class="text-neon-blue font-bold">Spotting rules</a></p>
                 </div>
-                <div class="grid grid-cols-2 gap-1 bg-slate-800 border-2 border-slate-600 rounded-2xl p-1 lg:max-w-md" role="tablist" aria-label="Whose spots">
+                <div class="grid grid-cols-2 gap-1 bg-slate-800 border-2 border-slate-600 rounded-2xl p-1 lg:w-[26rem]" role="tablist" aria-label="Whose spots">
                     <button type="button" class="feed-tab rounded-xl py-2.5 font-display uppercase tracking-wide text-xl bg-neon-blue text-black" data-mode="all" role="tab" aria-selected="true">Everyone</button>
                     <button type="button" class="feed-tab rounded-xl py-2.5 font-display uppercase tracking-wide text-xl text-slate-400" data-mode="following" role="tab" aria-selected="false">Following</button>
                 </div>
+                </div>
                 <div class="flex flex-col gap-5 lg:flex-row lg:gap-8 lg:items-start">
                 <!-- Desktop filters (phones don't get these) -->
-                <aside id="feed-filters" class="hidden lg:flex flex-col gap-6 w-72 shrink-0 sticky top-4 max-h-[calc(100vh-8rem)] overflow-hidden bg-slate-800 border-2 border-slate-600 rounded-2xl p-5" aria-label="Filter spots">
+                <aside id="feed-filters" class="hidden lg:flex flex-col gap-4 w-72 shrink-0 sticky top-4 max-h-[calc(100vh-8rem)] overflow-hidden bg-slate-800 border-2 border-slate-600 rounded-2xl p-5" aria-label="Filter spots">
                     <div class="flex items-center justify-between">
                         <h2 class="text-3xl tracking-wide">Filter</h2>
                         <button type="button" id="ff-clear" class="hidden text-base font-bold text-neon-blue hover:underline">Clear all</button>
@@ -487,12 +490,13 @@
             </section>
 
             <!-- FOOTER: on every page -->
-            <footer id="site-footer" class="border-t border-slate-800 mt-10 px-5 pt-8 pb-6 lg:px-0">
-                <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6">
-                    <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-                        <div>
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp" alt="SPTD" class="h-8 w-auto" width="124" height="32"></a>
-                            <p class="text-sm text-slate-400 mt-2">The best cars on UK streets, spotted by you.</p>
+            <footer id="site-footer" class="border-t border-slate-800 mt-10 px-5 pt-8 pb-6 lg:px-0 lg:mt-2 lg:pt-3 lg:pb-3">
+                <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
+                    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                        <div class="lg:flex lg:items-center lg:gap-4">
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
+                            <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
                         <nav class="grid grid-cols-2 gap-x-8 gap-y-2 text-sm lg:flex lg:gap-6" aria-label="Footer">
                             <a href="#rules" class="text-slate-300 hover:text-white">Rules and FAQs</a>
@@ -501,9 +505,9 @@
                             <a href="privacy.html" class="text-slate-300 hover:text-white">Privacy</a>
                             <a href="cookies.html" class="text-slate-300 hover:text-white">Cookies</a>
                             <a href="mailto:support@sptd.uk" class="text-slate-300 hover:text-white">support@sptd.uk</a>
+                            <a href="https://dpaul.studio" target="_blank" rel="noopener" class="lg:hidden col-span-2 mt-4 text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </nav>
                     </div>
-                    <a href="https://dpaul.studio" target="_blank" rel="noopener" class="self-start text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                     <p class="text-xs leading-relaxed text-slate-500">© <span id="footer-year">2026</span> SPTD is a trading name of CitiIT Limited · Registered in England and Wales, company no. 15811174 · VAT no. GB 473 5892 49 · ICO registration ZC267323 · Registered office: C/O Sg Accounting, 1 Cedar Office Park, Cobham Road, Wimborne, BH21 7SB, United Kingdom</p>
                 </div>
             </footer>
@@ -621,7 +625,7 @@
         }
 
         const SITE = {
-            version: '1.20.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.21.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -640,6 +644,12 @@
             v.src = v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : v.dataset.mp4;   // both silent, 540×960, about 0.6 MB
             v.autoplay = true;
             v.play().catch(() => {});
+            // After each play: fade to the spotted Ferrari, then play the video again a minute later
+            v.addEventListener('ended', () => {
+                const still = document.getElementById('login-still');
+                still.classList.remove('opacity-0');
+                setTimeout(() => { still.classList.add('opacity-0'); v.currentTime = 0; v.play().catch(() => {}); }, 60000);
+            });
         })();
         document.getElementById('footer-year').textContent = new Date().getFullYear();
 
@@ -1105,7 +1115,7 @@
             if (!facets) return;
             const row = (k, v, n, label, dot) => {
                 const on = feedFilter[k] === v;
-                return `<button type="button" class="ff-btn flex items-center gap-3 w-full text-left px-3 py-2 rounded-lg text-lg transition-colors ${on ? 'bg-neon-blue text-black font-bold' : 'text-slate-200 hover:bg-slate-700'}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">
+                return `<button type="button" class="ff-btn flex items-center gap-3 w-full text-left px-3 py-1.5 rounded-lg text-lg transition-colors ${on ? 'bg-neon-blue text-black font-bold' : 'text-slate-200 hover:bg-slate-700'}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">
                     ${dot ? `<span class="w-5 h-5 rounded-md shrink-0 ${dot}"></span>` : ''}<span class="flex-1 truncate">${esc(label)}</span><span class="tabular-nums ${on ? '' : 'text-slate-500'}">${n}</span></button>`;
             };
             $('ff-rarity-box').classList.toggle('hidden', !facets.rarity);

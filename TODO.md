@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 19 Dec 2026 (v1.19.0)
+Last updated: 19 Dec 2026 (v1.19.1)
 
 ## David to do
 
@@ -49,6 +49,7 @@ Last updated: 19 Dec 2026 (v1.19.0)
 
 ## Done
 
+- **v1.19.1** (19 Dec 2026): new SPTD logo image (white SP, orange TD, `Assets/sptd-logo.webp`) in the top bar, footer, sign-in screen scroller and the Terms, Privacy and Cookies pages
 - **v1.19.0** (19 Dec 2026): footer at the bottom of every page: Rules, Shop, Terms, Privacy, Cookies, support email, "A dPaul site" link to dpaul.studio, and the small print (CitiIT Limited trading as SPTD, company no. 15811174, VAT no. GB 473 5892 49, ICO ZC267323, registered office)
 - **v1.18.0** (19 Dec 2026): fact sheets open inside SPTD (`#facts/<car>`) instead of on Carbonography. A poster in the Instagram post style (cream, black lettering, orange lines, the car cut out with its shadow, three key facts) with SPTD and sptd.uk in place of the Carbonography logo, then the whole fact sheet in the same look: intro, paint and interior, value today and new, every spec section. Save poster downloads it as a picture. Fact data is copied into `facts/` by `sync-catalogue.mjs`; the car photos and cut-outs still load from the Collection's site
 - **v1.17.0** (19 Dec 2026): desktop feed filters down the left: rarity, make and area, each with how many spots it has. Click to filter, click again to switch off, filters combine, "Clear all" resets. Top 12 makes and areas shown, the rest in a "More" dropdown. Rarity only shows once the rarity SQL has been run. Phones unchanged

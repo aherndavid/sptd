@@ -7,7 +7,8 @@ a { color: #FF6A13; }
 header { position: sticky; top: 0; z-index: 10; background: rgba(10, 10, 10, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #1C1C1B; }
 header .in, main, footer .in { width: min(760px, 100% - 40px); margin: 0 auto; }
 header .in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.logo { color: #F7F5F0; text-decoration: none; font: 400 30px/1 Anton, Impact, sans-serif; letter-spacing: .04em; }
+.logo { display: block; line-height: 0; }
+.logo img { height: 30px; width: auto; }
 .back { color: #0A0A0A; background: #FF6A13; text-decoration: none; font: 400 15px/1 Anton, Impact, sans-serif; letter-spacing: .05em; text-transform: uppercase; border-radius: 8px; padding: 10px 16px; }
 main { padding: 40px 0 64px; }
 .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #76736E; margin: 0; }

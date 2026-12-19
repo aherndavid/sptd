@@ -62,11 +62,11 @@
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
-            <!-- Logo: SPTD in huge letters, scrolling right to left on a loop (two identical halves, so the loop has no seam) -->
+            <!-- Logo: the SPTD logo image, big, scrolling right to left on a loop (two identical halves, so the loop has no seam) -->
             <div class="relative -mx-6 self-stretch overflow-hidden pointer-events-none" role="img" aria-label="SPTD">
-                <div class="flex w-max animate-marquee font-display text-[132px] leading-none text-white/85 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]" aria-hidden="true">
-                    <span class="flex shrink-0"><span class="inline-block px-8 -skew-x-12">SPTD</span><span class="inline-block px-8 -skew-x-12">SPTD</span><span class="inline-block px-8 -skew-x-12">SPTD</span></span>
-                    <span class="flex shrink-0"><span class="inline-block px-8 -skew-x-12">SPTD</span><span class="inline-block px-8 -skew-x-12">SPTD</span><span class="inline-block px-8 -skew-x-12">SPTD</span></span>
+                <div class="flex w-max animate-marquee opacity-90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]" aria-hidden="true">
+                    <span class="flex shrink-0"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"></span>
+                    <span class="flex shrink-0"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"></span>
                 </div>
             </div>
 
@@ -115,7 +115,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-5 lg:pt-4 lg:px-10 gap-6 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex items-baseline gap-2" aria-label="SPTD home"><span class="font-display text-4xl leading-none text-white inline-block -skew-x-12">SPTD</span><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex items-end gap-2" aria-label="SPTD home"><img src="Assets/sptd-logo.webp" alt="SPTD" class="h-7 w-auto" width="109" height="28"><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-white transition-colors font-display uppercase text-lg tracking-wide"><i class="ph-fill ph-house"></i>Feed</a>
@@ -496,7 +496,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
                         <div>
-                            <a href="#feed" class="font-display text-4xl leading-none text-white inline-block -skew-x-12" aria-label="SPTD home">SPTD</a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp" alt="SPTD" class="h-8 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2">The best cars on UK streets, spotted by you.</p>
                         </div>
                         <nav class="grid grid-cols-2 gap-x-8 gap-y-2 text-sm lg:flex lg:gap-6" aria-label="Footer">
@@ -626,7 +626,7 @@
         }
 
         const SITE = {
-            version: '1.19.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.19.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',

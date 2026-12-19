@@ -55,19 +55,11 @@
         <!-- Version label -->
         
         <!-- LOGIN VIEW -->
-        <div id="view-login" class="hidden opacity-0 absolute inset-0 z-[60] flex flex-col justify-between items-center bg-slate-950 px-6 pt-16 pb-10 transition-opacity duration-300 overflow-hidden">
-            <!-- Full-screen hero: logo sits in the dark space above the car, form sits on the floor below it -->
+        <div id="view-login" class="hidden opacity-0 absolute inset-0 z-[60] flex flex-col justify-end items-center bg-slate-950 px-6 pt-16 pb-10 transition-opacity duration-300 overflow-hidden">
+            <!-- Full-screen hero: the SPTD Lambo video (logo sweeps across it), form sits on the floor below it -->
             <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-                <img src="Assets/spotted-ferrari.webp" alt="" class="w-full h-full object-cover object-center" fetchpriority="high">
+                <video src="Assets/sptd%20lambo.webm" poster="Assets/sptd-lambo-poster.jpg" class="w-full h-full object-cover object-center" autoplay muted loop playsinline preload="auto"></video>
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
-            </div>
-
-            <!-- Logo: the SPTD logo image, big, scrolling right to left on a loop (two identical halves, so the loop has no seam) -->
-            <div class="relative -mx-6 self-stretch overflow-hidden pointer-events-none" role="img" aria-label="SPTD">
-                <div class="flex w-max animate-marquee opacity-90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]" aria-hidden="true">
-                    <span class="flex shrink-0"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"></span>
-                    <span class="flex shrink-0"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"><img src="Assets/sptd-logo.webp" alt="" class="block h-[112px] w-auto max-w-none px-8"></span>
-                </div>
             </div>
 
             <div class="relative w-full max-w-sm flex flex-col items-center glass-card">
@@ -626,7 +618,7 @@
         }
 
         const SITE = {
-            version: '1.19.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.19.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',

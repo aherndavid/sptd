@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 19 Dec 2026 (v1.19.2)
+Last updated: 19 Dec 2026 (v1.19.3)
 
 ## David to do
 
@@ -49,6 +49,7 @@ Last updated: 19 Dec 2026 (v1.19.2)
 
 ## Done
 
+- **v1.19.3** (19 Dec 2026): sign-in video plays on phones only; computers show a still frame (`Assets/sptd-lambo-still.jpg`) and never download the video
 - **v1.19.2** (19 Dec 2026): the sign-in screen plays the SPTD Lambo video (`Assets/sptd lambo.webm`, muted, on a loop) in place of the scrolling logo and the Ferrari photo
 - **v1.19.1** (19 Dec 2026): new SPTD logo image (white SP, orange TD, `Assets/sptd-logo.webp`) in the top bar, footer, sign-in screen scroller and the Terms, Privacy and Cookies pages
 - **v1.19.0** (19 Dec 2026): footer at the bottom of every page: Rules, Shop, Terms, Privacy, Cookies, support email, "A dPaul site" link to dpaul.studio, and the small print (CitiIT Limited trading as SPTD, company no. 15811174, VAT no. GB 473 5892 49, ICO ZC267323, registered office)

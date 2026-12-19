@@ -59,7 +59,7 @@
             <!-- Full-screen hero: the SPTD Lambo video (logo sweeps across it), form sits on the floor below it -->
             <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
                 <!-- Phones: the video on a loop. Desktop: the spotted Ferrari side view with the SPTD logo see-through on top, and the video is never downloaded (its src is only set on small screens) -->
-                <video id="login-video" data-src="Assets/sptd%20lambo.webm" poster="Assets/sptd-lambo-poster.jpg" class="lg:hidden w-full h-full object-cover object-center" muted loop playsinline preload="none"></video>
+                <video id="login-video" data-webm="Assets/sptd-lambo.webm" data-mp4="Assets/sptd-lambo.mp4" poster="Assets/sptd-lambo-poster.jpg" class="lg:hidden w-full h-full object-cover object-center" muted loop playsinline preload="none"></video>
                 <img src="Assets/sptd-ferrari-desktop.jpg" alt="" class="hidden lg:block w-full h-full object-cover object-center" loading="lazy">
                 <img src="Assets/sptd-logo.webp" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
@@ -621,7 +621,7 @@
         }
 
         const SITE = {
-            version: '1.19.4',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.19.5',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -637,7 +637,7 @@
         (() => {
             const v = document.getElementById('login-video');
             if (!v || matchMedia('(min-width: 1024px)').matches) return;
-            v.src = v.dataset.src;
+            v.src = v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : v.dataset.mp4;   // both silent, 540×960, about 0.6 MB
             v.autoplay = true;
             v.play().catch(() => {});
         })();

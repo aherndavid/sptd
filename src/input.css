@@ -36,3 +36,8 @@
 
 /* FAQ: hide the default triangle on Safari */
 summary::-webkit-details-marker { display: none; }
+
+/* Fact sheets: the same bold lettering as the posters (TeX Gyre Heros Bold, fonts/) */
+@font-face { font-family: 'SPTD Post'; src: url('fonts/heros-bold.woff2') format('woff2'); font-display: swap; }
+.post-font { font-family: 'SPTD Post', Inter, Arial, sans-serif; letter-spacing: 0; }
+.fact-sheet h1, .fact-sheet h2 { font-family: 'SPTD Post', Inter, Arial, sans-serif; letter-spacing: 0; }

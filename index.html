@@ -274,6 +274,8 @@
             <section id="view-detail" class="view hidden flex-col lg:w-full lg:max-w-3xl lg:mx-auto lg:pt-8"></section>
 
             <!-- CAR PAGE -->
+            <section id="view-facts" class="view hidden flex-col lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-8"></section>
+
             <section id="view-car" class="view hidden flex-col lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-10"></section>
 
             <!-- LEADERBOARD -->
@@ -603,7 +605,7 @@
         }
 
         const SITE = {
-            version: '1.17.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.18.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -661,7 +663,7 @@
         }).catch(() => {});
         const thumbUrl = (c) => SITE.collection + 'thumbs/' + c.slug + '.webp';
         const imageUrl = (c) => SITE.collection + 'images/' + c.img;
-        const factUrl = (c) => SITE.collection + c.slug + '/';
+        const cutoutUrl = (slug) => SITE.collection.replace('gallery/', 'admin/instagram/cutouts/') + slug + '.webp';
         function carName(spot) {
             const c = spot.car_slug && catBySlug.get(spot.car_slug);
             return c ? { make: c.make, model: [c.model, c.variant].filter(Boolean).join(' ') } : { make: spot.make, model: spot.model };
@@ -727,7 +729,7 @@
         }
 
         // ---------- Routing (#feed, #spot, #car/<key>, #s/<id> …) ----------
-        const views = ['shop', 'feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin', 'user'];
+        const views = ['facts', 'shop', 'feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin', 'user'];
         const needsSignIn = new Set(['spot', 'profile', 'review', 'sent', 'admin']);
         const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile', user: 'top', shop: 'shop' };
 
@@ -757,6 +759,7 @@
             else if (name === 'review') loadReview();
             else if (name === 'admin') loadAdmin();
             else if (name === 'shop') loadShop();
+            else if (name === 'facts') loadFacts(arg);
         }
         let currentView = null;
         function showView(name) {
@@ -1161,7 +1164,7 @@
                     </div>
                     <p class="text-slate-300"><b class="text-white">${spots.length}</b> ${spots.length === 1 ? 'spot' : 'spots'}${areas.length ? ' · ' + areas.map(esc).join(', ') : ''}</p>
                     <div class="grid grid-cols-2 gap-2">
-                        ${c ? `<a href="${esc(factUrl(c))}" target="_blank" rel="noopener" class="bg-slate-800 rounded-xl py-3 text-center font-bold"><i class="ph ph-file-text"></i> Fact sheet</a>` : '<span></span>'}
+                        ${c ? `<a href="#facts/${encodeURIComponent(c.slug)}" class="bg-slate-800 rounded-xl py-3 text-center font-bold"><i class="ph ph-file-text"></i> Fact sheet</a>` : '<span></span>'}
                         <button type="button" class="share-btn bg-neon-blue text-slate-900 rounded-xl py-3 font-bold" data-url="${SITE.url}#car/${encodeURIComponent(key)}" data-title="${esc(title)}: every spot"><i class="ph-bold ph-share-network"></i> Share</button>
                     </div>
                     <a href="#spot" data-car="${esc(key)}" class="spot-this text-center text-neon-blue font-bold py-2">Spotted one? Add yours</a>
@@ -1177,6 +1180,144 @@
             const a = e.target.closest('.spot-this');
             if (a && catBySlug.has(a.dataset.car)) pendingCar = catBySlug.get(a.dataset.car);
         });
+
+        // ---------- Fact sheet (#facts/<slug>): the Instagram post look, with the SPTD name on it ----------
+        // Data: facts/<slug>.json, made by sync-catalogue.mjs. The poster is drawn like the Collection's Instagram posts
+        // (1728 x 2304): cream paper, black lettering, orange lines, the car cut out with its shadow, three key facts.
+        const PAPER = '#F4F5EF', INK = '#000', ORANGE = '#FC5600';
+        let posterFont;
+        const posterFonts = () => posterFont = posterFont || Promise.all([
+            new FontFace('SPTD Post', 'url(fonts/heros-bold.woff2)').load().then((f) => document.fonts.add(f)),
+            document.fonts.load('200px Anton'),
+        ]).catch(() => {});
+        const loadImg = (src, cors) => new Promise((ok, no) => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; });
+        async function posterCar(f) {
+            const src = SITE.collection + 'images/' + f.image;
+            if (f.box) try {                         // the cut-out: top half is the car's outline, bottom half its shadow
+                const [pic, cut] = await Promise.all([loadImg(src, true), loadImg(cutoutUrl(f.slug), true)]);
+                const w = pic.naturalWidth, h = pic.naturalHeight, mk = () => Object.assign(document.createElement('canvas'), { width: w, height: h });
+                const data = (img, y) => { const x = mk().getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, y); return x.getImageData(0, 0, w, h); };
+                const car = data(pic, 0), a = data(cut, 0).data, sh = data(cut, -h), sd = sh.data;
+                for (let i = 0; i < sd.length; i += 4) { car.data[i + 3] = a[i]; sd[i + 3] = sd[i] > 250 ? 0 : 255 - sd[i]; sd[i] = sd[i + 1] = sd[i + 2] = 12; }
+                const put = (d) => { const k = mk(); k.getContext('2d').putImageData(d, 0, 0); return k; };
+                return { car: put(car), shadow: put(sh), w, h, box: f.box, clean: true };
+            } catch (e) {}
+            try { const pic = await loadImg(src); return { pic, w: pic.naturalWidth, h: pic.naturalHeight }; } catch (e) { return null; }
+        }
+        async function drawPoster(canvas, f) {
+            const W = 1728, H = 2304, L = 144, R = 1584, sp = f.poster;
+            const [, v] = await Promise.all([posterFonts(), posterCar(f)]);
+            canvas.width = W; canvas.height = H;
+            const x = canvas.getContext('2d');
+            x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
+            const font = (px) => { x.font = `${px}px "SPTD Post", Inter, Arial, sans-serif`; };
+            const text = (s, at, y, px, max) => {
+                font(px); const wide = x.measureText(s).width; if (wide > max) { px *= max / wide; font(px); }
+                const m = x.measureText(s); x.fillStyle = INK; x.fillText(s, at + m.actualBoundingBoxLeft, y); return at + m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+            };
+            const line = (...p) => { x.strokeStyle = ORANGE; x.lineWidth = 5; x.lineJoin = 'miter'; x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
+            const bar = (...p) => { x.fillStyle = ORANGE; x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.fill(); };
+
+            // SPTD in place of the Collection's logo
+            x.save(); x.font = '250px Anton, Impact, sans-serif'; x.fillStyle = INK; x.translate(150, 356); x.transform(1, 0, -0.21, 1, 0, 0); x.fillText('SPTD', 12, 0); x.restore();
+            font(71); x.fillStyle = INK; x.textAlign = 'right'; x.fillText('sptd.uk', R, 350); x.textAlign = 'left';
+
+            // Name
+            const t1 = text(sp.make, L + 6, 650, 198, R - L - 6) + 64; text(sp.model, L + 6, 835, 198, R - L - 6);
+            if (R - t1 > 110) {
+                const b = Math.max(1349, t1 + 30); bar([b, 624], [b + 23, 600], [R, 600], [R, 624]);
+                if (b - 17 - Math.max(1157, t1) > 60) line([Math.max(1157, t1), 613], [b - 17, 613]);
+                line([t1, 639], [R, 639]);
+            }
+            // Year and place or version, with orange dots
+            let px = 100, at = L + 2; const parts = sp.sub.split('•').map((t) => t.trim()).filter(Boolean), gap = 38, dot = 15;
+            if (parts.length) { font(px); const w = parts.reduce((t, q) => t + x.measureText(q).width, 0) + (parts.length - 1) * (gap + dot) * 2; if (w > R - L - 4) px *= (R - L - 4) / w; }
+            parts.forEach((q, i) => {
+                if (i) { at += gap + dot; x.fillStyle = ORANGE; x.beginPath(); x.arc(at, 927, dot, 0, 7); x.fill(); at += gap + dot; }
+                at = text(q, at, 962, px, R - L);
+            });
+            const t2 = at + 60;
+            if (parts.length && R - t2 > 130) { const k = t2 + (R - t2) * .58; line([t2, 890], [R, 890]); line([t2, 917], [k, 917], [k + 26, 891]); }
+
+            // Frame, then the shadow and the car
+            bar([L, 1143], [447, 1143], [416, 1175], [L, 1175]); line([146, 1344], [146, 1190], [425, 1190], [470, 1145], [718, 1145]);
+            line([1521, 1145], [1582, 1145], [1582, 1207]); line([146, 1691], [146, 1754], [208, 1754]);
+            line([1582, 1547], [1582, 1708], [1304, 1708], [1258, 1754], [947, 1754]); bar([1280, 1757], [1312, 1723], [R, 1723], [R, 1757]);
+            x.imageSmoothingQuality = 'high';
+            if (v && v.clean) {
+                const [a, b, c, d] = v.box, k = Math.min(1470 / (c - a), 700 / (d - b)), left = W / 2 - k * (a + c) / 2, top = 1446 - k * (b + d) / 2;
+                x.drawImage(v.shadow, left, top, v.w * k, v.h * k); x.drawImage(v.car, left, top, v.w * k, v.h * k);
+            } else if (v) {
+                const w = 1360, h = 520, k = Math.max(w / v.w, h / v.h), sw = w / k, sh = h / k;
+                x.drawImage(v.pic, (v.w - sw) / 2, Math.max(0, Math.min(v.h * .52 - sh / 2, v.h - sh)), sw, sh, W / 2 - w / 2, 1450 - h / 2, w, h);
+            }
+
+            // Three key facts
+            bar([L, 1973], [420, 1973], [443, 1996], [L, 1996]); line([460, 1987], [642, 1987]); line([L, 2011], [R, 2011]); line([L, 2157], [R, 2157]);
+            const fs = sp.facts.map((t) => t.trim()).filter(Boolean); if (!fs.length) return !!(v && v.clean);
+            let size = 61; const room = R - L - 4, all = () => { font(size); return fs.map((t) => x.measureText(t).width); };
+            let ws = all(), sum = ws.reduce((p, q) => p + q, 0); const free = room - 36 * 2 * (fs.length - 1);
+            if (sum > free) { size *= free / sum; ws = all(); sum = ws.reduce((p, q) => p + q, 0); }
+            const g = fs.length > 1 ? (room - sum) / (2 * (fs.length - 1)) : 0; let p = fs.length > 1 ? L + 2 : W / 2 - sum / 2;
+            fs.forEach((t, i) => {
+                if (i) { p += g; x.lineWidth = 4; x.strokeStyle = ORANGE; x.beginPath(); x.moveTo(p, 2044); x.lineTo(p, 2125); x.stroke(); p += g; }
+                x.fillStyle = INK; x.fillText(t, p, 2106 - (61 - size) * .36); p += ws[i];
+            });
+            return !!(v && v.clean);
+        }
+        const gbp = (n) => n >= 1e6 ? '£' + +(n / 1e6).toFixed(2) + 'm' : '£' + Math.round(n).toLocaleString('en-GB');
+        async function loadFacts(slug) {
+            const el = $('view-facts');
+            el.innerHTML = '<div class="p-4">' + skeleton(1) + '</div>';
+            const f = await fetch('facts/' + encodeURIComponent(slug) + '.json').then((r) => r.ok ? r.json() : null).catch(() => null);
+            if (currentView !== 'facts') return;
+            if (!f) { el.innerHTML = '<p class="p-8 text-center text-slate-400">No fact sheet for this car yet.</p>'; return; }
+            const name = [f.make, f.model, f.variant].filter(Boolean).join(' ');
+            document.title = name + ' fact sheet | SPTD';
+            const swatch = (label, val, hex) => val ? `<div class="flex items-center gap-3"><span class="w-9 h-9 rounded-full border border-black/20 shrink-0" style="background:${esc(hex || '#ccc')}"></span><span><span class="block text-xs font-bold uppercase tracking-widest text-black/50">${label}</span><span class="block font-bold">${esc(val)}</span></span></div>` : '';
+            const p = f.pricing;
+            const value = p && (p.nowGBP || p.newGBP) ? `<div class="grid grid-cols-2 gap-4">
+                    ${p.nowGBP ? `<div><span class="block text-xs font-bold uppercase tracking-widest text-black/50">Worth today</span><span class="block text-2xl post-font">${gbp(p.nowGBP[0])}–${gbp(p.nowGBP[1])}</span></div>` : ''}
+                    ${p.newGBP ? `<div><span class="block text-xs font-bold uppercase tracking-widest text-black/50">Price new${p.newYear ? ' (' + esc(p.newYear) + ')' : ''}</span><span class="block text-2xl post-font">${gbp(p.newGBP)}</span></div>` : ''}
+                </div>` : '';
+            el.innerHTML = `
+                <div class="p-4 lg:p-0 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-8 lg:items-start">
+                    <div class="flex flex-col gap-3 lg:sticky lg:top-4">
+                        <canvas id="poster" class="w-full h-auto rounded-lg shadow-2xl" style="background:${PAPER};aspect-ratio:3/4" aria-label="${esc(name)} fact sheet poster"></canvas>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="#car/${encodeURIComponent(f.slug)}" class="bg-slate-800 rounded-xl py-3 text-center font-bold"><i class="ph ph-binoculars"></i> Spots of this car</a>
+                            <button type="button" id="poster-save" class="hidden bg-neon-blue text-black rounded-xl py-3 font-bold"><i class="ph ph-download-simple"></i> Save poster</button>
+                        </div>
+                    </div>
+                    <article class="fact-sheet rounded-lg p-6 lg:p-10 flex flex-col gap-7" style="background:${PAPER};color:${INK}">
+                        <header>
+                            <div class="flex items-center gap-3"><span class="post-font text-sm uppercase tracking-widest text-black/50">Fact sheet</span><span class="flex-1 h-[3px]" style="background:${ORANGE}"></span></div>
+                            <h1 class="post-font !font-normal !normal-case text-4xl lg:text-5xl leading-none mt-3">${esc(f.make.toUpperCase())}<br>${esc([f.model, f.variant].filter(Boolean).join(' ').toUpperCase())}</h1>
+                            <p class="post-font text-xl mt-2">${esc(f.year)}</p>
+                        </header>
+                        ${f.intro ? `<p class="text-lg leading-relaxed">${esc(f.intro)}</p>` : ''}
+                        ${f.thisCar ? `<div class="grid grid-cols-2 gap-4">${swatch('Paint', f.thisCar.paint, f.thisCar.paintHex)}${swatch('Interior', f.thisCar.interior, f.thisCar.interiorHex)}</div>` : ''}
+                        ${value}
+                        ${f.sections.map((sec) => `<section>
+                            <div class="flex items-center gap-3 mb-2"><span class="w-24 h-3 shrink-0" style="background:${ORANGE};clip-path:polygon(0 0,100% 0,92% 100%,0 100%)"></span><h2 class="post-font !font-normal text-xl tracking-wide">${esc(sec.heading.toUpperCase())}</h2></div>
+                            <dl>${sec.rows.map(([k, val]) => `<div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-2 border-b border-black/10"><dt class="text-black/60">${esc(k)}</dt><dd class="font-semibold">${esc(val)}</dd></div>`).join('')}</dl>
+                        </section>`).join('')}
+                        ${f.note && f.note !== f.intro && !f.intro.includes(f.note) ? `<p class="text-sm text-black/60 border-l-4 pl-3" style="border-color:${ORANGE}">${esc(f.note)}</p>` : ''}
+                        ${p && p.asOf ? `<p class="text-xs text-black/40">Values as of ${new Date(p.asOf).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}.</p>` : ''}
+                    </article>
+                </div>`;
+            await posterFonts();
+            const clean = await drawPoster($('poster'), f);
+            const save = $('poster-save');
+            if (save && clean) {
+                save.classList.remove('hidden');
+                save.addEventListener('click', () => $('poster').toBlob((b) => {
+                    if (!b) return;
+                    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: `sptd-${f.slug}.png` });
+                    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+                }, 'image/png'));
+            }
+        }
 
         // ---------- Leaderboard ----------
         async function loadTop() {

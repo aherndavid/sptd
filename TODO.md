@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 19 Dec 2026 (v1.17.0)
+Last updated: 19 Dec 2026 (v1.18.0)
 
 ## David to do
 
@@ -22,6 +22,7 @@ Last updated: 19 Dec 2026 (v1.17.0)
   - `npm run log -- "1.10.2" "Site" "Top bar no longer gets cut off after typing on the spot form"`
   - `npm run log -- "1.14.0" "Site" "Spotter names can be changed once a month"`
   - `npm run log -- "1.15.0" "Site" "New shop page: swipe through SPTD merch and buy with Stripe"`
+  - `npm run log -- "1.18.0" "Car list" "Fact sheets now open inside SPTD, in the Instagram poster style, with a Save poster button"`
   - `npm run log -- "1.17.0" "Feed" "On a computer, filter the feed by rarity, make and area"`
   - `npm run log -- "1.16.0" "Site" "Proper desktop layout: menu across the top, spots in a grid, arrows to flick through photos. Phones unchanged"`
   - `npm run log -- "1.13.1" "Feed" "Swipe through a spot's photos right in the feed, no need to tap in first"`
@@ -35,6 +36,7 @@ Last updated: 19 Dec 2026 (v1.17.0)
 
 ## Ideas / later
 
+- **New cars in the Collection**: run `node sync-catalogue.mjs ../carbonography/gallery/cars.json` (or with no path, from the live site) and commit `catalogue.json` and `facts/`, so new cars get fact sheets too
 - **Desktop, next steps**: a map of spots, keyboard arrows on a spot's photos; filter counts could narrow as you pick (they count all spots for now)
 - Rarity points, later: tune the tiers by how often each car actually gets spotted in the app
 - **Spotter levels**: Bronze, Silver, Gold, Platinum, then Legend at the top, climbing the more you spot and share. A badge on your profile
@@ -47,6 +49,7 @@ Last updated: 19 Dec 2026 (v1.17.0)
 
 ## Done
 
+- **v1.18.0** (19 Dec 2026): fact sheets open inside SPTD (`#facts/<car>`) instead of on Carbonography. A poster in the Instagram post style (cream, black lettering, orange lines, the car cut out with its shadow, three key facts) with SPTD and sptd.uk in place of the Carbonography logo, then the whole fact sheet in the same look: intro, paint and interior, value today and new, every spec section. Save poster downloads it as a picture. Fact data is copied into `facts/` by `sync-catalogue.mjs`; the car photos and cut-outs still load from the Collection's site
 - **v1.17.0** (19 Dec 2026): desktop feed filters down the left: rarity, make and area, each with how many spots it has. Click to filter, click again to switch off, filters combine, "Clear all" resets. Top 12 makes and areas shown, the rest in a "More" dropdown. Rarity only shows once the rarity SQL has been run. Phones unchanged
 - **v1.16.0** (19 Dec 2026): desktop layout from laptop size up (phones unchanged). Menu across the top with a Spot a car button instead of the bottom bar; feed in a grid (2 across, 3 on big screens); shop 4 across; reading pages (rules, Me, Top, spot form) in a centred column; arrow buttons on hover to step through photos, since you can't swipe with a mouse; latest-spot pop-up sits bottom right
 - **v1.15.0** (19 Dec 2026): shop page (`#shop`, bag button top right and on Me). Hoodie, tee, cap and stickers on a plain background; swipe left and right through each item's photos; Buy opens Stripe checkout. Shows "Coming soon" until the Stripe links are added

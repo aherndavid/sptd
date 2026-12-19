@@ -9,8 +9,7 @@ Last updated: 19 Dec 2026 (v1.19.0)
 
 - [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
 - [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
-- [ ] **Switch on the once-a-month name limit** (v1.14.0): Supabase SQL editor, paste and run `supabase/migrations/20261220_sptd_rename_limit.sql`. Until then the name can still be changed as often as anyone likes
-- [ ] **Switch on rarity points** (v1.11.0): Supabase SQL editor, paste and run `supabase/migrations/20261219b_sptd_rarity.sql`. Until then, approving still works but gives the old flat 10 points
+- [ ] **Switch on rarity points and the once-a-month name limit** (one file): Supabase SQL editor, paste and run `supabase/migrations/20261221_sptd_catchup.sql`. It replaces running `20261219b_sptd_rarity.sql` and `20261220_sptd_rename_limit.sql` separately (the rarity file on its own would now clash with the likes update). Until then, approving gives a flat 10 points, the rarity filter doesn't show, and names can be changed any time
 - [ ] **Number plate lookup: parked** (decided 18 Dec). UK Vehicle Data needs a £50 top-up, so we're waiting for the free DVLA key instead (make, colour, year is enough: spotters know the model). When the DVLA key arrives, switch `sptd-plate` over to DVLA. The UK Vehicle Data version is built (v1.5.0) if we ever want it. Its setup steps: Full steps in SETUP.md:
   1. Sign up at ukvehicledata.co.uk, top up, copy the API key (a paid key, because the trial key isn't allowed on a public site)
   2. Supabase SQL editor: run `supabase/migrations/20261218d_sptd_plate_lookups.sql`

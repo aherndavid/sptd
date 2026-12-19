@@ -156,12 +156,26 @@
                     <button type="button" class="feed-tab rounded-xl py-2.5 font-display uppercase tracking-wide text-xl bg-neon-blue text-black" data-mode="all" role="tab" aria-selected="true">Everyone</button>
                     <button type="button" class="feed-tab rounded-xl py-2.5 font-display uppercase tracking-wide text-xl text-slate-400" data-mode="following" role="tab" aria-selected="false">Following</button>
                 </div>
-                <div id="feed-list" class="flex flex-col gap-5 lg:grid lg:grid-cols-2 xl:grid-cols-3 lg:gap-6 lg:items-start"></div>
+                <div class="flex flex-col gap-5 lg:flex-row lg:gap-8 lg:items-start">
+                <!-- Desktop filters (phones don't get these) -->
+                <aside id="feed-filters" class="hidden lg:flex flex-col gap-6 w-64 shrink-0 sticky top-4 max-h-[calc(100vh-8rem)] overflow-y-auto hide-scrollbar bg-slate-800 border-2 border-slate-600 rounded-2xl p-4" aria-label="Filter spots">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl tracking-wide">Filter</h2>
+                        <button type="button" id="ff-clear" class="hidden text-sm font-bold text-neon-blue hover:underline">Clear all</button>
+                    </div>
+                    <div id="ff-rarity-box"><h3 class="text-sm text-slate-400 tracking-widest mb-2">Rarity</h3><div id="ff-rarity" class="flex flex-col gap-1"></div></div>
+                    <div><h3 class="text-sm text-slate-400 tracking-widest mb-2">Make</h3><div id="ff-make" class="flex flex-col gap-1"></div></div>
+                    <div><h3 class="text-sm text-slate-400 tracking-widest mb-2">Area</h3><div id="ff-area" class="flex flex-col gap-1"></div></div>
+                </aside>
+                <div class="flex-1 min-w-0 flex flex-col gap-5">
+                <div id="feed-list" class="flex flex-col gap-5 lg:grid lg:grid-cols-2 2xl:grid-cols-3 lg:gap-6 lg:items-start"></div>
                 <button id="feed-more" type="button" class="hidden w-full lg:max-w-sm lg:mx-auto py-4 rounded-xl bg-slate-800 rounded-2xl border-2 border-slate-600 text-white text-lg font-bold active:scale-95 transition-transform">Load more</button>
                 <div id="feed-empty" class="hidden text-center text-slate-400 py-16 px-6">
                     <i class="ph ph-binoculars text-5xl text-neon-blue mb-3"></i>
                     <p id="feed-empty-title" class="font-display uppercase text-2xl tracking-wide text-white mb-1">No spots yet</p>
                     <p id="feed-empty-text" class="text-base">Be the first. Tap the camera, snap something special.</p>
+                </div>
+                </div>
                 </div>
             </section>
 
@@ -589,7 +603,7 @@
         }
 
         const SITE = {
-            version: '1.16.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.17.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1026,6 +1040,8 @@
             $('feed-empty-text').textContent = feedMode === 'following' ? 'Spots from people you follow show up here.' : 'Be the first. Tap the camera, snap something special.';
             let q = sb.from('sptd_feed').select('*');
             if (feedMode === 'following') q = q.in('user_id', [...following]);
+            for (const k of ['make', 'rarity', 'area']) if (feedFilter[k]) q = q.eq(k, feedFilter[k]);
+            if (reset) loadFilters();
             const { data, error } = await q.order('reviewed_at', { ascending: false }).range(from, from + SITE.pageSize - 1);
             if (reset) $('feed-list').innerHTML = '';
             if (error) { $('feed-list').innerHTML = '<p class="text-red-400 text-sm">Couldn\'t load spots. Pull down to try again.</p>'; return; }
@@ -1033,11 +1049,56 @@
             let at = 0;
             $('feed-list').insertAdjacentHTML('beforeend', data.map((s) => spotCard(s, all.slice(at, at += s.photos.length))).join(''));
             markLiked(data.map((s) => s.id));
+            if (reset && !data.length && hasFilter()) { $('feed-empty-title').textContent = 'Nothing matches'; $('feed-empty-text').textContent = 'No spots with those filters yet. Try clearing one.'; }
             $('feed-empty').classList.toggle('hidden', !(reset && !data.length));
             $('feed-more').classList.toggle('hidden', data.length < SITE.pageSize);
             feedPage++;
         }
         $('feed-more').addEventListener('click', () => loadFeed(false));
+
+        // ---------- Desktop feed filters: make, rarity, area (counts from approved spots) ----------
+        const feedFilter = { make: null, rarity: null, area: null };
+        const hasFilter = () => !!(feedFilter.make || feedFilter.rarity || feedFilter.area);
+        let facets = null, facetsAt = 0;
+        async function loadFilters() {
+            if (window.innerWidth < 1024) return;                    // phones: no sidebar, don't fetch
+            if (!facets || Date.now() - facetsAt > 5 * 60 * 1000) {
+                let { data, error } = await sb.from('sptd_feed').select('make,area,rarity').limit(5000);
+                let rarityOn = !error;
+                if (error) ({ data, error } = await sb.from('sptd_feed').select('make,area').limit(5000));   // rarity not switched on yet
+                if (error) return;
+                const count = (k) => { const m = new Map(); data.forEach((r) => r[k] && m.set(r[k], (m.get(r[k]) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(b[0])); };
+                facets = { make: count('make'), area: count('area'), rarity: rarityOn ? Object.keys(RARITY).map((r) => [r, data.filter((x) => (x.rarity || 'everyday') === r).length]) : null };
+                facetsAt = Date.now();
+            }
+            paintFilters();
+        }
+        function paintFilters() {
+            if (!facets) return;
+            const row = (k, v, n, label, dot) => {
+                const on = feedFilter[k] === v;
+                return `<button type="button" class="ff-btn flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${on ? 'bg-neon-blue text-black font-bold' : 'text-slate-200 hover:bg-slate-700'}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">
+                    ${dot ? `<span class="w-2.5 h-2.5 rounded-full shrink-0 ${dot}"></span>` : ''}<span class="flex-1 truncate">${esc(label)}</span><span class="tabular-nums ${on ? '' : 'text-slate-500'}">${n}</span></button>`;
+            };
+            $('ff-rarity-box').classList.toggle('hidden', !facets.rarity);
+            if (facets.rarity) $('ff-rarity').innerHTML = facets.rarity.map(([r, n]) => row('rarity', r, n, RARITY[r].label, RARITY[r].cls.split(' ')[0])).join('');
+            const list = (k, all) => {
+                const top = all.slice(0, 12);
+                if (feedFilter[k] && !top.some(([v]) => v === feedFilter[k])) top.push(all.find(([v]) => v === feedFilter[k]) || [feedFilter[k], 0]);
+                return (top.map(([v, n]) => row(k, v, n, v)).join('') || '<p class="text-sm text-slate-500 px-3">None yet</p>')
+                    + (all.length > 12 ? `<select class="ff-more mt-1 bg-slate-900 border border-slate-600 rounded-lg px-2 py-2 text-sm text-slate-300" data-k="${k}"><option value="">More (${all.length - 12})…</option>${all.slice(12).map(([v, n]) => `<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('')}</select>` : '');
+            };
+            $('ff-make').innerHTML = list('make', facets.make);
+            $('ff-area').innerHTML = list('area', facets.area);
+            $('ff-clear').classList.toggle('hidden', !hasFilter());
+        }
+        function setFilter(k, v) {
+            feedFilter[k] = feedFilter[k] === v ? null : v;          // click again to switch it off
+            paintFilters(); loadFeed(true);
+        }
+        $('feed-filters').addEventListener('click', (e) => { const b = e.target.closest('.ff-btn'); if (b) setFilter(b.dataset.k, b.dataset.v); });
+        $('feed-filters').addEventListener('change', (e) => { const sel = e.target.closest('.ff-more'); if (sel && sel.value) setFilter(sel.dataset.k, sel.value); });
+        $('ff-clear').addEventListener('click', () => { feedFilter.make = feedFilter.rarity = feedFilter.area = null; paintFilters(); loadFeed(true); });
         const skeleton = (n) => Array.from({ length: n }, () => '<div class="bg-slate-800 rounded-3xl aspect-[4/3] animate-pulse"></div>').join('');
 
         // ---------- Spot detail ----------

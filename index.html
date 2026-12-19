@@ -117,6 +117,9 @@
         <header id="main-header" class="safe-top pb-3 px-5 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
             <a href="#feed" class="flex items-baseline gap-2" aria-label="SPTD home"><span class="font-display text-4xl leading-none text-white inline-block -skew-x-12">SPTD</span><span id="app-version" class="text-[11px] font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <div class="flex items-center gap-2">
+                <a id="hdr-shop" href="#shop" aria-label="Shop" class="flex items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-white hover:text-neon-blue transition-colors">
+                    <i class="ph-fill ph-shopping-bag text-lg"></i>
+                </a>
                 <a id="hdr-admin" href="#admin" aria-label="Admin panel" class="hidden items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-neon-pink">
                     <i class="ph-fill ph-sliders-horizontal text-lg"></i>
                 </a>
@@ -318,10 +321,21 @@
                 <div class="flex flex-col gap-3">
                     <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl font-display uppercase text-2xl tracking-wide py-4">Admin panel</a>
                     <a href="#rules" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Rules and FAQs</a>
+                    <a href="#shop" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Shop</a>
                     <button type="button" id="btn-rename" class="w-full flex flex-col items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white disabled:opacity-60">Change spotter name<span id="rename-when" class="hidden font-sans normal-case tracking-normal text-sm text-slate-400 mt-1"></span></button>
                     <button type="button" onclick="logout()" class="w-full flex items-center justify-center border-2 border-red-500/60 text-red-400 rounded-xl py-4 font-display uppercase text-2xl tracking-wide">Log out</button>
                     <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
                 </div>
+            </section>
+
+            <!-- SHOP: SPTD merch, paid for on Stripe (links in MERCH below) -->
+            <section id="view-shop" class="view hidden flex-col gap-5 p-4">
+                <div>
+                    <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Shop</h1>
+                    <p class="text-base text-slate-300 mt-2">Wear the badge. Swipe for more angles.</p>
+                </div>
+                <div id="shop-list" class="flex flex-col gap-10"></div>
+                <p class="flex items-center justify-center gap-2 text-xs text-slate-500 text-center"><i class="ph-fill ph-lock"></i> Secure checkout by Stripe. Sizes and delivery are picked at checkout.</p>
             </section>
 
             <!-- RULES -->
@@ -566,7 +580,7 @@
         }
 
         const SITE = {
-            version: '1.14.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.15.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -641,8 +655,55 @@
             return paths.map((p) => urlCache.get(p) || '');
         }
 
+        // ---------- Shop (#shop) ----------
+        // images: see-through PNGs saved as WebP in Assets/merch/ (e.g. 'hoodie-front.webp', 'hoodie-back.webp').
+        // Swipe left and right between them. With no images yet, an outline icon stands in.
+        // link: the item's Stripe Payment Link (Stripe dashboard → Payment Links → New). Leave it '' and the
+        // item shows "Coming soon". Sizes and the delivery address are collected by Stripe at checkout (see SETUP.md).
+        const MERCH = [
+            { id: 'hoodie',   name: 'SPTD Hoodie',  blurb: 'Heavyweight, big SPTD on the back',  price: '£45', icon: 'ph-hoodie',       images: [], link: '' },
+            { id: 'tee',      name: 'SPTD Tee',     blurb: 'Classic fit, slanted logo',          price: '£25', icon: 'ph-t-shirt',      images: [], link: '' },
+            { id: 'cap',      name: 'SPTD Cap',     blurb: 'For long days at the shows',         price: '£20', icon: 'ph-baseball-cap', images: [], link: '' },
+            { id: 'stickers', name: 'Sticker pack', blurb: 'Five stickers for cameras and cars', price: '£5',  icon: 'ph-sticker',      images: [], link: '' },
+        ];
+        function loadShop() {
+            $('shop-list').innerHTML = MERCH.map((m) => {
+                const pics = m.images.length
+                    ? m.images.map((f, i) => `<img src="Assets/merch/${esc(f)}" alt="${esc(m.name)}${m.images.length > 1 ? ', ' + (i + 1) + ' of ' + m.images.length : ''}" loading="lazy" draggable="false" class="w-full h-full shrink-0 snap-center object-contain p-6 select-none">`).join('')
+                    : `<div class="w-full h-full shrink-0 flex items-center justify-center"><i class="ph ${m.icon} text-[140px] text-slate-700"></i></div>`;
+                const dots = m.images.length > 1
+                    ? `<div class="absolute bottom-3 inset-x-0 flex justify-center gap-1.5 pointer-events-none">${m.images.map((_, i) => `<span class="shop-dot w-2 h-2 rounded-full ${i ? 'bg-slate-600' : 'bg-white'}"></span>`).join('')}</div>`
+                    : '';
+                return `
+                <article class="flex flex-col">
+                    <div class="relative aspect-square">
+                        <div class="shop-gallery flex w-full h-full overflow-x-auto snap-x snap-mandatory hide-scrollbar">${pics}</div>
+                        ${dots}
+                    </div>
+                    <div class="flex items-end justify-between gap-3 pt-2 border-t border-slate-800">
+                        <div class="min-w-0 pt-2">
+                            <h2 class="text-2xl leading-tight tracking-wide">${esc(m.name)}</h2>
+                            <p class="text-sm text-slate-400">${esc(m.blurb)}</p>
+                        </div>
+                        <p class="font-display text-2xl text-white shrink-0">${esc(m.price)}</p>
+                    </div>
+                    ${m.link
+                        ? `<a href="${esc(m.link)}" target="_blank" rel="noopener" class="mt-3 text-center bg-neon-blue text-black font-display uppercase text-xl tracking-wide rounded-xl py-3 active:scale-95 transition-transform">Buy</a>`
+                        : `<span class="mt-3 text-center border-2 border-slate-700 text-slate-500 font-display uppercase text-xl tracking-wide rounded-xl py-3">Coming soon</span>`}
+                </article>`;
+            }).join('');
+            // Dots follow the swipe
+            document.querySelectorAll('.shop-gallery').forEach((g) => {
+                const dots = g.parentElement.querySelectorAll('.shop-dot');
+                if (dots.length) g.addEventListener('scroll', () => {
+                    const i = Math.round(g.scrollLeft / g.clientWidth);
+                    dots.forEach((d, j) => { d.classList.toggle('bg-white', j === i); d.classList.toggle('bg-slate-600', j !== i); });
+                }, { passive: true });
+            });
+        }
+
         // ---------- Routing (#feed, #spot, #car/<key>, #s/<id> …) ----------
-        const views = ['feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin', 'user'];
+        const views = ['shop', 'feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin', 'user'];
         const needsSignIn = new Set(['spot', 'profile', 'review', 'sent', 'admin']);
         const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile', user: 'top' };
 
@@ -671,6 +732,7 @@
             else if (name === 'user') loadUser(arg);
             else if (name === 'review') loadReview();
             else if (name === 'admin') loadAdmin();
+            else if (name === 'shop') loadShop();
         }
         let currentView = null;
         function showView(name) {

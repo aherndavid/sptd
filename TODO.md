@@ -3,10 +3,12 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 18 Dec 2026 (v1.14.0)
+Last updated: 19 Dec 2026 (v1.15.0)
 
 ## David to do
 
+- [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
+- [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
 - [ ] **Switch on the once-a-month name limit** (v1.14.0): Supabase SQL editor, paste and run `supabase/migrations/20261220_sptd_rename_limit.sql`. Until then the name can still be changed as often as anyone likes
 - [ ] **Switch on rarity points** (v1.11.0): Supabase SQL editor, paste and run `supabase/migrations/20261219b_sptd_rarity.sql`. Until then, approving still works but gives the old flat 10 points
 - [ ] **Number plate lookup: parked** (decided 18 Dec). UK Vehicle Data needs a £50 top-up, so we're waiting for the free DVLA key instead (make, colour, year is enough: spotters know the model). When the DVLA key arrives, switch `sptd-plate` over to DVLA. The UK Vehicle Data version is built (v1.5.0) if we ever want it. Its setup steps: Full steps in SETUP.md:
@@ -19,6 +21,7 @@ Last updated: 18 Dec 2026 (v1.14.0)
   - `npm run log -- "1.5.0" "Spotting" "Type a number plate and the app finds the car"`
   - `npm run log -- "1.10.2" "Site" "Top bar no longer gets cut off after typing on the spot form"`
   - `npm run log -- "1.14.0" "Site" "Spotter names can be changed once a month"`
+  - `npm run log -- "1.15.0" "Site" "New shop page: swipe through SPTD merch and buy with Stripe"`
   - `npm run log -- "1.13.1" "Feed" "Swipe through a spot's photos right in the feed, no need to tap in first"`
   - `npm run log -- "1.11.0" "Points" "Rarer cars earn more points: 10 everyday, 25 special, 50 rare, 100 hypercar, plus 10 for the first spot in an area"`
 - [ ] **Test profile photos** on your phone (the SQL was run on 18 Dec)
@@ -30,6 +33,7 @@ Last updated: 18 Dec 2026 (v1.14.0)
 
 ## Ideas / later
 
+- **Desktop layout**: on a computer the site still looks like the phone version. Give it a wider layout from laptop size up (mobile stays as it is): photo grid, filters down the side, maybe a map, and a bigger shop
 - Rarity points, later: tune the tiers by how often each car actually gets spotted in the app
 - **Spotter levels**: Bronze, Silver, Gold, Platinum, then Legend at the top, climbing the more you spot and share. A badge on your profile
 - Short video clips (say 10 seconds max) once people are using it; full phone videos are too big
@@ -41,6 +45,7 @@ Last updated: 18 Dec 2026 (v1.14.0)
 
 ## Done
 
+- **v1.15.0** (19 Dec 2026): shop page (`#shop`, bag button top right and on Me). Hoodie, tee, cap and stickers on a plain background; swipe left and right through each item's photos; Buy opens Stripe checkout. Shows "Coming soon" until the Stripe links are added
 - **v1.14.0** (18 Dec 2026): spotter names can be changed once a month. Picking your first name is free; after a change, the button on Me shows the date of the next allowed change, and you're asked to confirm before changing. Database: `20261220_sptd_rename_limit.sql` (needs running)
 - **v1.13.1** (18 Dec 2026): photos on a feed card now swipe left and right straight away, no need to open the spot first; the counter shows which photo you're on (e.g. 2/3), and a tap still opens the spot
 - **v1.13.0** (18 Dec 2026): likes. Heart on every spot (Feed and spot page); one like per spotter per spot, not your own; each like gives the spotter 1 point on the leaderboard, taken back if unliked or the spot is taken down. Database: `20261219c_sptd_likes.sql` (already run)

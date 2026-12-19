@@ -111,3 +111,14 @@ Spotters type a plate and the app finds the car. Uses UK Vehicle Data (paid per 
 4. Supabase → Edge Functions → Deploy a new function → Via editor → name `sptd-plate` → paste `supabase/functions/sptd-plate/index.ts` → deploy. Leave Verify JWT on.
 
 Until it's set up, the plate box just says "Plate lookup isn't set up yet" and the list search works as before.
+
+## Shop (Stripe Payment Links)
+
+The shop page (`#shop`) needs no server: each item's Buy button opens a Stripe Payment Link.
+
+1. Stripe dashboard → Product catalogue: add each item (hoodie, tee, cap, sticker pack) with its price
+2. Payment Links → New for each one. Under options: collect shipping addresses (UK), and for clothes add a custom field "Size" (dropdown: S, M, L, XL, XXL)
+3. Copy each link (https://buy.stripe.com/...) into `link` for that item in `MERCH` in index.html
+4. Photos: see-through cut-outs saved as WebP in `Assets/merch/`, listed in that item's `images` (first one shows first; swipe for the rest)
+
+Payment links are public by design, so they're safe to commit. Never commit the Stripe secret key.

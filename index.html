@@ -140,7 +140,7 @@
         </header>
 
         <!-- CONTENT AREA -->
-        <main id="main-content" class="flex-1 overflow-y-auto hide-scrollbar pb-28 lg:pb-0 relative z-10">
+        <main id="main-content" class="flex-1 overflow-y-auto hide-scrollbar pb-28 lg:pb-0 lg:flex lg:flex-col relative z-10">
 
             <!-- FEED -->
             <section id="view-feed" class="view flex flex-col gap-5 p-4 lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-5 lg:gap-5">
@@ -489,8 +489,8 @@
                 <div id="review-list" class="flex flex-col gap-5"></div>
             </section>
 
-            <!-- FOOTER: on every page -->
-            <footer id="site-footer" class="border-t border-slate-800 mt-10 px-5 pt-8 pb-6 lg:px-0 lg:mt-2 lg:pt-3 lg:pb-3">
+            <!-- FOOTER: on every page. Desktop: pushed to the bottom of the screen on short pages, after the content on long ones -->
+            <footer id="site-footer" class="border-t border-slate-800 mt-10 px-5 pt-8 pb-6 lg:px-0 lg:mt-auto lg:shrink-0 lg:pt-3 lg:pb-3">
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
@@ -625,7 +625,7 @@
         }
 
         const SITE = {
-            version: '1.21.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.21.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',

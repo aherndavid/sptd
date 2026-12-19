@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 19 Dec 2026 (v1.18.0)
+Last updated: 19 Dec 2026 (v1.19.0)
 
 ## David to do
 
@@ -22,6 +22,7 @@ Last updated: 19 Dec 2026 (v1.18.0)
   - `npm run log -- "1.10.2" "Site" "Top bar no longer gets cut off after typing on the spot form"`
   - `npm run log -- "1.14.0" "Site" "Spotter names can be changed once a month"`
   - `npm run log -- "1.15.0" "Site" "New shop page: swipe through SPTD merch and buy with Stripe"`
+  - `npm run log -- "1.19.0" "Legal" "Footer on every page: links, dpaul.studio, and the company, VAT and ICO details"`
   - `npm run log -- "1.18.0" "Car list" "Fact sheets now open inside SPTD, in the Instagram poster style, with a Save poster button"`
   - `npm run log -- "1.17.0" "Feed" "On a computer, filter the feed by rarity, make and area"`
   - `npm run log -- "1.16.0" "Site" "Proper desktop layout: menu across the top, spots in a grid, arrows to flick through photos. Phones unchanged"`
@@ -49,6 +50,7 @@ Last updated: 19 Dec 2026 (v1.18.0)
 
 ## Done
 
+- **v1.19.0** (19 Dec 2026): footer at the bottom of every page: Rules, Shop, Terms, Privacy, Cookies, support email, "A dPaul site" link to dpaul.studio, and the small print (CitiIT Limited trading as SPTD, company no. 15811174, VAT no. GB 473 5892 49, ICO ZC267323, registered office)
 - **v1.18.0** (19 Dec 2026): fact sheets open inside SPTD (`#facts/<car>`) instead of on Carbonography. A poster in the Instagram post style (cream, black lettering, orange lines, the car cut out with its shadow, three key facts) with SPTD and sptd.uk in place of the Carbonography logo, then the whole fact sheet in the same look: intro, paint and interior, value today and new, every spec section. Save poster downloads it as a picture. Fact data is copied into `facts/` by `sync-catalogue.mjs`; the car photos and cut-outs still load from the Collection's site
 - **v1.17.0** (19 Dec 2026): desktop feed filters down the left: rarity, make and area, each with how many spots it has. Click to filter, click again to switch off, filters combine, "Clear all" resets. Top 12 makes and areas shown, the rest in a "More" dropdown. Rarity only shows once the rarity SQL has been run. Phones unchanged
 - **v1.16.0** (19 Dec 2026): desktop layout from laptop size up (phones unchanged). Menu across the top with a Spot a car button instead of the bottom bar; feed in a grid (2 across, 3 on big screens); shop 4 across; reading pages (rules, Me, Top, spot form) in a centred column; arrow buttons on hover to step through photos, since you can't swipe with a mouse; latest-spot pop-up sits bottom right

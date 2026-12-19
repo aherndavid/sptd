@@ -491,6 +491,27 @@
                 <div id="review-list" class="flex flex-col gap-5"></div>
             </section>
 
+            <!-- FOOTER: on every page -->
+            <footer id="site-footer" class="border-t border-slate-800 mt-10 px-5 pt-8 pb-6 lg:px-0">
+                <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6">
+                    <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+                        <div>
+                            <a href="#feed" class="font-display text-4xl leading-none text-white inline-block -skew-x-12" aria-label="SPTD home">SPTD</a>
+                            <p class="text-sm text-slate-400 mt-2">The best cars on UK streets, spotted by you.</p>
+                        </div>
+                        <nav class="grid grid-cols-2 gap-x-8 gap-y-2 text-sm lg:flex lg:gap-6" aria-label="Footer">
+                            <a href="#rules" class="text-slate-300 hover:text-white">Rules and FAQs</a>
+                            <a href="#shop" class="text-slate-300 hover:text-white">Shop</a>
+                            <a href="terms.html" class="text-slate-300 hover:text-white">Terms</a>
+                            <a href="privacy.html" class="text-slate-300 hover:text-white">Privacy</a>
+                            <a href="cookies.html" class="text-slate-300 hover:text-white">Cookies</a>
+                            <a href="mailto:support@sptd.uk" class="text-slate-300 hover:text-white">support@sptd.uk</a>
+                        </nav>
+                    </div>
+                    <a href="https://dpaul.studio" target="_blank" rel="noopener" class="self-start text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
+                    <p class="text-xs leading-relaxed text-slate-500">© <span id="footer-year">2026</span> SPTD is a trading name of CitiIT Limited · Registered in England and Wales, company no. 15811174 · VAT no. GB 473 5892 49 · ICO registration ZC267323 · Registered office: C/O Sg Accounting, 1 Cedar Office Park, Cobham Road, Wimborne, BH21 7SB, United Kingdom</p>
+                </div>
+            </footer>
         </main>
 
         <!-- BOTTOM NAVIGATION -->
@@ -605,7 +626,7 @@
         }
 
         const SITE = {
-            version: '1.18.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.19.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -617,6 +638,7 @@
         };
         document.getElementById('app-version').textContent = 'v' + SITE.version;
         document.getElementById('login-version').textContent = 'v' + SITE.version;
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
 
         // ---------- Small helpers ----------
         const $ = (id) => document.getElementById(id);

@@ -153,14 +153,14 @@
                 </div>
                 <div class="flex flex-col gap-5 lg:flex-row lg:gap-8 lg:items-start">
                 <!-- Desktop filters (phones don't get these) -->
-                <aside id="feed-filters" class="hidden lg:flex flex-col gap-6 w-64 shrink-0 sticky top-4 max-h-[calc(100vh-8rem)] overflow-y-auto hide-scrollbar bg-slate-800 border-2 border-slate-600 rounded-2xl p-4" aria-label="Filter spots">
+                <aside id="feed-filters" class="hidden lg:flex flex-col gap-6 w-72 shrink-0 sticky top-4 max-h-[calc(100vh-8rem)] overflow-hidden bg-slate-800 border-2 border-slate-600 rounded-2xl p-5" aria-label="Filter spots">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-2xl tracking-wide">Filter</h2>
-                        <button type="button" id="ff-clear" class="hidden text-sm font-bold text-neon-blue hover:underline">Clear all</button>
+                        <h2 class="text-3xl tracking-wide">Filter</h2>
+                        <button type="button" id="ff-clear" class="hidden text-base font-bold text-neon-blue hover:underline">Clear all</button>
                     </div>
-                    <div id="ff-rarity-box"><h3 class="text-sm text-slate-400 tracking-widest mb-2">Rarity</h3><div id="ff-rarity" class="flex flex-col gap-1"></div></div>
-                    <div><h3 class="text-sm text-slate-400 tracking-widest mb-2">Make</h3><div id="ff-make" class="flex flex-col gap-1"></div></div>
-                    <div><h3 class="text-sm text-slate-400 tracking-widest mb-2">Area</h3><div id="ff-area" class="flex flex-col gap-1"></div></div>
+                    <div id="ff-rarity-box"><h3 class="text-base text-slate-400 tracking-widest mb-2">Rarity</h3><div id="ff-rarity" class="flex flex-col gap-1"></div></div>
+                    <div><h3 class="text-base text-slate-400 tracking-widest mb-2">Make</h3><div id="ff-make" class="flex flex-col gap-1"></div></div>
+                    <div><h3 class="text-base text-slate-400 tracking-widest mb-2">Area</h3><div id="ff-area" class="flex flex-col gap-1"></div></div>
                 </aside>
                 <div class="flex-1 min-w-0 flex flex-col gap-5">
                 <div id="feed-list" class="flex flex-col gap-5 lg:grid lg:grid-cols-2 2xl:grid-cols-3 lg:gap-6 lg:items-start"></div>
@@ -621,7 +621,7 @@
         }
 
         const SITE = {
-            version: '1.19.5',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.20.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1105,19 +1105,24 @@
             if (!facets) return;
             const row = (k, v, n, label, dot) => {
                 const on = feedFilter[k] === v;
-                return `<button type="button" class="ff-btn flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${on ? 'bg-neon-blue text-black font-bold' : 'text-slate-200 hover:bg-slate-700'}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">
-                    ${dot ? `<span class="w-2.5 h-2.5 rounded-full shrink-0 ${dot}"></span>` : ''}<span class="flex-1 truncate">${esc(label)}</span><span class="tabular-nums ${on ? '' : 'text-slate-500'}">${n}</span></button>`;
+                return `<button type="button" class="ff-btn flex items-center gap-3 w-full text-left px-3 py-2 rounded-lg text-lg transition-colors ${on ? 'bg-neon-blue text-black font-bold' : 'text-slate-200 hover:bg-slate-700'}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">
+                    ${dot ? `<span class="w-5 h-5 rounded-md shrink-0 ${dot}"></span>` : ''}<span class="flex-1 truncate">${esc(label)}</span><span class="tabular-nums ${on ? '' : 'text-slate-500'}">${n}</span></button>`;
             };
             $('ff-rarity-box').classList.toggle('hidden', !facets.rarity);
             if (facets.rarity) $('ff-rarity').innerHTML = facets.rarity.map(([r, n]) => row('rarity', r, n, RARITY[r].label, RARITY[r].cls.split(' ')[0])).join('');
-            const list = (k, all) => {
-                const top = all.slice(0, 12);
+            // Make and Area show as many as fit without the panel scrolling; the rest go in the More… dropdown
+            const list = (k, all, max) => {
+                const top = all.slice(0, max);
                 if (feedFilter[k] && !top.some(([v]) => v === feedFilter[k])) top.push(all.find(([v]) => v === feedFilter[k]) || [feedFilter[k], 0]);
-                return (top.map(([v, n]) => row(k, v, n, v)).join('') || '<p class="text-sm text-slate-500 px-3">None yet</p>')
-                    + (all.length > 12 ? `<select class="ff-more mt-1 bg-slate-900 border border-slate-600 rounded-lg px-2 py-2 text-sm text-slate-300" data-k="${k}"><option value="">More (${all.length - 12})…</option>${all.slice(12).map(([v, n]) => `<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('')}</select>` : '');
+                return (top.map(([v, n]) => row(k, v, n, v)).join('') || '<p class="text-lg text-slate-500 px-3">None yet</p>')
+                    + (all.length > max ? `<select class="ff-more mt-1 bg-slate-900 border border-slate-600 rounded-lg px-2 py-2 text-base text-slate-300" data-k="${k}"><option value="">More (${all.length - max})…</option>${all.slice(max).map(([v, n]) => `<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('')}</select>` : '');
             };
-            $('ff-make').innerHTML = list('make', facets.make);
-            $('ff-area').innerHTML = list('area', facets.area);
+            const box = $('feed-filters');
+            for (let max = 12; max >= 2; max--) {
+                $('ff-make').innerHTML = list('make', facets.make, max);
+                $('ff-area').innerHTML = list('area', facets.area, max);
+                if (box.scrollHeight <= box.clientHeight) break;
+            }
             $('ff-clear').classList.toggle('hidden', !hasFilter());
         }
         function setFilter(k, v) {
@@ -1126,6 +1131,7 @@
         }
         $('feed-filters').addEventListener('click', (e) => { const b = e.target.closest('.ff-btn'); if (b) setFilter(b.dataset.k, b.dataset.v); });
         $('feed-filters').addEventListener('change', (e) => { const sel = e.target.closest('.ff-more'); if (sel && sel.value) setFilter(sel.dataset.k, sel.value); });
+        let ffResize; addEventListener('resize', () => { clearTimeout(ffResize); ffResize = setTimeout(paintFilters, 150); });
         $('ff-clear').addEventListener('click', () => { feedFilter.make = feedFilter.rarity = feedFilter.area = null; paintFilters(); loadFeed(true); });
         const skeleton = (n) => Array.from({ length: n }, () => '<div class="bg-slate-800 rounded-3xl aspect-[4/3] animate-pulse"></div>').join('');
 

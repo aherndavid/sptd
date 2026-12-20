@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 19 Dec 2026 (v1.21.1)
+Last updated: 20 Dec 2026 (v1.22.0)
 
 ## David to do
 
@@ -49,6 +49,7 @@ Last updated: 19 Dec 2026 (v1.21.1)
 
 ## Done
 
+- **v1.22.0** (20 Dec 2026): Google Analytics (G-ERRJY16GZQ) on every page, through `analytics.js`. It only loads after a visitor taps Accept on the cookie banner (UK law). Cookie and privacy policies updated, with a "change your analytics choice" link on the cookie page
 - **v1.21.1** (19 Dec 2026): desktop footer always sits at the bottom of the screen on short pages (same place on every page), and after the content on long ones
 - **v1.21.0** (19 Dec 2026): desktop: bigger top menu and Sign in button, feed title and Everyone/Following on one row, slimmer footer, so the feed fits a 1280×800 screen or larger without scrolling (while there are only a few spots). Phones: sign-in video plays once, fades to the spotted Ferrari, and plays again a minute later
 - **v1.20.0** (19 Dec 2026): desktop feed filter panel: bigger text, rarity colours as bigger rounded squares, and it never scrolls (Make and Area show as many as fit, the rest go in More…)

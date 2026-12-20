@@ -15,33 +15,44 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
+<script src="analytics.js" defer></script>
 </head>
 <body>
 <header><div class="in"><a class="logo" href="/"><img src="Assets/sptd-logo.webp" alt="SPTD" width="117" height="30"></a><a class="back" href="/#feed">Back to SPTD</a></div></header>
 <main>
   <p class="eyebrow">Legal</p>
   <h1>Cookie policy</h1>
-  <p class="updated">Last updated: 18 December 2026</p>
-  <p class="intro">SPTD only stores what it needs to work. No advertising cookies, no analytics, no tracking.</p>
+  <p class="updated">Last updated: 20 December 2026</p>
+  <p class="intro">SPTD only stores what it needs to work, plus Google Analytics cookies if you say yes. No advertising cookies.</p>
 
   <h2 id="what">What cookies are</h2>
   <p>Cookies are small files a website saves in your browser. Similar technologies, such as your browser's local storage, work in the same way. We call them all "cookies" on this page.</p>
 
   <h2 id="ours">The cookies we use</h2>
-  <p>Everything SPTD stores is strictly necessary for the site to work, so the law doesn't require us to ask first. That's why there's no cookie banner. We tell you about them here so you know.</p>
+  <p>These are strictly necessary for the site to work, so the law doesn't require us to ask first. We tell you about them here so you know.</p>
   <div class="table-wrap"><table>
     <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Lasts</th></tr>
     <tr><td><code>sb-ucnqhcxsomfelpgmruhb-auth-token</code></td><td>Keeps you signed in after you enter your sign-in code. Set by Supabase, which runs our accounts.</td><td>Local storage</td><td>Until you log out, or 30 minutes without use</td></tr>
     <tr><td><code>sptd-last-active</code></td><td>Remembers when you last used SPTD, so you're signed out after 30 minutes without use.</td><td>Local storage</td><td>Until you log out</td></tr>
     <tr><td><code>sptd-latest-seen</code></td><td>Remembers the latest spot you've been shown, so the "Latest spot" pop-up only appears for new ones.</td><td>Local storage</td><td>Until you clear it</td></tr>
     <tr><td><code>sptd-seen</code></td><td>Remembers you've seen the welcome screen, so it doesn't open every visit.</td><td>Local storage</td><td>Until you clear it</td></tr>
+    <tr><td><code>sptd-analytics</code></td><td>Remembers whether you said yes or no to analytics cookies, so we don't ask every visit.</td><td>Local storage</td><td>Until you clear it</td></tr>
   </table></div>
 
   <h2 id="others">Other services</h2>
   <p>The site loads fonts from Google Fonts, icons and code from jsDelivr and unpkg, and car pictures from carbonography.co.uk. If you tap "Use my location", the area name is looked up from OpenStreetMap. None of these set cookies through SPTD, but they do receive your IP address and browser details when your browser loads from them. See our <a href="privacy.html">privacy policy</a> for more.</p>
 
+  <h2 id="analytics">Analytics cookies (only if you agree)</h2>
+  <p>We use Google Analytics to count visits and see which parts of SPTD people use, so we can make it better. It only loads if you tap <b>Accept</b> on the cookie banner. If you tap <b>No thanks</b>, or ignore the banner, nothing is sent to Google and none of these cookies are set.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Lasts</th></tr>
+    <tr><td><code>_ga</code></td><td>Tells visits apart, so we can count how many people use SPTD. Set by Google Analytics.</td><td>Cookie</td><td>2 years</td></tr>
+    <tr><td><code>_ga_ERRJY16GZQ</code></td><td>Keeps track of your current visit. Set by Google Analytics.</td><td>Cookie</td><td>2 years</td></tr>
+  </table></div>
+  <p>You can change your mind at any time: <a href="#analytics" onclick="window.sptdAnalytics && sptdAnalytics.ask(); return false;">change your analytics choice</a>. If you switch them off, we delete these cookies.</p>
+
   <h2 id="later">If we add other cookies</h2>
-  <p>If we ever add cookies that aren't strictly necessary, such as analytics, we'll update this page and ask for your permission first. Nothing like that is set until you agree.</p>
+  <p>If we ever add other cookies that aren't strictly necessary, we'll update this page and ask for your permission first. Nothing like that is set until you agree.</p>
 
   <h2 id="manage">Managing cookies</h2>
   <p>Logging out removes the sign-in cookie. You can also clear or block cookies and site data in your browser settings; if you do, you'll need to sign in again.</p>

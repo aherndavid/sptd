@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.24.1)
+Last updated: 21 Dec 2026 (v1.24.2)
 
 ## David to do
 
@@ -17,6 +17,7 @@ Last updated: 21 Dec 2026 (v1.24.1)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.24.2" "Spotting" "Rules now say to blur every plate when a photo shows more than one car"`
   - `npm run log -- "1.24.1" "Spotting" "Blur boxes can be tilted to fit number plates at an angle"`
   - `npm run log -- "1.24.0" "Spotting" "Number plate lookup now uses the free DVLA service: type a plate and it finds the make, colour and year, then you pick the model"`
   - `npm run log -- "1.23.0" "Site" "New Events page: car meets, shows and cruises. Anyone signed in can add one free, and it goes live once David approves it"`
@@ -53,6 +54,7 @@ Last updated: 21 Dec 2026 (v1.24.1)
 
 ## Done
 
+- **v1.24.2** (21 Dec 2026): rules page says to blur every plate when there is more than one car in the photo
 - **v1.24.1** (21 Dec 2026): blur boxes can be tilted to fit a plate at an angle: drag the round button on the box's top left corner. Works when spotting and in Review. Blur right at the edge of a photo is now as strong as everywhere else
 - **v1.24.0** (21 Dec 2026): number plate lookup switched to the free DVLA Vehicle Enquiry Service (key arrived 21 Dec). Gives make, colour and year; the app lists that make's cars so the spotter picks the model, or fills in the make if it's not in the list. UK Vehicle Data still works as a fallback if its key is ever added
 - **v1.23.0** (21 Dec 2026): Events page (`#events`): upcoming meets, shows, cruises and track days grouped by month, with map and Add to calendar links. "Got an event coming up? Add it free" form for signed-in spotters (at most 5 waiting each). Events wait in Review for approval; admins can take a live one down. Links in the desktop menu, a calendar button in the phone header, the footer and the Me page

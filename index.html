@@ -377,7 +377,7 @@
 
                 <div class="bg-slate-800 lg:bg-slate-800/75 rounded-2xl border-2 border-slate-600 p-5 lg:p-8">
                     <h3 class="font-display uppercase text-2xl lg:text-4xl tracking-wide">Choose my wallpaper</h3>
-                    <p class="text-sm lg:text-lg text-slate-300 mt-1 mb-4 lg:mt-2 lg:mb-6">Use the arrows to pick a car for behind the app<span class="lg:hidden">, close up on its front corner</span>, or use your own photo and frame it yourself. It's saved on this <span class="lg:hidden">phone</span><span class="hidden lg:inline">computer</span>.</p>
+                    <p class="text-sm lg:text-lg text-slate-300 mt-1 mb-4 lg:mt-2 lg:mb-6">Use the arrows to look through the cars, then select the one you want behind the app. Or use your own photo and frame it yourself. It's saved on this <span class="lg:hidden">phone</span><span class="hidden lg:inline">computer</span>.</p>
                     <div id="wall-pick" class="relative aspect-[4/3] lg:aspect-[16/9] rounded-2xl border-2 border-slate-600 bg-slate-900 overflow-hidden touch-pan-y select-none" role="group" aria-label="Choose a wallpaper">
                         <img id="wall-pic" alt="" draggable="false" class="hidden w-full h-full object-cover">
                         <div id="wall-none" class="hidden absolute inset-0 flex-col items-center justify-center text-slate-400 text-lg font-bold"><i class="ph ph-prohibit text-5xl mb-2"></i>No wallpaper</div>
@@ -387,7 +387,10 @@
                             <span id="wall-name" class="font-display uppercase text-xl lg:text-3xl leading-tight"></span><span id="wall-count" class="text-sm lg:text-base text-slate-300 font-bold tabular-nums shrink-0"></span>
                         </div>
                     </div>
-                    <button type="button" id="wall-own" class="mt-4 w-full flex items-center justify-center gap-2 bg-neon-blue/15 lg:bg-[#3C2719] border-2 border-dashed border-neon-blue text-neon-blue rounded-xl py-3 font-display uppercase text-xl"><i class="ph-fill ph-image"></i><span id="wall-own-text">Use your own photo</span></button>
+                    <div class="mt-4 flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
+                    <button type="button" id="wall-use" class="w-full flex items-center justify-center gap-2 bg-neon-blue text-black border-2 border-neon-blue rounded-xl py-3 font-display uppercase text-xl active:scale-95 transition-transform disabled:bg-slate-900 disabled:text-neon-green disabled:border-slate-600 disabled:active:scale-100"><i class="ph-fill ph-check-circle"></i><span id="wall-use-text">Select this one</span></button>
+                    <button type="button" id="wall-own" class="w-full flex items-center justify-center gap-2 bg-neon-blue/15 lg:bg-[#3C2719] border-2 border-dashed border-neon-blue text-neon-blue rounded-xl py-3 font-display uppercase text-xl"><i class="ph-fill ph-image"></i><span id="wall-own-text">Use your own photo</span></button>
+                    </div>
                     <input id="in-wall" type="file" accept="image/*" class="sr-only">
                 </div>
 
@@ -684,7 +687,7 @@
         }
 
         const SITE = {
-            version: '1.31.3',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.32.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1710,6 +1713,10 @@
             'mercedes-amg-gt-s': { name: 'Mercedes-AMG GT S', at: [0.08, 0.59, 0.57] },
             'ford-sierra-rs500': { name: 'Ford Sierra RS500 Cosworth', at: [0.05, 0.53, 0.56] },
             'mercedes-190e-evo-ii-dtm': { name: 'Mercedes-Benz 190E Evolution II DTM', at: [0.09, 0.57, 0.57] },
+            'ferrari-f40': { name: 'Ferrari F40', at: [0.08, 0.62, 0.6] },
+            'porsche-911-carrera-rs': { name: 'Porsche 911 Carrera RS', at: [0.07, 0.54, 0.54] },
+            'corvette-c8-zr1': { name: 'Chevrolet Corvette C8 ZR1', at: [0.09, 0.6, 0.58] },
+            'abarth-695-tributo-ferrari': { name: 'Abarth 695 Tributo Ferrari', at: [0.1, 0.58, 0.55] },
         };
         // The pick and your own photo are kept apart, so flicking through the cars doesn't lose your photo
         const OWN_KEY = 'sptd.wallpaper.own';
@@ -1730,6 +1737,7 @@
                 if (w?.data) localStorage.setItem(OWN_KEY, w.data);
                 w ? localStorage.setItem(WALL_KEY, JSON.stringify({ type: w.type, slug: w.slug })) : localStorage.removeItem(WALL_KEY);
             } catch (e) { toast('Couldn\'t save that wallpaper on this device', true); }
+            wallAt = null;
             applyWall(); renderWallPicker();
         }
         function applyWall() {
@@ -1767,11 +1775,12 @@
             Object.assign(img.style, { width: iw * s + 'px', height: ih * s + 'px', left: x + 'px', top: y + 'px' });
         }
         window.addEventListener('resize', placeWall);
-        // The picker: one wallpaper at a time. The arrows (or a swipe) move along and put it behind the app straight away
+        // The picker: one wallpaper at a time. The arrows (or a swipe) only look through them; Select puts one behind the app
+        let wallAt = null;                                        // the one being looked at; null = the one in use
         const wallChoices = () => [null, ...Object.keys(WALL_PICKS).map((slug) => ({ type: 'car', slug })), ...(ownWall() ? [{ type: 'own' }] : [])];
         const wallIndex = (all) => { const w = getWall(); return Math.max(0, all.findIndex((c) => c && w && c.type === w.type && c.slug === w.slug)); };
         function renderWallPicker() {
-            const all = wallChoices(), i = wallIndex(all), c = all[i], pic = $('wall-pic');
+            const all = wallChoices(), now = wallIndex(all), i = wallAt ?? now, c = all[i], pic = $('wall-pic');
             const car = c?.type === 'car' && WALL_PICKS[c.slug];
             pic.classList.toggle('hidden', !c);
             $('wall-none').classList.toggle('hidden', !!c); $('wall-none').classList.toggle('flex', !c);
@@ -1780,9 +1789,12 @@
             pic.style.filter = c ? 'grayscale(1) brightness(.6) sepia(1) saturate(4) hue-rotate(-12deg)' : '';
             $('wall-name').textContent = car ? car.name : c ? 'Your photo' : '';
             $('wall-count').textContent = (i + 1) + ' of ' + all.length;
+            $('wall-use').disabled = i === now;
+            $('wall-use-text').textContent = i === now ? 'Selected' : 'Select this one';
             $('wall-own-text').textContent = ownWall() ? 'Change your photo' : 'Use your own photo';
         }
-        function stepWall(d) { const all = wallChoices(); setWall(all[(wallIndex(all) + d + all.length) % all.length]); }
+        function stepWall(d) { const all = wallChoices(); wallAt = ((wallAt ?? wallIndex(all)) + d + all.length) % all.length; renderWallPicker(); }
+        $('wall-use').addEventListener('click', () => { const all = wallChoices(); setWall(all[wallAt ?? wallIndex(all)]); });
         $('wall-prev').addEventListener('click', () => stepWall(-1));
         $('wall-next').addEventListener('click', () => stepWall(1));
         $('wall-own').addEventListener('click', () => $('in-wall').click());

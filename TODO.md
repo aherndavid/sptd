@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.31.0)
+Last updated: 21 Dec 2026 (v1.31.1)
 
 ## David to do
 
@@ -20,6 +20,7 @@ Last updated: 21 Dec 2026 (v1.31.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.31.1" "Site" "Bugatti Chiron taken out of the wallpapers"`
   - `npm run log -- "1.31.0" "Site" "New font across the site, slanted to match the SPTD logo. Wallpapers now have left and right arrows"`
   - `npm run log -- "1.30.0" "Site" "Ten new high-resolution car wallpapers replace the old six"`
   - `npm run log -- "1.29.0" "Site" "The Me page uses the full width on desktop: profile and menu on the left, your spots and wallpaper on the right. Wallpapers are sharper too"`
@@ -60,10 +61,10 @@ Last updated: 21 Dec 2026 (v1.31.0)
 - Blur plates in profile photos too (only spot photos go through the automatic blur)
 - Cars that people type in themselves have no collection image or fact sheet, so maybe add them to the collection once approved
 - Bold icons (`ph-bold`, e.g. on the Share button) don't show because only the regular and fill icon styles are loaded
-- Bigger Bugatti Chiron Venuum wallpaper: the current one is only 1,600 px wide, the other nine are 2,880
 
 ## Done
 
+- **v1.31.1** (21 Dec 2026): Bugatti Chiron taken out of the wallpapers, leaving nine
 - **v1.31.0** (21 Dec 2026): new font, Kanit, on every page. Headings, menus and buttons are slanted to match the logo. David is trying it out (other options: Barlow Condensed, Exo 2, Saira). The wallpaper picker shows one at a time with left and right arrows, and keeps your own photo when you try the cars. On desktop, the Me page panels let a little of the wallpaper through; the number boxes and buttons stay solid
 - **v1.30.0** (21 Dec 2026): ten new ready-made wallpapers from David replace the old six, in high resolution (`Assets/wallpapers/`)
 - **v1.29.0** (21 Dec 2026): the Me page has a proper desktop layout: profile, points and menu on the left, spots and wallpaper on the right. Wallpapers are sharper: your own photo is saved at the screen's full size (was 900 px wide), and the ready-made cars show the whole photo on desktop instead of a stretched close-up. Mobile layout is unchanged

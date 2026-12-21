@@ -240,8 +240,8 @@
                     <button id="btn-locate" type="button" class="w-full flex items-center justify-center gap-2 bg-slate-700 text-white font-bold rounded-xl py-3 mb-2 active:scale-95 transition-transform">
                         <i class="ph-fill ph-map-pin text-neon-blue"></i> <span id="btn-locate-label">Use my location</span>
                     </button>
-                    <input id="spot-area" type="text" maxlength="80" placeholder="Or type the area, e.g. Mayfair, London" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
-                    <p class="text-sm text-slate-300 mt-3">Only the area within about a mile is ever shown. Never a street or a house.</p>
+                    <input id="spot-area" type="text" maxlength="80" readonly aria-label="Area" placeholder="Your area shows here" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
+                    <p class="text-sm text-slate-300 mt-3">Tap the button while you're with the car. Your phone rounds it to an area about a mile across, so we never get your exact spot, a street or a house.</p>
                 </div>
 
                 <!-- 4. Caption + rules -->
@@ -432,7 +432,7 @@
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
                     <h2 class="font-bold text-white">How we keep it private</h2>
                     <p>Number plates are blurred. Anyone standing near the car is blurred before it goes live. Location is only ever shown as an area of about a square mile, like "Mayfair, London". Hidden location data in your photos is stripped on your phone before upload.</p>
-                    <p>Is your car on here and you'd like it taken down? Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> with the link and we'll remove it.</p>
+                    <p>Is your car on here and you'd like it taken down? Tap <b>Report this spot</b> under it, or email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> with the link, and we'll remove it.</p>
                 </div>
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
                     <h2 class="font-bold text-white">Points</h2>
@@ -671,7 +671,7 @@
         }
 
         const SITE = {
-            version: '1.24.4',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.26.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1166,6 +1166,9 @@
             $('hdr-points').classList.add('flex');
             $('header-points').textContent = (profile?.points || 0).toLocaleString('en-GB');
             $('hdr-review').classList.toggle('hidden', !isAdmin);
+            // Spotters can only use their phone's location. Admins can also type the area (for older photos).
+            $('spot-area').readOnly = !isAdmin;
+            $('spot-area').placeholder = isAdmin ? 'Or type the area, e.g. Mayfair, London' : 'Your area shows here';
             $('hdr-review').classList.add('flex');
             $('hdr-admin').classList.toggle('hidden', !isAdmin);
             $('hdr-admin').classList.add('flex');
@@ -1403,6 +1406,7 @@
                         <a href="#car/${encodeURIComponent(s.car_key)}" class="bg-slate-800 rounded-xl py-3 text-center font-bold">All spots of this car</a>
                         <button type="button" class="share-btn bg-neon-blue text-slate-900 rounded-xl py-3 font-bold" data-url="${SITE.url}#s/${s.id}" data-title="${esc(title)}"><i class="ph-bold ph-share-network"></i> Share</button>
                     </div>
+                    <a href="mailto:support@sptd.uk?subject=${encodeURIComponent('Report a spot: ' + title)}&body=${encodeURIComponent(`${SITE.url}#s/${s.id}\n\nWhat's wrong with it? `)}" class="text-center text-base text-slate-300 underline py-2">Report this spot</a>
                 </div>`;
             markLiked([s.id]);
         }
@@ -2135,7 +2139,11 @@
             if (error) {
                 try { info = await error.context.json(); } catch (_) { info = { error: 'Plate lookup didn\'t work. Search the list instead.' }; }
             }
-            if (!info || info.error) { msg.textContent = info?.error || 'No car found for that plate.'; return; }
+            if (!info || info.error) {   // don't leave them stuck: open the make and model boxes too
+                msg.textContent = `${(info?.error || 'No car found for that plate').replace(/ ?Search the list instead\.?$/, '').replace(/[.]?$/, '.')} Search the list, or type the make and model below.`;
+                show($('car-custom'), 'grid');
+                return;
+            }
             $('plate-in').value = '';   // don't keep the plate on screen
             const model = info.range || info.model || '';
             const label = [info.colour ? info.colour.toLowerCase() : '', titleCase(info.make), titleCase(model)].filter(Boolean).join(' ');
@@ -2169,27 +2177,29 @@
             return { lat: +((Math.floor(lat / dLat) + 0.5) * dLat).toFixed(4), lng: +((Math.floor(lng / dLng) + 0.5) * dLng).toFixed(4) };
         }
         $('btn-locate').addEventListener('click', () => {
-            if (!navigator.geolocation) { toast('Location isn\'t available. Type the area instead.', true); return; }
+            if (!navigator.geolocation) { toast('This device can\'t share its location.', true); return; }
             $('btn-locate-label').textContent = 'Finding you...';
             navigator.geolocation.getCurrentPosition(async (pos) => {
                 const c = snapToMile(pos.coords.latitude, pos.coords.longitude);
-                spotCell = c;
                 let area = '';
                 try {
                     const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat=${c.lat}&lon=${c.lng}`, { headers: { 'Accept-Language': 'en-GB' } });
                     const a = (await r.json()).address || {};
-                    const local = a.suburb || a.neighbourhood || a.quarter || a.city_district || a.village || a.town || '';
-                    const city = a.city || a.town || a.county || '';
+                    const local = a.suburb || a.neighbourhood || a.quarter || a.city_district || a.village || a.town || a.hamlet || '';
+                    const city = a.city || a.town || a.county || a.state_district || '';
                     area = [local, city !== local ? city : ''].filter(Boolean).join(', ');
                 } catch (e) {}
+                spotCell = area ? c : null;
                 $('spot-area').value = area;
-                $('btn-locate-label').textContent = area ? 'Got it. Edit if you like' : 'Use my location';
-                if (!area) { toast('Found you, but not the area name. Type it in.', true); $('spot-area').focus(); }
-            }, () => {
+                $('btn-locate-label').textContent = area ? 'Got it. Tap to update' : 'Use my location';
+                if (!area) toast('Couldn\'t get the area name. Check your signal and tap again.', true);
+            }, (err) => {
                 $('btn-locate-label').textContent = 'Use my location';
-                toast('Location blocked. Type the area instead.', true);
+                toast(err.code === 1 ? 'Location is blocked. Allow it for SPTD in your browser settings, then tap again.' : 'Couldn\'t find you. Try again.', true);
             }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
         });
+
+        $('spot-area').addEventListener('input', () => { spotCell = null; });   // an admin typed over it: the old square no longer applies
 
         // ---------- Spot a car: send ----------
         function spotFormError(msg) { const e = $('spot-error'); e.textContent = msg; show(e); e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -2200,7 +2210,7 @@
             const area = $('spot-area').value.trim();
             if (!make || !model) return spotFormError('Pick the car, or type its make and model.');
             if (!shots.length) return spotFormError('Add at least one photo.');
-            if (area.length < 2) return spotFormError('Add roughly where you saw it.');
+            if (area.length < 2 || (!isAdmin && !spotCell)) return spotFormError('Tap "Use my location" so we know roughly where you are.');
             if (!$('chk-blur').checked || !$('chk-rules').checked) return spotFormError('Tick both boxes to confirm the rules.');
             if (!profile?.username) { toast('Pick a spotter name first'); location.hash = '#profile'; return; }
 
@@ -2324,7 +2334,7 @@
                 // Rarity SQL not run yet: approve the old way (flat 10 points)
                 if (error && /rarity/i.test(error.message || '')) ({ error } = await sb.from('sptd_spots').update({ status: 'approved' }).eq('id', id));
                 if (error) return toast('Couldn\'t approve', true);
-                toast('Approved and live'); card.remove(); refreshReviewCount(); return;
+                toast('Approved'); card.remove(); refreshReviewCount(); return;
             }
             if (e.target.closest('.rv-decline')) {
                 const reason = prompt('Why? (the spotter sees this)', 'Breaks the spotting rules');

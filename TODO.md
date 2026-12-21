@@ -3,10 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.24.4)
+Last updated: 21 Dec 2026 (v1.26.0)
 
 ## David to do
 
+- [ ] **Switch on the 3-hour delay on posts**: Supabase SQL editor, paste and run `supabase/migrations/20261221e_sptd_post_delay.sql`
 - [ ] **Switch on the Events page** (v1.23.0): Supabase SQL editor, paste and run `supabase/migrations/20261221b_sptd_events.sql`. Until then the Events page says "Events are coming soon" and nobody can add one. After that, new events show at the top of Review (the pink tick in the header counts them too)
 - [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
 - [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
@@ -17,6 +18,7 @@ Last updated: 21 Dec 2026 (v1.24.4)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.26.0" "Spotting" "Location comes only from the phone, rounded to a square mile; type the car in if the plate is not found; report link on every spot"`
   - `npm run log -- "1.24.4" "Spotting" "Find the car by its plate first, then add and blur the photos"`
   - `npm run log -- "1.24.2" "Spotting" "Rules now say to blur every plate when a photo shows more than one car"`
   - `npm run log -- "1.24.1" "Spotting" "Blur boxes can be tilted to fit number plates at an angle"`
@@ -55,6 +57,7 @@ Last updated: 21 Dec 2026 (v1.24.4)
 
 ## Done
 
+- **v1.26.0** (21 Dec 2026): the area comes only from the spotter's device, rounded to about a square mile (admins can still type it, for older photos). If a plate isn't found, the make and model boxes open. "Report this spot" under every spot emails support@sptd.uk. (1.25.0 is the automatic blur, on its own branch)
 - **v1.24.4** (21 Dec 2026): Spot a car asks for the car first (number plate or search), then the photos, so you can type the plate before you blur it. (1.24.3 is the blur bonus, on its own branch)
 - **v1.24.2** (21 Dec 2026): rules page says to blur every plate when there is more than one car in the photo
 - **v1.24.1** (21 Dec 2026): blur boxes can be tilted to fit a plate at an angle: drag the round button on the box's top left corner. Works when spotting and in Review. Blur right at the edge of a photo is now as strong as everywhere else

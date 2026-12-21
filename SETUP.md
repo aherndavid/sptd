@@ -17,7 +17,7 @@
 ## Privacy built in
 
 - **Plates**: after picking a photo, the blur editor opens. Drag a box over the plate or a face, or tap for a plate-sized box. Drag the top left corner button to tilt the box for a plate at an angle. You can blur more in Review (tap a photo, **Blur more**) and it overwrites the stored photo.
-- **Location**: "Use my location" snaps the phone's position to the middle of a ~1 mile square *on the phone*, then looks up the area name ("Mayfair, London"). The exact position is never sent or stored. People can also just type the area.
+- **Location**: "Use my location" snaps the phone's position to the middle of a ~1 mile square *on the phone*, then looks up the area name ("Mayfair, London"). The exact position is never sent or stored. Spotters can't type the area; only admins can (for older photos).
 - **Photo data**: every photo is redrawn on the phone before upload, which strips hidden EXIF data, including GPS.
 - **Storage**: photos are private. Anyone can see photos of approved spots; pending ones only the spotter and admins.
 
@@ -66,7 +66,7 @@ Supabase → Authentication → **URL Configuration** → Redirect URLs → add 
 
 ## Approving
 
-- **Approve**: live straight away, points awarded.
+- **Approve**: points awarded, and it's live straight away, or 3 hours after it was sent once `20261221e_sptd_post_delay.sql` has been run (change the time in `sptd_post_delay()`). Admins and the spotter see it without the wait.
 - **Turn down**: asks for a reason, which the spotter sees under **Me**.
 - **Blur more**: tap any photo first (people standing near the car, a plate they missed).
 - **Not in the list yet** (e.g. a T.50): approve it as it is, and its page lives at `/#car/x-gordon-murray-t-50`. Once you add the car to the Collection and refresh the list (below), type it in that spot's **Link to a Collection car** box, or run:

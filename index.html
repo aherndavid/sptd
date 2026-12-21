@@ -294,33 +294,33 @@
             </section>
 
             <!-- EVENTS (#events): car meets, shows, cruises, track days. Anyone signed in can add one free; admins check it first -->
-            <section id="view-events" class="view hidden flex-col gap-5 p-4 lg:w-full lg:max-w-4xl lg:mx-auto lg:px-10 lg:pt-10">
+            <section id="view-events" class="view hidden flex-col gap-5 p-4 lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-10 lg:gap-6">
                 <div>
-                    <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Events</h1>
-                    <p class="text-base text-slate-300 mt-2">Car meets, shows and cruises coming up. Go along, spot some cars, post them.</p>
+                    <h1 class="font-display uppercase text-5xl lg:text-7xl leading-none tracking-wide">Events</h1>
+                    <p class="text-base lg:text-2xl text-slate-300 mt-2 lg:mt-4">Car meets, shows and cruises coming up. Go along, spot some cars, post them.</p>
                 </div>
-                <div class="bg-gradient-to-tr from-neon-blue/20 to-neon-green/10 rounded-2xl border-2 border-neon-blue/60 p-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div class="bg-gradient-to-tr from-neon-blue/20 to-neon-green/10 rounded-2xl border-2 border-neon-blue/60 p-5 lg:p-8 flex flex-col gap-3 lg:gap-8 lg:flex-row lg:items-center lg:justify-between">
                     <div>
-                        <h2 class="font-display uppercase text-3xl leading-none tracking-wide">Got an event coming up?</h2>
-                        <p class="text-sm text-slate-300 mt-1">Advertise it here for free. We check it, then it goes live.</p>
+                        <h2 class="font-display uppercase text-3xl lg:text-5xl leading-none tracking-wide">Got an event coming up?</h2>
+                        <p class="text-sm lg:text-xl text-slate-300 mt-1 lg:mt-3">Advertise it here for free. We check it, then it goes live.</p>
                     </div>
-                    <button type="button" id="btn-event-add" class="shrink-0 bg-neon-blue text-black font-display uppercase text-xl tracking-wide rounded-xl px-6 py-3 active:scale-95 transition-transform"><i class="ph-fill ph-plus-circle"></i> Add your event</button>
+                    <button type="button" id="btn-event-add" class="shrink-0 bg-neon-blue text-black font-display uppercase text-xl lg:text-3xl tracking-wide rounded-xl px-6 py-3 lg:px-8 lg:py-4 active:scale-95 transition-transform"><i class="ph-fill ph-plus-circle"></i> Add your event</button>
                 </div>
-                <form id="event-form" class="hidden flex-col gap-4 bg-slate-800 rounded-2xl p-5 border-2 border-slate-600" novalidate>
-                    <h2 class="font-display uppercase text-3xl leading-none tracking-wide">Add your event</h2>
-                    <div><label for="ev-title" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Event name</label><input id="ev-title" maxlength="80" required placeholder="e.g. Sunday Supercar Breakfast" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
-                    <div><label for="ev-kind" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Type</label>
-                        <select id="ev-kind" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"><option value="meet">Car meet</option><option value="show">Car show</option><option value="cruise">Cruise or drive out</option><option value="track">Track day</option><option value="other">Something else</option></select></div>
+                <form id="event-form" class="hidden flex-col gap-4 bg-slate-800 rounded-2xl p-5 lg:p-8 border-2 border-slate-600" novalidate>
+                    <h2 class="font-display uppercase text-3xl lg:text-5xl leading-none tracking-wide">Add your event</h2>
+                    <div><label for="ev-title" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Event name</label><input id="ev-title" maxlength="80" required placeholder="e.g. Sunday Supercar Breakfast" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"></div>
+                    <div><label for="ev-kind" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Type</label>
+                        <select id="ev-kind" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"><option value="meet">Car meet</option><option value="show">Car show</option><option value="cruise">Cruise or drive out</option><option value="track">Track day</option><option value="other">Something else</option></select></div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label for="ev-date" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Date</label><input id="ev-date" type="date" required class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
-                        <div><label for="ev-time" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Starts <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-time" type="time" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
+                        <div><label for="ev-date" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Date</label><input id="ev-date" type="date" required class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"></div>
+                        <div><label for="ev-time" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Starts <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-time" type="time" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"></div>
                     </div>
-                    <div><label for="ev-end" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Last day, if it runs more than one day <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-end" type="date" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
-                    <div><label for="ev-venue" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Where</label><input id="ev-venue" maxlength="120" required placeholder="Venue or car park" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
-                    <div><label for="ev-town" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Town or city</label><input id="ev-town" maxlength="60" required placeholder="e.g. Maidenhead" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
-                    <div><label for="ev-details" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Details <span class="normal-case font-normal text-slate-400">(optional)</span></label><textarea id="ev-details" rows="3" maxlength="1000" placeholder="Entry price, who it's for, anything people should know" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></textarea></div>
-                    <div><label for="ev-link" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Link for more info <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-link" type="url" maxlength="300" placeholder="https://" autocapitalize="none" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
-                    <p id="ev-error" class="hidden text-sm text-red-400" role="alert"></p>
+                    <div><label for="ev-end" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Last day, if it runs more than one day <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-end" type="date" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"></div>
+                    <div><label for="ev-venue" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Where</label><input id="ev-venue" maxlength="120" required placeholder="Venue or car park" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"></div>
+                    <div><label for="ev-town" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Town or city</label><input id="ev-town" maxlength="60" required placeholder="e.g. Maidenhead" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"></div>
+                    <div><label for="ev-details" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Details <span class="normal-case font-normal text-slate-400">(optional)</span></label><textarea id="ev-details" rows="3" maxlength="1000" placeholder="Entry price, who it's for, anything people should know" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"></textarea></div>
+                    <div><label for="ev-link" class="block text-sm lg:text-lg font-bold uppercase tracking-wider text-slate-300 mb-1">Link for more info <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-link" type="url" maxlength="300" placeholder="https://" autocapitalize="none" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg lg:text-xl focus:outline-none focus:border-neon-blue"></div>
+                    <p id="ev-error" class="hidden text-sm lg:text-lg text-red-400" role="alert"></p>
                     <div class="grid grid-cols-2 gap-3">
                         <button type="button" id="ev-cancel" class="font-display uppercase text-xl bg-slate-700 rounded-xl py-3">Cancel</button>
                         <button type="submit" id="ev-submit" class="font-display uppercase text-xl bg-neon-blue text-black rounded-xl py-3 disabled:opacity-60">Send it in</button>
@@ -401,12 +401,13 @@
             </section>
 
             <!-- RULES -->
-            <section id="view-rules" class="view hidden flex-col gap-4 p-5 lg:w-full lg:max-w-2xl lg:mx-auto lg:pt-10">
-                <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Spotting rules</h1>
-                <p class="text-slate-300">SPTD is for celebrating great cars, not watching people. Every spot is checked before it goes live, and anything that breaks these rules is turned down.</p>
-                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
-                    <h2 class="font-bold text-neon-green mb-2"><i class="ph-fill ph-check-circle"></i> Do</h2>
-                    <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1">
+            <section id="view-rules" class="view hidden flex-col gap-4 p-5 lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-10 lg:gap-6">
+                <h1 class="font-display uppercase text-5xl lg:text-7xl leading-none tracking-wide">Spotting rules</h1>
+                <p class="text-slate-300 lg:text-2xl lg:leading-relaxed">SPTD is for celebrating great cars, not watching people. Every spot is checked before it goes live, and anything that breaks these rules is turned down.</p>
+                <div class="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-6">
+                <div class="bg-slate-800 rounded-2xl p-4 lg:p-8 border border-slate-700/60">
+                    <h2 class="font-bold text-neon-green mb-2 lg:text-3xl lg:mb-4"><i class="ph-fill ph-check-circle"></i> Do</h2>
+                    <ul class="list-disc pl-5 text-sm lg:text-xl lg:leading-relaxed text-slate-300 space-y-1 lg:space-y-3">
                         <li>Photograph cars on public roads, in public car parks, at shows and meets.</li>
                         <li>Leave the number plate to us. Plates and faces are blurred automatically when you send, and we check every photo too.</li>
                         <li>If you can see a plate or face we might miss, like one that's half hidden or on another car, tap the photo and blur it yourself before you send.</li>
@@ -414,9 +415,9 @@
                         <li>Keep it respectful. If an owner asks you not to take a photo, don't.</li>
                     </ul>
                 </div>
-                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60">
-                    <h2 class="font-bold text-red-400 mb-2"><i class="ph-fill ph-x-circle"></i> Don't</h2>
-                    <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1">
+                <div class="bg-slate-800 rounded-2xl p-4 lg:p-8 border border-slate-700/60">
+                    <h2 class="font-bold text-red-400 mb-2 lg:text-3xl lg:mb-4"><i class="ph-fill ph-x-circle"></i> Don't</h2>
+                    <ul class="list-disc pl-5 text-sm lg:text-xl lg:leading-relaxed text-slate-300 space-y-1 lg:space-y-3">
                         <li>No cars on driveways, in front gardens, or outside someone's home.</li>
                         <li>No photos of people in the car.</li>
                         <li>No children, ever.</li>
@@ -425,60 +426,61 @@
                         <li>Don't post the same car again unless it's somewhere else, on another day.</li>
                     </ul>
                 </div>
-                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
-                    <h2 class="font-bold text-white">How we keep it private</h2>
+                <div class="bg-slate-800 rounded-2xl p-4 lg:p-8 border border-slate-700/60 text-sm lg:text-xl lg:leading-relaxed text-slate-300 space-y-2 lg:space-y-4">
+                    <h2 class="font-bold text-white lg:text-3xl">How we keep it private</h2>
                     <p>Number plates are blurred. Anyone standing near the car is blurred before it goes live. Location is only ever shown as an area of about a square mile, like "Mayfair, London". Hidden location data in your photos is stripped on your phone before upload.</p>
                     <p>Is your car on here and you'd like it taken down? Tap <b>Report this spot</b> under it, or email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> with the link, and we'll remove it.</p>
                 </div>
-                <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
-                    <h2 class="font-bold text-white">Points</h2>
+                <div class="bg-slate-800 rounded-2xl p-4 lg:p-8 border border-slate-700/60 text-sm lg:text-xl lg:leading-relaxed text-slate-300 space-y-2 lg:space-y-4">
+                    <h2 class="font-bold text-white lg:text-3xl">Points</h2>
                     <p>The rarer the car, the more points: 10 for an everyday car, 25 for a special one (Porsche, Lotus, Bentley...), 50 for a rare one (Ferrari, Lamborghini, McLaren...) and 100 for a hypercar (Bugatti, Koenigsegg, LaFerrari...). 50 extra if you're the first to spot that car on SPTD, or 10 extra if you're the first to spot it in that area. You also get 1 point every time another spotter likes one of your spots.</p>
                 </div>
-                <div id="faq" class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 flex flex-col gap-3 scroll-mt-4">
-                    <h2 class="font-display uppercase text-3xl tracking-wide">FAQs</h2>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do I sign in?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Type your email and we'll send you a code. Enter it and you're in. There's no password to remember.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Do I have to blur the number plate?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">No, it's done for you. Number plates can identify the owner, so plates and faces are blurred automatically when you send a photo, and only the blurred copy is saved. We check every photo again before it goes live. To blur something else, tap the photo before you send it.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Why is my spot waiting?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Every spot is checked by us before it goes live, to make sure it follows the rules. You can see where each one is under <b>Me</b>: Waiting, Live or Not approved.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Why was my spot turned down?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">The reason is shown on the spot under <b>Me</b>. The usual ones are a plate that isn't blurred, people in the car, a car on a driveway or outside someone's home, or the same car posted again.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do points work?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">The rarer the car, the more you get: <b>10</b> for an everyday car, <b>25</b> special, <b>50</b> rare and <b>100</b> for a hypercar. We set the tier when we check your spot. You get <b>50 extra</b> if you're the first person to spot that car on SPTD, or <b>10 extra</b> if you're the first to spot it in that area. Every like another spotter gives one of your spots is <b>1 more</b> (one like per person per spot, and you can't like your own). Points put you on the <b>Top</b> leaderboard.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How many photos can I add?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Up to 4 photos for each spot.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Is my location shown?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Only roughly. Spots show an area of about a square mile, like "Mayfair, London", never an exact spot. Hidden location data in your photos is removed on your phone before they're sent.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Can I change my spotter name?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Yes. Go to <b>Me</b> and tap <b>Change spotter name</b>.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">My car is on SPTD. Can I have it taken down?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Yes. Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> with the link to the spot and we'll remove it.</p>
-                    </details>
-                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do I delete my account?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> from the email you sign in with. We'll delete your email address, spotter name, points and all your spots.</p>
-                    </details>
-                    <p class="text-base text-slate-300 pt-1">Anything else? Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a></p>
                 </div>
-                <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
+                <div id="faq" class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 lg:p-8 flex flex-col gap-3 scroll-mt-4">
+                    <h2 class="font-display uppercase text-3xl lg:text-5xl tracking-wide">FAQs</h2>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">How do I sign in?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Type your email and we'll send you a code. Enter it and you're in. There's no password to remember.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">Do I have to blur the number plate?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">No, it's done for you. Number plates can identify the owner, so plates and faces are blurred automatically when you send a photo, and only the blurred copy is saved. We check every photo again before it goes live. To blur something else, tap the photo before you send it.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">Why is my spot waiting?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Every spot is checked by us before it goes live, to make sure it follows the rules. You can see where each one is under <b>Me</b>: Waiting, Live or Not approved.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">Why was my spot turned down?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">The reason is shown on the spot under <b>Me</b>. The usual ones are a plate that isn't blurred, people in the car, a car on a driveway or outside someone's home, or the same car posted again.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">How do points work?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">The rarer the car, the more you get: <b>10</b> for an everyday car, <b>25</b> special, <b>50</b> rare and <b>100</b> for a hypercar. We set the tier when we check your spot. You get <b>50 extra</b> if you're the first person to spot that car on SPTD, or <b>10 extra</b> if you're the first to spot it in that area. Every like another spotter gives one of your spots is <b>1 more</b> (one like per person per spot, and you can't like your own). Points put you on the <b>Top</b> leaderboard.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">How many photos can I add?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Up to 4 photos for each spot.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">Is my location shown?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Only roughly. Spots show an area of about a square mile, like "Mayfair, London", never an exact spot. Hidden location data in your photos is removed on your phone before they're sent.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">Can I change my spotter name?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Yes. Go to <b>Me</b> and tap <b>Change spotter name</b>.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">My car is on SPTD. Can I have it taken down?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Yes. Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> with the link to the spot and we'll remove it.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">How do I delete my account?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a> from the email you sign in with. We'll delete your email address, spotter name, points and all your spots.</p>
+                    </details>
+                    <p class="text-base lg:text-xl text-slate-300 pt-1">Anything else? Email <a class="text-neon-blue underline" href="mailto:support@sptd.uk">support@sptd.uk</a></p>
+                </div>
+                <p class="text-center text-xs lg:text-base text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
             </section>
 
             <!-- ADMIN PANEL (admins only) -->
@@ -667,7 +669,7 @@
         }
 
         const SITE = {
-            version: '1.27.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.28.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -784,16 +786,16 @@
                         ${dots}
                         ${m.images.length > 1 ? `<button type="button" class="strip-arrow hidden lg:flex pointer-events-auto absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-black/60 border border-white/15 text-white text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-dir="-1" aria-label="Previous photo"><i class="ph ph-caret-left"></i></button><button type="button" class="strip-arrow hidden lg:flex pointer-events-auto absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-black/60 border border-white/15 text-white text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-dir="1" aria-label="Next photo"><i class="ph ph-caret-right"></i></button>` : ''}
                     </div>
-                    <div class="flex items-end justify-between gap-3 pt-2 border-t border-slate-800">
-                        <div class="min-w-0 pt-2">
+                    <div class="flex items-end justify-between gap-3 pt-2 lg:grid lg:grid-cols-[1fr_auto] lg:gap-x-3 lg:gap-y-1 lg:pt-4 lg:mb-4 border-t border-slate-800">
+                        <div class="min-w-0 pt-2 lg:contents">
                             <h2 class="text-2xl leading-tight tracking-wide">${esc(m.name)}</h2>
-                            <p class="text-sm text-slate-400">${esc(m.blurb)}</p>
+                            <p class="text-sm text-slate-400 lg:col-span-2 lg:row-start-2">${esc(m.blurb)}</p>
                         </div>
-                        <p class="font-display text-2xl text-white shrink-0">${esc(m.price)}</p>
+                        <p class="font-display text-2xl text-white shrink-0 lg:col-start-2 lg:row-start-1">${esc(m.price)}</p>
                     </div>
                     ${m.link
-                        ? `<a href="${esc(m.link)}" target="_blank" rel="noopener" class="mt-3 text-center bg-neon-blue text-black font-display uppercase text-xl tracking-wide rounded-xl py-3 active:scale-95 transition-transform">Buy</a>`
-                        : `<span class="mt-3 text-center border-2 border-slate-700 text-slate-500 font-display uppercase text-xl tracking-wide rounded-xl py-3">Coming soon</span>`}
+                        ? `<a href="${esc(m.link)}" target="_blank" rel="noopener" class="mt-3 lg:mt-auto text-center bg-neon-blue text-black font-display uppercase text-xl tracking-wide rounded-xl py-3 active:scale-95 transition-transform">Buy</a>`
+                        : `<span class="mt-3 lg:mt-auto text-center border-2 border-slate-700 text-slate-500 font-display uppercase text-xl tracking-wide rounded-xl py-3">Coming soon</span>`}
                 </article>`;
             }).join('');
             // Dots follow the swipe
@@ -824,22 +826,22 @@
             const d = evDate(e.event_date);
             const link = safeLink(e.link);
             const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.venue + ', ' + e.town);
-            return `<article class="flex gap-4 bg-slate-800 rounded-2xl border-2 border-slate-600 p-4" data-ev="${e.id}">
-                <div class="shrink-0 w-16 text-center rounded-xl bg-slate-900 border border-slate-700 py-2 self-start">
-                    <div class="text-xs font-bold uppercase text-neon-blue">${d.toLocaleDateString('en-GB', { weekday: 'short' })}</div>
-                    <div class="font-display text-4xl leading-none">${d.getDate()}</div>
-                    <div class="text-xs font-bold uppercase text-slate-400">${d.toLocaleDateString('en-GB', { month: 'short' })}</div>
+            return `<article class="flex gap-4 bg-slate-800 rounded-2xl border-2 border-slate-600 p-4 lg:p-8 lg:gap-8" data-ev="${e.id}">
+                <div class="shrink-0 w-16 lg:w-32 text-center rounded-xl bg-slate-900 border border-slate-700 py-2 lg:py-4 self-start">
+                    <div class="text-xs lg:text-lg font-bold uppercase text-neon-blue">${d.toLocaleDateString('en-GB', { weekday: 'short' })}</div>
+                    <div class="font-display text-4xl lg:text-7xl leading-none">${d.getDate()}</div>
+                    <div class="text-xs lg:text-lg font-bold uppercase text-slate-400">${d.toLocaleDateString('en-GB', { month: 'short' })}</div>
                 </div>
-                <div class="flex-1 min-w-0 flex flex-col gap-1">
-                    <span class="self-start text-[11px] font-bold uppercase tracking-wider bg-neon-green/15 text-neon-green rounded-full px-2 py-0.5">${esc(EVENT_KINDS[e.kind] || 'Event')}</span>
-                    <h3 class="font-display uppercase text-2xl leading-tight tracking-wide">${esc(e.title)}</h3>
-                    <p class="text-sm text-slate-300"><i class="ph-fill ph-clock text-neon-blue"></i> ${esc(evWhen(e))}</p>
-                    <a href="${map}" target="_blank" rel="noopener" class="text-sm text-slate-300 hover:text-white"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(e.venue)}, ${esc(e.town)}</a>
-                    ${e.details ? `<p class="text-sm text-slate-400 whitespace-pre-line mt-1">${esc(e.details)}</p>` : ''}
+                <div class="flex-1 min-w-0 flex flex-col gap-1 lg:gap-3">
+                    <span class="self-start text-[11px] lg:text-base font-bold uppercase tracking-wider bg-neon-green/15 text-neon-green rounded-full px-2 py-0.5 lg:px-4 lg:py-1">${esc(EVENT_KINDS[e.kind] || 'Event')}</span>
+                    <h3 class="font-display uppercase text-2xl lg:text-5xl leading-tight tracking-wide">${esc(e.title)}</h3>
+                    <p class="text-sm lg:text-xl text-slate-300"><i class="ph-fill ph-clock text-neon-blue"></i> ${esc(evWhen(e))}</p>
+                    <a href="${map}" target="_blank" rel="noopener" class="text-sm lg:text-xl text-slate-300 hover:text-white"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(e.venue)}, ${esc(e.town)}</a>
+                    ${e.details ? `<p class="text-sm lg:text-xl lg:leading-relaxed text-slate-400 whitespace-pre-line mt-1">${esc(e.details)}</p>` : ''}
                     <div class="flex flex-wrap gap-2 mt-2">
-                        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener nofollow" class="text-sm font-bold bg-neon-blue text-black rounded-lg px-3 py-2">More info <i class="ph ph-arrow-up-right"></i></a>` : ''}
-                        <button type="button" class="ev-cal text-sm font-bold bg-slate-700 rounded-lg px-3 py-2"><i class="ph ph-calendar-plus"></i> Add to calendar</button>
-                        ${isAdmin ? '<button type="button" class="ev-down text-sm font-bold border border-red-500/60 text-red-400 rounded-lg px-3 py-2">Take down</button>' : ''}
+                        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener nofollow" class="text-sm lg:text-lg font-bold bg-neon-blue text-black rounded-lg px-3 py-2 lg:px-5 lg:py-3">More info <i class="ph ph-arrow-up-right"></i></a>` : ''}
+                        <button type="button" class="ev-cal text-sm lg:text-lg font-bold bg-slate-700 rounded-lg px-3 py-2 lg:px-5 lg:py-3"><i class="ph ph-calendar-plus"></i> Add to calendar</button>
+                        ${isAdmin ? '<button type="button" class="ev-down text-sm lg:text-lg font-bold border border-red-500/60 text-red-400 rounded-lg px-3 py-2 lg:px-5 lg:py-3">Take down</button>' : ''}
                     </div>
                 </div>
             </article>`;
@@ -853,13 +855,13 @@
                 .or(`event_date.gte.${today},end_date.gte.${today}`).order('event_date').order('start_time', { nullsFirst: true }).limit(100);
             eventsCache = data || [];
             let month = '';
-            list.innerHTML = error ? '<p class="text-center text-slate-400 py-12">Events are coming soon.</p>'
+            list.innerHTML = error ? '<p class="text-center text-slate-400 lg:text-2xl py-12">Events are coming soon.</p>'
                 : eventsCache.map((e) => {
                     const m = evDate(e.event_date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-                    const head = m !== month ? `<h2 class="font-display uppercase text-2xl tracking-wide text-slate-400 pt-2">${m}</h2>` : '';
+                    const head = m !== month ? `<h2 class="font-display uppercase text-2xl lg:text-4xl tracking-wide text-slate-400 pt-2">${m}</h2>` : '';
                     month = m;
                     return head + eventCard(e);
-                }).join('') || '<p class="text-center text-slate-400 py-12"><i class="ph ph-calendar-blank text-4xl block mb-2"></i>Nothing on the calendar yet. Know of a meet? Add it above.</p>';
+                }).join('') || '<p class="text-center text-slate-400 lg:text-2xl py-12"><i class="ph ph-calendar-blank text-4xl block mb-2"></i>Nothing on the calendar yet. Know of a meet? Add it above.</p>';
             loadMyEvents();
         }
         // Your own events that are waiting or were turned down
@@ -867,7 +869,7 @@
             const box = $('events-mine');
             if (!user) { box.innerHTML = ''; return; }
             const { data } = await sb.from('sptd_events').select('*').eq('user_id', user.id).neq('status', 'approved').gte('event_date', ukToday()).order('created_at', { ascending: false });
-            box.innerHTML = (data || []).map((e) => `<div class="flex items-center justify-between gap-3 bg-slate-800/60 rounded-xl border border-slate-700 px-4 py-3 text-sm" data-ev="${e.id}">
+            box.innerHTML = (data || []).map((e) => `<div class="flex items-center justify-between gap-3 bg-slate-800/60 rounded-xl border border-slate-700 px-4 py-3 lg:px-6 lg:py-4 text-sm lg:text-xl" data-ev="${e.id}">
                 <span class="min-w-0"><b class="text-white">${esc(e.title)}</b> · ${esc(evWhen(e))}<br>
                 ${e.status === 'pending' ? '<span class="text-yellow-300">Waiting to be checked</span>' : `<span class="text-red-400">Not approved${e.decline_reason ? ': ' + esc(e.decline_reason) : ''}</span>`}</span>
                 ${e.status === 'pending' ? '<button type="button" class="ev-withdraw shrink-0 text-slate-400 underline">Remove</button>' : ''}

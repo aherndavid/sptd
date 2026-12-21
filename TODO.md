@@ -3,15 +3,13 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.27.0)
+Last updated: 21 Dec 2026 (v1.28.0)
 
 ## David to do
 
 - [ ] **Make david@sptd.uk the only admin**: sign in to the site as david@sptd.uk first, then in the Supabase SQL editor paste and run `supabase/migrations/20261221f_sptd_one_admin.sql`. It should list david@sptd.uk only
   - Afterwards: `npm run log -- "1.26.1" "Admin" "david@sptd.uk is the only admin"`
 - [ ] **Switch on the 3-hour delay on posts**: Supabase SQL editor, paste and run `supabase/migrations/20261221e_sptd_post_delay.sql`
-- [ ] **Switch on automatic plate and face blurring** (v1.27.0, waiting on the `auto-blur-live` branch, not live yet). Steps in SETUP.md under "Automatic blurring". Do them in one sitting: Plate Recognizer token, function, SQL, then merge the branch
-  - After it's live: `npm run log -- "1.27.0" "Spotting" "Number plates and faces are blurred automatically when a spot is sent, and only the blurred photo is saved"`
 - [ ] **Switch on the Events page** (v1.23.0): Supabase SQL editor, paste and run `supabase/migrations/20261221b_sptd_events.sql`. Until then the Events page says "Events are coming soon" and nobody can add one. After that, new events show at the top of Review (the pink tick in the header counts them too)
 - [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
 - [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
@@ -22,6 +20,7 @@ Last updated: 21 Dec 2026 (v1.27.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.28.0" "Site" "Rules and Events pages have bigger text and use more of the screen on desktop, and the Shop buttons line up"`
   - `npm run log -- "1.26.0" "Spotting" "Location comes only from the phone, rounded to a square mile; type the car in if the plate is not found; report link on every spot"`
   - `npm run log -- "1.24.4" "Spotting" "Find the car by its plate first, then add and blur the photos"`
   - `npm run log -- "1.24.2" "Spotting" "Rules now say to blur every plate when a photo shows more than one car"`
@@ -61,7 +60,8 @@ Last updated: 21 Dec 2026 (v1.27.0)
 
 ## Done
 
-- **v1.27.0** (21 Dec 2026, built, not live yet): number plates and faces blurred automatically on the server when a spot is sent, using Plate Recognizer. Only the blurred copy is saved, and nothing is sent if the blur fails. Review marks photos where no plate was found
+- **v1.28.0** (21 Dec 2026): on desktop, the Rules and Events pages use bigger text and the same width as the feed, and each Shop description fits on one line so the Coming soon buttons line up. Mobile is unchanged
+- **v1.27.0** (21 Dec 2026, live): number plates and faces blurred automatically on the server when a spot is sent, using Plate Recognizer. Only the blurred copy is saved, and nothing is sent if the blur fails. Review marks photos where no plate was found
 - **v1.26.0** (21 Dec 2026): the area comes only from the spotter's device, rounded to about a square mile (admins can still type it, for older photos). If a plate isn't found, the make and model boxes open. "Report this spot" under every spot emails support@sptd.uk.
 - **v1.24.4** (21 Dec 2026): Spot a car asks for the car first (number plate or search), then the photos, so you can type the plate before you blur it. (1.24.3 is the blur bonus, on its own branch)
 - **v1.24.2** (21 Dec 2026): rules page says to blur every plate when there is more than one car in the photo

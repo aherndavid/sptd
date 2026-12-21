@@ -27,4 +27,5 @@ Every time the version is bumped or a change is pushed, add an entry to the priv
 ## Styles
 
 Tailwind. After changing classes in index.html: `npm run build` (run `npm install` once first), and commit styles.css.
+Also run `npm run build` after EVERY version bump, even with no class changes: it stamps the version onto the stylesheet and script links so browsers don't mix a new page with old saved styles. Commit the .html files it changes.
 The legal pages (terms.html, privacy.html, cookies.html) use legal.css, not Tailwind.

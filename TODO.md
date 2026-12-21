@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.31.1)
+Last updated: 21 Dec 2026 (v1.31.2)
 
 ## David to do
 
@@ -20,11 +20,7 @@ Last updated: 21 Dec 2026 (v1.31.1)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
-  - `npm run log -- "1.31.1" "Site" "Bugatti Chiron taken out of the wallpapers"`
-  - `npm run log -- "1.31.0" "Site" "New font across the site, slanted to match the SPTD logo. Wallpapers now have left and right arrows"`
-  - `npm run log -- "1.30.0" "Site" "Ten new high-resolution car wallpapers replace the old six"`
-  - `npm run log -- "1.29.0" "Site" "The Me page uses the full width on desktop: profile and menu on the left, your spots and wallpaper on the right. Wallpapers are sharper too"`
-  - `npm run log -- "1.28.0" "Site" "Rules and Events pages have bigger text and use more of the screen on desktop, and the Shop buttons line up"`
+  - `npm run log -- "1.31.2" "Site" "Yellow BMW M2 taken out of the wallpapers"`
   - `npm run log -- "1.26.0" "Spotting" "Location comes only from the phone, rounded to a square mile; type the car in if the plate is not found; report link on every spot"`
   - `npm run log -- "1.24.4" "Spotting" "Find the car by its plate first, then add and blur the photos"`
   - `npm run log -- "1.24.2" "Spotting" "Rules now say to blur every plate when a photo shows more than one car"`
@@ -64,6 +60,7 @@ Last updated: 21 Dec 2026 (v1.31.1)
 
 ## Done
 
+- **v1.31.2** (21 Dec 2026): yellow BMW M2 taken out of the wallpapers, leaving eight
 - **v1.31.1** (21 Dec 2026): Bugatti Chiron taken out of the wallpapers, leaving nine
 - **v1.31.0** (21 Dec 2026): new font, Kanit, on every page. Headings, menus and buttons are slanted to match the logo. David is trying it out (other options: Barlow Condensed, Exo 2, Saira). The wallpaper picker shows one at a time with left and right arrows, and keeps your own photo when you try the cars. On desktop, the Me page panels let a little of the wallpaper through; the number boxes and buttons stay solid
 - **v1.30.0** (21 Dec 2026): ten new ready-made wallpapers from David replace the old six, in high resolution (`Assets/wallpapers/`)

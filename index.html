@@ -675,7 +675,7 @@
         }
 
         const SITE = {
-            version: '1.29.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.30.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1690,17 +1690,27 @@
 
         // ---------- Wallpaper (saved on this device only) ----------
         const WALL_KEY = 'sptd.wallpaper';
-        // Each car's whole front corner, from the tip of the nose to just behind the front wheel, as shares of the photo's
-        // width [left, right], and the height of the car's middle. All six photos face front-left.
+        // David's own set: Assets/wallpapers/<key>.webp, with a small copy in Assets/wallpapers/thumbs/.
+        // at: the car's whole front corner, from the tip of the nose to just behind the front wheel, as shares of the
+        // photo's width [left, right], and the height of the car's middle. All of them face front-left.
         const WALL_PICKS = {
-            'ferrari-f40-red': [0.08, 0.63, 0.58],
-            'lamborghini-countach-lp500-s-1983-white': [0.08, 0.61, 0.58],
-            'bugatti-chiron-pur-sport-dark-purple': [0.08, 0.61, 0.60],
-            'porsche-911-gt3-rs-weissach-package-steel-grey-la7t': [0.08, 0.63, 0.58],
-            'aston-martin-db5-mid-grey': [0.07, 0.53, 0.60],
-            'lamborghini-huracan-performante-coupe-2018-nero-noctis': [0.08, 0.60, 0.58],
+            'bugatti-chiron-venuum': { name: 'Bugatti Chiron Venuum', label: 'Chiron Venuum', at: [0.1, 0.62, 0.53] },
+            'mclaren-f1-gtr': { name: 'McLaren F1 GTR', label: 'F1 GTR', at: [0.08, 0.6, 0.58] },
+            'ford-gt40': { name: 'Ford GT40', label: 'GT40', at: [0.12, 0.56, 0.56] },
+            'aston-martin-db11': { name: 'Aston Martin DB11 V12', label: 'DB11', at: [0.08, 0.58, 0.61] },
+            'audi-r8': { name: 'Audi R8 V10 Performance', label: 'R8', at: [0.08, 0.59, 0.58] },
+            'mercedes-amg-gt-s': { name: 'Mercedes-AMG GT S', label: 'AMG GT S', at: [0.08, 0.59, 0.57] },
+            'bmw-m2-cs': { name: 'BMW M2 CS', label: 'M2 CS', at: [0.08, 0.57, 0.59] },
+            'bmw-m2-yellow': { name: 'BMW M2 in Sao Paulo Yellow', label: 'M2', at: [0.09, 0.53, 0.59] },
+            'ford-sierra-rs500': { name: 'Ford Sierra RS500 Cosworth', label: 'Sierra RS500', at: [0.05, 0.53, 0.56] },
+            'mercedes-190e-evo-ii-dtm': { name: 'Mercedes-Benz 190E Evolution II DTM', label: '190E Evo II', at: [0.09, 0.57, 0.57] },
         };
-        function getWall() { try { return JSON.parse(localStorage.getItem(WALL_KEY)) || null; } catch (e) { return null; } }
+        function getWall() {
+            try {
+                const w = JSON.parse(localStorage.getItem(WALL_KEY));
+                return w && (w.type !== 'car' || WALL_PICKS[w.slug]) ? w : null;      // a car that's no longer in the set counts as none
+            } catch (e) { return null; }
+        }
         function setWall(w) {
             try { w ? localStorage.setItem(WALL_KEY, JSON.stringify(w)) : localStorage.removeItem(WALL_KEY); }
             catch (e) { toast('Couldn\'t save that wallpaper on this phone', true); }
@@ -1708,11 +1718,11 @@
         }
         function applyWall() {
             const w = getWall(), img = $('wallpaper-img');
-            const c = w?.type === 'car' && catBySlug.get(w.slug);
-            const src = c ? imageUrl(c) : (w?.type === 'own' ? w.data : '');
+            const c = w?.type === 'car' && WALL_PICKS[w.slug];
+            const src = c ? `Assets/wallpapers/${w.slug}.webp` : (w?.type === 'own' ? w.data : '');
             if (!src) { $('wallpaper').classList.add('hidden'); img.removeAttribute('src'); return; }
             $('wallpaper').classList.remove('hidden');
-            img.dataset.focus = c ? (WALL_PICKS[c.slug] || [0, 1, 0.5]).join(',') : '';
+            img.dataset.focus = c ? c.at.join(',') : '';
             img.onload = placeWall;
             if (img.getAttribute('src') !== src) img.src = src; else placeWall();
             const bg = $('wallpaper-bg');                       // a blurred copy fills the space above and below a car
@@ -1745,12 +1755,11 @@
             const w = getWall();
             const ring = (on) => on ? 'border-neon-blue ring-2 ring-neon-blue' : 'border-slate-600';
             const tile = 'relative aspect-square rounded-xl border-2 overflow-hidden flex flex-col items-center justify-center text-sm font-bold active:scale-95 transition-transform';
-            const cars = Object.keys(WALL_PICKS).map((slug) => catBySlug.get(slug)).filter(Boolean);
             $('wall-grid').innerHTML =
                 `<button type="button" data-wall="none" class="${tile} bg-slate-900 ${ring(!w)}"><i class="ph ph-prohibit text-3xl text-slate-400"></i><span class="mt-1">None</span></button>` +
-                cars.map((c) => `<button type="button" data-wall="car" data-slug="${esc(c.slug)}" aria-label="${esc(c.name)}" class="${tile} bg-slate-900 ${ring(w?.type === 'car' && w.slug === c.slug)}">
-                    <img src="${esc(thumbUrl(c))}" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:${(WALL_PICKS[c.slug][0] + WALL_PICKS[c.slug][1]) * 50}% ${WALL_PICKS[c.slug][2] * 100}%;transform:scale(1.35);transform-origin:${(WALL_PICKS[c.slug][0] + WALL_PICKS[c.slug][1]) * 50}% ${WALL_PICKS[c.slug][2] * 100}%;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-12deg)">
-                    <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[11px] leading-tight py-1 px-1 text-center truncate">${esc(c.model)}</span></button>`).join('') +
+                Object.entries(WALL_PICKS).map(([slug, { name, label, at: [l, r, cy] }]) => `<button type="button" data-wall="car" data-slug="${slug}" aria-label="${esc(name)}" class="${tile} bg-slate-900 ${ring(w?.type === 'car' && w.slug === slug)}">
+                    <img src="Assets/wallpapers/thumbs/${slug}.webp" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:${(l + r) * 50}% ${cy * 100}%;transform:scale(1.35);transform-origin:${(l + r) * 50}% ${cy * 100}%;filter:grayscale(1) brightness(.6) sepia(1) saturate(4) hue-rotate(-12deg)">
+                    <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[11px] leading-tight py-1 px-1 text-center truncate">${esc(label)}</span></button>`).join('') +
                 `<button type="button" data-wall="own" class="${tile} ${w?.type === 'own' ? 'bg-slate-900 ' + ring(true) : 'bg-neon-blue/15 border-dashed border-neon-blue text-neon-blue'}">
                     ${w?.type === 'own' ? `<img src="${w.data}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70"><span class="relative bg-black/70 rounded px-2 py-0.5">Change</span>` : '<i class="ph-fill ph-image text-3xl"></i><span class="mt-1">Your photo</span>'}</button>`;
         }
@@ -1830,8 +1839,7 @@
             const f = e.target.files[0]; e.target.value = '';
             if (f && f.type.startsWith('image/')) openFramer(f);
         });
-        applyWall();
-        catalogueReady.then(() => { applyWall(); renderWallGrid(); });
+        applyWall(); renderWallGrid();
 
         // ---------- Profile photo (optional; the initial shows without one) ----------
         function renderAvatar(url) {

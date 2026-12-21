@@ -117,12 +117,16 @@
             <nav class="hidden lg:flex items-center gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-house"></i>Feed</a>
                 <a href="#top" id="dnav-top" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-trophy"></i>Top</a>
+                <a href="#events" id="dnav-events" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-calendar-star"></i>Events</a>
                 <a href="#rules" id="dnav-rules" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-list-checks"></i>Rules</a>
                 <a href="#shop" id="dnav-shop" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-shopping-bag"></i>Shop</a>
                 <a href="#profile" id="dnav-profile" class="dnav-btn flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl tracking-wide"><i class="ph-fill ph-user"></i>Me</a>
                 <a href="#spot" class="ml-4 flex items-center gap-2 bg-gradient-to-tr from-neon-blue to-neon-green text-black rounded-full px-5 xl:px-7 py-3 font-display uppercase text-xl xl:text-2xl tracking-wide whitespace-nowrap hover:scale-105 transition-transform"><i class="ph-fill ph-camera text-2xl"></i>Spot a car</a>
             </nav>
             <div class="flex items-center gap-2">
+                <a id="hdr-events" href="#events" aria-label="Events" class="flex lg:hidden items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-white hover:text-neon-blue transition-colors">
+                    <i class="ph-fill ph-calendar-star text-lg"></i>
+                </a>
                 <a id="hdr-shop" href="#shop" aria-label="Shop" class="flex lg:hidden items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 text-white hover:text-neon-blue transition-colors">
                     <i class="ph-fill ph-shopping-bag text-lg"></i>
                 </a>
@@ -293,6 +297,43 @@
                 <ol id="top-list" class="flex flex-col gap-3"></ol>
             </section>
 
+            <!-- EVENTS (#events): car meets, shows, cruises, track days. Anyone signed in can add one free; admins check it first -->
+            <section id="view-events" class="view hidden flex-col gap-5 p-4 lg:w-full lg:max-w-4xl lg:mx-auto lg:px-10 lg:pt-10">
+                <div>
+                    <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Events</h1>
+                    <p class="text-base text-slate-300 mt-2">Car meets, shows and cruises coming up. Go along, spot some cars, post them.</p>
+                </div>
+                <div class="bg-gradient-to-tr from-neon-blue/20 to-neon-green/10 rounded-2xl border-2 border-neon-blue/60 p-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                        <h2 class="font-display uppercase text-3xl leading-none tracking-wide">Got an event coming up?</h2>
+                        <p class="text-sm text-slate-300 mt-1">Advertise it here for free. We check it, then it goes live.</p>
+                    </div>
+                    <button type="button" id="btn-event-add" class="shrink-0 bg-neon-blue text-black font-display uppercase text-xl tracking-wide rounded-xl px-6 py-3 active:scale-95 transition-transform"><i class="ph-fill ph-plus-circle"></i> Add your event</button>
+                </div>
+                <form id="event-form" class="hidden flex-col gap-4 bg-slate-800 rounded-2xl p-5 border-2 border-slate-600" novalidate>
+                    <h2 class="font-display uppercase text-3xl leading-none tracking-wide">Add your event</h2>
+                    <div><label for="ev-title" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Event name</label><input id="ev-title" maxlength="80" required placeholder="e.g. Sunday Supercar Breakfast" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
+                    <div><label for="ev-kind" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Type</label>
+                        <select id="ev-kind" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"><option value="meet">Car meet</option><option value="show">Car show</option><option value="cruise">Cruise or drive out</option><option value="track">Track day</option><option value="other">Something else</option></select></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label for="ev-date" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Date</label><input id="ev-date" type="date" required class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
+                        <div><label for="ev-time" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Starts <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-time" type="time" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
+                    </div>
+                    <div><label for="ev-end" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Last day, if it runs more than one day <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-end" type="date" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
+                    <div><label for="ev-venue" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Where</label><input id="ev-venue" maxlength="120" required placeholder="Venue or car park" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
+                    <div><label for="ev-town" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Town or city</label><input id="ev-town" maxlength="60" required placeholder="e.g. Maidenhead" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
+                    <div><label for="ev-details" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Details <span class="normal-case font-normal text-slate-400">(optional)</span></label><textarea id="ev-details" rows="3" maxlength="1000" placeholder="Entry price, who it's for, anything people should know" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></textarea></div>
+                    <div><label for="ev-link" class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-1">Link for more info <span class="normal-case font-normal text-slate-400">(optional)</span></label><input id="ev-link" type="url" maxlength="300" placeholder="https://" autocapitalize="none" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-3 text-lg focus:outline-none focus:border-neon-blue"></div>
+                    <p id="ev-error" class="hidden text-sm text-red-400" role="alert"></p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="ev-cancel" class="font-display uppercase text-xl bg-slate-700 rounded-xl py-3">Cancel</button>
+                        <button type="submit" id="ev-submit" class="font-display uppercase text-xl bg-neon-blue text-black rounded-xl py-3 disabled:opacity-60">Send it in</button>
+                    </div>
+                </form>
+                <div id="events-mine" class="flex flex-col gap-2 empty:hidden"></div>
+                <div id="events-list" class="flex flex-col gap-3"></div>
+            </section>
+
             <!-- SPOTTER PAGE (#u/<name>) -->
             <section id="view-user" class="view hidden flex-col lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-10"></section>
 
@@ -345,6 +386,7 @@
                 <div class="flex flex-col gap-3">
                     <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl font-display uppercase text-2xl tracking-wide py-4">Admin panel</a>
                     <a href="#rules" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Rules and FAQs</a>
+                    <a href="#events" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Events</a>
                     <a href="#shop" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Shop</a>
                     <button type="button" id="btn-rename" class="w-full flex flex-col items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white disabled:opacity-60">Change spotter name<span id="rename-when" class="hidden font-sans normal-case tracking-normal text-sm text-slate-400 mt-1"></span></button>
                     <button type="button" onclick="logout()" class="w-full flex items-center justify-center border-2 border-red-500/60 text-red-400 rounded-xl py-4 font-display uppercase text-2xl tracking-wide">Log out</button>
@@ -487,6 +529,7 @@
             <!-- REVIEW (admin) -->
             <section id="view-review" class="view hidden flex-col gap-4 p-4 lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-10">
                 <h1 class="text-3xl font-black">Waiting for approval</h1>
+                <div id="review-events" class="flex flex-col gap-3 empty:hidden"></div>
                 <div id="review-list" class="flex flex-col gap-5"></div>
             </section>
 
@@ -501,6 +544,7 @@
                         </div>
                         <nav class="grid grid-cols-2 gap-x-8 gap-y-2 text-sm lg:flex lg:gap-6" aria-label="Footer">
                             <a href="#rules" class="text-slate-300 hover:text-white">Rules and FAQs</a>
+                            <a href="#events" class="text-slate-300 hover:text-white">Events</a>
                             <a href="#shop" class="text-slate-300 hover:text-white">Shop</a>
                             <a href="terms.html" class="text-slate-300 hover:text-white">Terms</a>
                             <a href="privacy.html" class="text-slate-300 hover:text-white">Privacy</a>
@@ -626,7 +670,7 @@
         }
 
         const SITE = {
-            version: '1.22.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.23.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -764,10 +808,184 @@
             });
         }
 
+        // ---------- Events (#events) ----------
+        // Car meets, shows, cruises, track days. Spotters add them free; they stay 'pending' until an admin approves (see Review).
+        const EVENT_KINDS = { meet: 'Car meet', show: 'Car show', cruise: 'Cruise', track: 'Track day', other: 'Event' };
+        const ukToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());   // YYYY-MM-DD
+        const evDate = (d) => new Date(d + 'T12:00:00');
+        const evTime = (t) => t ? t.slice(0, 5) : '';
+        const safeLink = (u) => /^https?:\/\//i.test(u || '') ? u : '';
+        function evWhen(e) {
+            const f = (d, o) => evDate(d).toLocaleDateString('en-GB', o);
+            let s = f(e.event_date, { weekday: 'short', day: 'numeric', month: 'short' });
+            if (e.end_date && e.end_date !== e.event_date) s += ' to ' + f(e.end_date, { weekday: 'short', day: 'numeric', month: 'short' });
+            if (e.start_time) s += ' · from ' + evTime(e.start_time);
+            return s;
+        }
+        function eventCard(e) {
+            const d = evDate(e.event_date);
+            const link = safeLink(e.link);
+            const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.venue + ', ' + e.town);
+            return `<article class="flex gap-4 bg-slate-800 rounded-2xl border-2 border-slate-600 p-4" data-ev="${e.id}">
+                <div class="shrink-0 w-16 text-center rounded-xl bg-slate-900 border border-slate-700 py-2 self-start">
+                    <div class="text-xs font-bold uppercase text-neon-blue">${d.toLocaleDateString('en-GB', { weekday: 'short' })}</div>
+                    <div class="font-display text-4xl leading-none">${d.getDate()}</div>
+                    <div class="text-xs font-bold uppercase text-slate-400">${d.toLocaleDateString('en-GB', { month: 'short' })}</div>
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                    <span class="self-start text-[11px] font-bold uppercase tracking-wider bg-neon-green/15 text-neon-green rounded-full px-2 py-0.5">${esc(EVENT_KINDS[e.kind] || 'Event')}</span>
+                    <h3 class="font-display uppercase text-2xl leading-tight tracking-wide">${esc(e.title)}</h3>
+                    <p class="text-sm text-slate-300"><i class="ph-fill ph-clock text-neon-blue"></i> ${esc(evWhen(e))}</p>
+                    <a href="${map}" target="_blank" rel="noopener" class="text-sm text-slate-300 hover:text-white"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(e.venue)}, ${esc(e.town)}</a>
+                    ${e.details ? `<p class="text-sm text-slate-400 whitespace-pre-line mt-1">${esc(e.details)}</p>` : ''}
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener nofollow" class="text-sm font-bold bg-neon-blue text-black rounded-lg px-3 py-2">More info <i class="ph ph-arrow-up-right"></i></a>` : ''}
+                        <button type="button" class="ev-cal text-sm font-bold bg-slate-700 rounded-lg px-3 py-2"><i class="ph ph-calendar-plus"></i> Add to calendar</button>
+                        ${isAdmin ? '<button type="button" class="ev-down text-sm font-bold border border-red-500/60 text-red-400 rounded-lg px-3 py-2">Take down</button>' : ''}
+                    </div>
+                </div>
+            </article>`;
+        }
+        let eventsCache = [];
+        async function loadEvents() {
+            const list = $('events-list');
+            list.innerHTML = skeleton(1);
+            const today = ukToday();
+            const { data, error } = await sb.from('sptd_events').select('*').eq('status', 'approved')
+                .or(`event_date.gte.${today},end_date.gte.${today}`).order('event_date').order('start_time', { nullsFirst: true }).limit(100);
+            eventsCache = data || [];
+            let month = '';
+            list.innerHTML = error ? '<p class="text-center text-slate-400 py-12">Events are coming soon.</p>'
+                : eventsCache.map((e) => {
+                    const m = evDate(e.event_date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+                    const head = m !== month ? `<h2 class="font-display uppercase text-2xl tracking-wide text-slate-400 pt-2">${m}</h2>` : '';
+                    month = m;
+                    return head + eventCard(e);
+                }).join('') || '<p class="text-center text-slate-400 py-12"><i class="ph ph-calendar-blank text-4xl block mb-2"></i>Nothing on the calendar yet. Know of a meet? Add it above.</p>';
+            loadMyEvents();
+        }
+        // Your own events that are waiting or were turned down
+        async function loadMyEvents() {
+            const box = $('events-mine');
+            if (!user) { box.innerHTML = ''; return; }
+            const { data } = await sb.from('sptd_events').select('*').eq('user_id', user.id).neq('status', 'approved').gte('event_date', ukToday()).order('created_at', { ascending: false });
+            box.innerHTML = (data || []).map((e) => `<div class="flex items-center justify-between gap-3 bg-slate-800/60 rounded-xl border border-slate-700 px-4 py-3 text-sm" data-ev="${e.id}">
+                <span class="min-w-0"><b class="text-white">${esc(e.title)}</b> · ${esc(evWhen(e))}<br>
+                ${e.status === 'pending' ? '<span class="text-yellow-300">Waiting to be checked</span>' : `<span class="text-red-400">Not approved${e.decline_reason ? ': ' + esc(e.decline_reason) : ''}</span>`}</span>
+                ${e.status === 'pending' ? '<button type="button" class="ev-withdraw shrink-0 text-slate-400 underline">Remove</button>' : ''}
+            </div>`).join('');
+        }
+        function icsDate(d) { return d.replace(/-/g, ''); }
+        function downloadIcs(e) {
+            const end = new Date(evDate(e.end_date || e.event_date).getTime() + 86400000).toISOString().slice(0, 10);
+            const start = e.start_time ? `DTSTART;TZID=Europe/London:${icsDate(e.event_date)}T${evTime(e.start_time).replace(':', '')}00` : `DTSTART;VALUE=DATE:${icsDate(e.event_date)}`;
+            const fin = e.start_time && !e.end_date ? `DTEND;TZID=Europe/London:${icsDate(e.event_date)}T${String(Math.min(23, +e.start_time.slice(0, 2) + 3)).padStart(2, '0')}${e.start_time.slice(3, 5)}00` : `DTEND;VALUE=DATE:${icsDate(end)}`;
+            const t = (s) => String(s || '').replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
+            const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SPTD//Events//EN', 'BEGIN:VEVENT', `UID:sptd-event-${e.id}@sptd.uk`,
+                `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, start, fin, `SUMMARY:${t(e.title)}`,
+                `LOCATION:${t(e.venue + ', ' + e.town)}`, `DESCRIPTION:${t([e.details, safeLink(e.link), 'Found on SPTD: ' + SITE.url + '#events'].filter(Boolean).join('\n\n'))}`,
+                'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+            a.download = e.title.replace(/[^\w ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() + '.ics';
+            a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+        $('btn-event-add').addEventListener('click', () => {
+            if (!user) { openLogin(); toast('Sign in to add your event'); return; }
+            $('ev-date').min = $('ev-end').min = ukToday();
+            show($('event-form'), 'flex'); $('ev-title').focus();
+        });
+        $('ev-cancel').addEventListener('click', () => { hide($('event-form'), 'flex'); hide($('ev-error')); });
+        $('event-form').addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            const v = (id) => $(id).value.trim();
+            const err = (m) => { $('ev-error').textContent = m; show($('ev-error')); };
+            hide($('ev-error'));
+            let link = v('ev-link');
+            if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+            if (v('ev-title').length < 3) return err('Give the event a name.');
+            if (!v('ev-date')) return err('Pick the date.');
+            if (v('ev-date') < ukToday()) return err('That date has already gone.');
+            if (v('ev-end') && v('ev-end') < v('ev-date')) return err('The last day can\'t be before the first.');
+            if (v('ev-venue').length < 2) return err('Say where it is.');
+            if (v('ev-town').length < 2) return err('Add the town or city.');
+            $('ev-submit').disabled = true;
+            const { error } = await sb.from('sptd_events').insert({
+                title: v('ev-title'), kind: $('ev-kind').value, event_date: v('ev-date'), start_time: v('ev-time') || null,
+                end_date: v('ev-end') && v('ev-end') !== v('ev-date') ? v('ev-end') : null,
+                venue: v('ev-venue'), town: v('ev-town'), details: v('ev-details') || null, link: link || null,
+            });
+            $('ev-submit').disabled = false;
+            if (error) return err(/waiting|year ahead|already gone/i.test(error.message) ? error.message : 'Couldn\'t send that. Try again in a minute.');
+            $('event-form').reset(); hide($('event-form'), 'flex');
+            toast('Thanks! We\'ll check it and put it live');
+            loadMyEvents();
+        });
+        $('view-events').addEventListener('click', async (e) => {
+            const row = e.target.closest('[data-ev]');
+            if (!row) return;
+            const id = +row.dataset.ev;
+            if (e.target.closest('.ev-cal')) { const ev = eventsCache.find((x) => x.id === id); if (ev) downloadIcs(ev); return; }
+            if (e.target.closest('.ev-withdraw')) {
+                if (!confirm('Remove this event?')) return;
+                const { error } = await sb.from('sptd_events').delete().eq('id', id);
+                if (error) return toast('Couldn\'t remove it', true);
+                row.remove(); return;
+            }
+            if (e.target.closest('.ev-down') && isAdmin) {
+                if (!confirm('Take this event down?')) return;
+                const { error } = await sb.from('sptd_events').update({ status: 'declined', decline_reason: 'Taken down', reviewed_at: new Date().toISOString() }).eq('id', id);
+                if (error) return toast('Couldn\'t take it down', true);
+                toast('Taken down'); loadEvents();
+            }
+        });
+
+        // Admin: events waiting, shown at the top of Review
+        async function loadReviewEvents() {
+            const box = $('review-events');
+            const { data } = await sb.from('sptd_events').select('*').eq('status', 'pending').order('created_at').limit(30);
+            const evs = data || [];
+            const ids = [...new Set(evs.map((e) => e.user_id))];
+            const { data: profs } = ids.length ? await sb.from('sptd_profiles').select('user_id, username').in('user_id', ids) : { data: [] };
+            const who = new Map((profs || []).map((p) => [p.user_id, p.username]));
+            box.innerHTML = evs.length ? `<h2 class="font-display uppercase text-2xl tracking-wide"><i class="ph-fill ph-calendar-star text-neon-blue"></i> Events waiting (${evs.length})</h2>` + evs.map((e) => {
+                const link = safeLink(e.link);
+                return `<article class="bg-slate-800 rounded-2xl border border-slate-700/60 p-4 flex flex-col gap-1" data-ev="${e.id}">
+                    <div class="flex justify-between gap-2"><span class="text-xs font-bold uppercase text-neon-green">${esc(EVENT_KINDS[e.kind] || 'Event')}</span><span class="text-xs text-slate-400">@${esc(who.get(e.user_id) || '?')} · ${timeAgo(e.created_at)}</span></div>
+                    <p class="font-bold text-lg leading-tight">${esc(e.title)}</p>
+                    <p class="text-sm"><i class="ph-fill ph-clock text-neon-blue"></i> ${esc(evWhen(e))}</p>
+                    <p class="text-sm"><i class="ph-fill ph-map-pin text-neon-blue"></i> ${esc(e.venue)}, ${esc(e.town)}</p>
+                    ${e.details ? `<p class="text-sm text-slate-300 whitespace-pre-line">${esc(e.details)}</p>` : ''}
+                    ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener nofollow" class="text-sm text-neon-blue underline break-all">${esc(link)}</a>` : ''}
+                    <div class="grid grid-cols-2 gap-2 mt-2">
+                        <button type="button" class="rve-decline font-display uppercase text-lg bg-slate-700 rounded-xl py-3">Turn down</button>
+                        <button type="button" class="rve-approve font-display uppercase text-lg bg-neon-blue text-black rounded-xl py-3">Approve</button>
+                    </div>
+                </article>`;
+            }).join('') : '';
+        }
+        $('review-events').addEventListener('click', async (e) => {
+            const card = e.target.closest('[data-ev]');
+            if (!card) return;
+            let upd;
+            if (e.target.closest('.rve-approve')) upd = { status: 'approved' };
+            else if (e.target.closest('.rve-decline')) {
+                const reason = prompt('Why? (they see this)', 'Not a car event');
+                if (reason === null) return;
+                upd = { status: 'declined', decline_reason: reason.trim() || null };
+            } else return;
+            const { error } = await sb.from('sptd_events').update({ ...upd, reviewed_at: new Date().toISOString() }).eq('id', card.dataset.ev);
+            if (error) return toast('Couldn\'t update', true);
+            toast(upd.status === 'approved' ? 'Event is live' : 'Turned down');
+            card.remove();
+            if (!$('review-events').querySelector('[data-ev]')) $('review-events').innerHTML = '';
+            refreshReviewCount();
+        });
+
         // ---------- Routing (#feed, #spot, #car/<key>, #s/<id> …) ----------
-        const views = ['facts', 'shop', 'feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin', 'user'];
+        const views = ['facts', 'shop', 'events', 'feed', 'spot', 'sent', 'detail', 'car', 'top', 'profile', 'rules', 'review', 'admin', 'user'];
         const needsSignIn = new Set(['spot', 'profile', 'review', 'sent', 'admin']);
-        const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile', user: 'top', shop: 'shop' };
+        const navFor = { feed: 'feed', top: 'top', rules: 'rules', profile: 'profile', user: 'top', shop: 'shop', events: 'events' };
 
         // iOS can leave the whole page pushed up after the keyboard closes, which cuts off the header. Put it back.
         function resetPageScroll() { if (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) { window.scrollTo(0, 0); document.body.scrollTop = 0; } }
@@ -795,6 +1013,7 @@
             else if (name === 'review') loadReview();
             else if (name === 'admin') loadAdmin();
             else if (name === 'shop') loadShop();
+            else if (name === 'events') loadEvents();
             else if (name === 'facts') loadFacts(arg);
         }
         let currentView = null;
@@ -953,9 +1172,13 @@
             $('me-admin').classList.add('flex');
         }
 
+        // Spots and events waiting for a check (events table may not exist until its SQL is run)
         async function refreshReviewCount() {
-            const { count } = await sb.from('sptd_spots').select('id', { count: 'exact', head: true }).eq('status', 'pending');
-            $('hdr-review-count').textContent = count || 0;
+            const [{ count }, ev] = await Promise.all([
+                sb.from('sptd_spots').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+                sb.from('sptd_events').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+            ]);
+            $('hdr-review-count').textContent = (count || 0) + (ev.error ? 0 : ev.count || 0);
         }
 
         // ---------- Spot cards ----------
@@ -1994,6 +2217,7 @@
         async function loadReview() {
             const list = $('review-list');
             list.innerHTML = skeleton(1);
+            loadReviewEvents();
             const { data } = await sb.from('sptd_spots').select('*').eq('status', 'pending').order('created_at', { ascending: true }).limit(30);
             const spots = data || [];
             const ids = [...new Set(spots.map((s) => s.user_id))];
@@ -2037,7 +2261,7 @@
                     </div>
                 </article>`;
             }).join('') || '<p class="text-center text-slate-400 py-12"><i class="ph ph-check-circle text-4xl text-neon-green block mb-2"></i>All caught up.</p>';
-            $('hdr-review-count').textContent = spots.length;
+            refreshReviewCount();
         }
         $('review-list').addEventListener('click', async (e) => {
             const card = e.target.closest('article[data-id]');
@@ -2097,7 +2321,7 @@
             const tile = (n, label, cls) => `<div class="bg-slate-800 rounded-2xl border border-slate-700/60 px-2 py-3 text-center"><div class="text-xl font-black tabular-nums ${cls}">${n.toLocaleString('en-GB')}</div><div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${label}</div></div>`;
             $('admin-stats').innerHTML = tile(pending, 'Waiting', 'text-neon-pink') + tile(live, 'Live', 'text-neon-green') + tile(down, 'Turned down', 'text-slate-300') + tile(spotters, 'Spotters', 'text-neon-blue');
             $('admin-pending').textContent = pending;
-            $('hdr-review-count').textContent = pending;
+            refreshReviewCount();
             if ($('admin-live-box').open) loadAdminLive();
             loadLog();
         }

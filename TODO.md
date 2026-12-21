@@ -3,10 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 20 Dec 2026 (v1.22.0)
+Last updated: 21 Dec 2026 (v1.23.0)
 
 ## David to do
 
+- [ ] **Switch on the Events page** (v1.23.0): Supabase SQL editor, paste and run `supabase/migrations/20261221b_sptd_events.sql`. Until then the Events page says "Events are coming soon" and nobody can add one. After that, new events show at the top of Review (the pink tick in the header counts them too)
 - [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
 - [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
 - [ ] **Switch on rarity points and the once-a-month name limit** (one file): Supabase SQL editor, paste and run `supabase/migrations/20261221_sptd_catchup.sql`. It replaces running `20261219b_sptd_rarity.sql` and `20261220_sptd_rename_limit.sql` separately (the rarity file on its own would now clash with the likes update). Until then, approving gives a flat 10 points, the rarity filter doesn't show, and names can be changed any time
@@ -16,6 +17,7 @@ Last updated: 20 Dec 2026 (v1.22.0)
   3. Supabase → Edge Functions → Secrets: add `UKVD_API_KEY`
   4. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.23.0" "Site" "New Events page: car meets, shows and cruises. Anyone signed in can add one free, and it goes live once David approves it"`
   - `npm run log -- "1.4.0" "Spotting" "Chunkier spot screen, slanted logo, drag-to-blur boxes and profile photos"`
   - `npm run log -- "1.5.0" "Spotting" "Type a number plate and the app finds the car"`
   - `npm run log -- "1.10.2" "Site" "Top bar no longer gets cut off after typing on the spot form"`
@@ -49,6 +51,7 @@ Last updated: 20 Dec 2026 (v1.22.0)
 
 ## Done
 
+- **v1.23.0** (21 Dec 2026): Events page (`#events`): upcoming meets, shows, cruises and track days grouped by month, with map and Add to calendar links. "Got an event coming up? Add it free" form for signed-in spotters (at most 5 waiting each). Events wait in Review for approval; admins can take a live one down. Links in the desktop menu, a calendar button in the phone header, the footer and the Me page
 - **v1.22.0** (20 Dec 2026): Google Analytics (G-ERRJY16GZQ) on every page, through `analytics.js`. It only loads after a visitor taps Accept on the cookie banner (UK law). Cookie and privacy policies updated, with a "change your analytics choice" link on the cookie page
 - **v1.21.1** (19 Dec 2026): desktop footer always sits at the bottom of the screen on short pages (same place on every page), and after the content on long ones
 - **v1.21.0** (19 Dec 2026): desktop: bigger top menu and Sign in button, feed title and Everyone/Following on one row, slimmer footer, so the feed fits a 1280×800 screen or larger without scrolling (while there are only a few spots). Phones: sign-in video plays once, fades to the spotted Ferrari, and plays again a minute later

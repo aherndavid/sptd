@@ -4,7 +4,7 @@
 --   npm run log -- "<version>" "<area>" "<what changed>" "<details, optional>"
 -- or from the Build log box in the admin panel.
 
--- Admins: add david@sptd.uk (david@carbonography.co.uk and davidpaulahern@gmail.com stay)
+-- Admin: david@sptd.uk
 insert into public.sptd_admins (email) values ('david@sptd.uk') on conflict do nothing;
 
 -- The build log: every change to SPTD with its version and date. Only admins can read or add to it.

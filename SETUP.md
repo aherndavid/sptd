@@ -31,7 +31,7 @@
 
 Supabase → **SQL Editor** → New query → paste all of `supabase/migrations/20261218_sptd_spots.sql` → **Run**. Safe to run again.
 
-Creates `sptd_profiles`, `sptd_spots`, the `sptd_feed` view, the private `sptd-spots` bucket and all the security rules. Admins are david@carbonography.co.uk and davidpaulahern@gmail.com (`sptd_admins` table at the top of the file).
+Creates `sptd_profiles`, `sptd_spots`, the `sptd_feed` view, the private `sptd-spots` bucket and all the security rules. The only admin is david@sptd.uk (`sptd_admins` table at the top of the file).
 
 ## 1b. Admin and build log (v1.2.0)
 

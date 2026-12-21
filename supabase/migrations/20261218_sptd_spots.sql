@@ -10,8 +10,7 @@ create table if not exists public.sptd_admins (
 );
 alter table public.sptd_admins enable row level security;
 insert into public.sptd_admins (email) values
-  ('david@carbonography.co.uk'),
-  ('davidpaulahern@gmail.com')
+  ('david@sptd.uk')
 on conflict do nothing;
 
 create or replace function public.sptd_is_admin()

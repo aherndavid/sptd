@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.28.0)
+Last updated: 21 Dec 2026 (v1.29.0)
 
 ## David to do
 
@@ -20,6 +20,7 @@ Last updated: 21 Dec 2026 (v1.28.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.29.0" "Site" "The Me page uses the full width on desktop: profile and menu on the left, your spots and wallpaper on the right. Wallpapers are sharper too"`
   - `npm run log -- "1.28.0" "Site" "Rules and Events pages have bigger text and use more of the screen on desktop, and the Shop buttons line up"`
   - `npm run log -- "1.26.0" "Spotting" "Location comes only from the phone, rounded to a square mile; type the car in if the plate is not found; report link on every spot"`
   - `npm run log -- "1.24.4" "Spotting" "Find the car by its plate first, then add and blur the photos"`
@@ -60,6 +61,7 @@ Last updated: 21 Dec 2026 (v1.28.0)
 
 ## Done
 
+- **v1.29.0** (21 Dec 2026): the Me page has a proper desktop layout: profile, points and menu on the left, spots and wallpaper on the right. Wallpapers are sharper: your own photo is saved at the screen's full size (was 900 px wide), and the ready-made cars show the whole photo on desktop instead of a stretched close-up. Mobile layout is unchanged
 - **v1.28.0** (21 Dec 2026): on desktop, the Rules and Events pages use bigger text and the same width as the feed, and each Shop description fits on one line so the Coming soon buttons line up. Mobile is unchanged
 - **v1.27.0** (21 Dec 2026, live): number plates and faces blurred automatically on the server when a spot is sent, using Plate Recognizer. Only the blurred copy is saved, and nothing is sent if the blur fails. Review marks photos where no plate was found
 - **v1.26.0** (21 Dec 2026): the area comes only from the spotter's device, rounded to about a square mile (admins can still type it, for older photos). If a plate isn't found, the make and model boxes open. "Report this spot" under every spot emails support@sptd.uk.

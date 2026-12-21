@@ -334,9 +334,11 @@
             <section id="view-user" class="view hidden flex-col lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-10"></section>
 
             <!-- PROFILE -->
-            <section id="view-profile" class="view hidden flex-col gap-6 p-5 lg:w-full lg:max-w-2xl lg:mx-auto lg:pt-10">
-                <div class="flex flex-col items-center pt-2">
-                    <label class="relative w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-neon-blue to-neon-green mb-3 cursor-pointer active:scale-95 transition-transform" aria-label="Change profile photo">
+            <section id="view-profile" class="view hidden flex-col gap-6 p-5 lg:w-full lg:max-w-7xl lg:mx-auto lg:px-10 lg:pt-10">
+                <!-- Desktop: you and the menu on the left, your spots and wallpaper on the right. Mobile: one column -->
+                <div class="flex flex-col gap-6 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8">
+                <div class="flex flex-col items-center pt-2 lg:bg-slate-800 lg:rounded-2xl lg:border-2 lg:border-slate-600 lg:p-6">
+                    <label class="relative w-28 h-28 lg:w-36 lg:h-36 rounded-full p-1 bg-gradient-to-tr from-neon-blue to-neon-green mb-3 cursor-pointer active:scale-95 transition-transform" aria-label="Change profile photo">
                         <div id="profile-initial" class="w-full h-full rounded-full border-4 border-slate-900 bg-slate-800 flex items-center justify-center font-display text-5xl overflow-hidden">?</div>
                         <img id="profile-avatar" alt="" class="hidden absolute inset-1 w-[calc(100%-0.5rem)] h-[calc(100%-0.5rem)] rounded-full border-4 border-slate-900 object-cover">
                         <span class="absolute bottom-0 right-0 w-10 h-10 rounded-full bg-neon-blue text-black border-4 border-slate-900 flex items-center justify-center text-lg"><i class="ph-fill ph-camera"></i></span>
@@ -344,16 +346,17 @@
                     </label>
                     <button id="btn-avatar-remove" type="button" class="hidden -mt-1 mb-2 text-sm text-slate-400 font-semibold underline">Remove photo</button>
                     <h2 id="profile-name" class="font-display text-4xl leading-none tracking-wide">@spotter</h2>
-                    <p id="profile-email" class="text-slate-400 text-base mt-2 mb-5"></p>
+                    <p id="profile-email" class="text-slate-400 text-base mt-2 mb-5 lg:max-w-full lg:break-words lg:text-center"></p>
                     <div class="grid grid-cols-2 gap-3 w-full text-center">
-                        <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-spots" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Spots</div></div>
-                        <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-points" class="font-display text-5xl leading-none text-neon-green">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Points</div></div>
-                        <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-followers" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Followers</div></div>
-                        <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-following" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Following</div></div>
+                        <div class="bg-slate-800 lg:bg-slate-900 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-spots" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Spots</div></div>
+                        <div class="bg-slate-800 lg:bg-slate-900 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-points" class="font-display text-5xl leading-none text-neon-green">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Points</div></div>
+                        <div class="bg-slate-800 lg:bg-slate-900 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-followers" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Followers</div></div>
+                        <div class="bg-slate-800 lg:bg-slate-900 rounded-2xl border-2 border-slate-600 py-4"><div id="profile-following" class="font-display text-5xl leading-none">0</div><div class="text-sm text-slate-300 uppercase tracking-wider font-bold mt-1">Following</div></div>
                     </div>
                     <a id="profile-public" href="#top" class="hidden mt-4 font-display uppercase text-xl tracking-wide text-neon-blue">See my spotter page</a>
                 </div>
 
+                <div class="flex flex-col gap-6 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
                 <!-- Username -->
                 <form id="username-form" class="hidden flex-col gap-3 bg-slate-800 rounded-2xl p-5 border-2 border-neon-blue">
                     <label for="username" class="font-display uppercase text-2xl tracking-wide">Pick your spotter name</label>
@@ -367,26 +370,29 @@
                     <p id="username-limit" class="hidden text-sm text-slate-400">You can change your name once a month.</p>
                 </form>
 
-                <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5">
-                    <h3 class="font-display uppercase text-2xl tracking-wide mb-4">My spots</h3>
-                    <div id="my-spots" class="grid grid-cols-2 gap-3"></div>
+                <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 lg:p-8">
+                    <h3 class="font-display uppercase text-2xl lg:text-4xl tracking-wide mb-4 lg:mb-6">My spots</h3>
+                    <div id="my-spots" class="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4 lg:gap-4"></div>
                 </div>
 
-                <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5">
-                    <h3 class="font-display uppercase text-2xl tracking-wide">Wallpaper</h3>
-                    <p class="text-sm text-slate-300 mt-1 mb-4">Pick a car for behind the app, close up on its front corner, or use your own photo and frame it yourself. It's saved on this phone.</p>
-                    <div id="wall-grid" class="grid grid-cols-3 gap-3"></div>
+                <div class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 lg:p-8">
+                    <h3 class="font-display uppercase text-2xl lg:text-4xl tracking-wide">Wallpaper</h3>
+                    <p class="text-sm lg:text-lg text-slate-300 mt-1 mb-4 lg:mt-2 lg:mb-6">Pick a car for behind the app<span class="lg:hidden">, close up on its front corner</span>, or use your own photo and frame it yourself. It's saved on this <span class="lg:hidden">phone</span><span class="hidden lg:inline">computer</span>.</p>
+                    <div id="wall-grid" class="grid grid-cols-3 gap-3 lg:grid-cols-4 lg:gap-4"></div>
                     <input id="in-wall" type="file" accept="image/*" class="sr-only">
                 </div>
 
-                <div class="flex flex-col gap-3">
-                    <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl font-display uppercase text-2xl tracking-wide py-4">Admin panel</a>
-                    <a href="#rules" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Rules and FAQs</a>
-                    <a href="#events" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Events</a>
-                    <a href="#shop" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white">Shop</a>
-                    <button type="button" id="btn-rename" class="w-full flex flex-col items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 font-display uppercase text-2xl tracking-wide text-white disabled:opacity-60">Change spotter name<span id="rename-when" class="hidden font-sans normal-case tracking-normal text-sm text-slate-400 mt-1"></span></button>
-                    <button type="button" onclick="logout()" class="w-full flex items-center justify-center border-2 border-red-500/60 text-red-400 rounded-xl py-4 font-display uppercase text-2xl tracking-wide">Log out</button>
+                </div>
+
+                <div class="flex flex-col gap-3 lg:col-start-1 lg:row-start-2">
+                    <a href="#admin" id="me-admin" class="hidden w-full items-center justify-center bg-neon-pink/15 text-neon-pink border-2 border-neon-pink/60 rounded-xl font-display uppercase text-2xl lg:text-xl tracking-wide py-4 lg:py-3">Admin panel</a>
+                    <a href="#rules" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white">Rules and FAQs</a>
+                    <a href="#events" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white">Events</a>
+                    <a href="#shop" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white">Shop</a>
+                    <button type="button" id="btn-rename" class="w-full flex flex-col items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white disabled:opacity-60">Change spotter name<span id="rename-when" class="hidden font-sans normal-case tracking-normal text-sm text-slate-400 mt-1"></span></button>
+                    <button type="button" onclick="logout()" class="w-full flex items-center justify-center border-2 border-red-500/60 text-red-400 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide">Log out</button>
                     <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
+                </div>
                 </div>
             </section>
 
@@ -669,7 +675,7 @@
         }
 
         const SITE = {
-            version: '1.28.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.29.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1635,7 +1641,7 @@
                 return s.status === 'approved'
                     ? `<a href="#s/${s.id}" class="relative block bg-slate-900 border-2 border-slate-600 rounded-xl overflow-hidden">${inner}</a>`
                     : `<div class="relative bg-slate-900 border-2 border-slate-600 rounded-xl overflow-hidden">${inner}</div>`;
-            }).join('') || '<p class="col-span-2 text-slate-300 text-base">Nothing yet. Tap the camera to send your first spot.</p>';
+            }).join('') || '<p class="col-span-full text-slate-300 text-base lg:text-lg">Nothing yet. <span class="lg:hidden">Tap the camera</span><span class="hidden lg:inline">Press Spot a car</span> to send your first spot.</p>';
         }
 
         // Spotter names: the first pick is free, then one change a month (20261220_sptd_rename_limit.sql checks it too)
@@ -1722,11 +1728,12 @@
             let s = cover, x, y;
             if (img.dataset.focus) {
                 const [l, r, cy] = img.dataset.focus.split(',').map(Number);
-                s = box.width / ((r - l) * iw);
-                x = -l * iw * s;
+                const wide = box.width >= 1024;                       // desktop: the whole photo, as a close-up stretches it and looks blurry
+                s = wide ? cover : box.width / ((r - l) * iw);
+                x = wide ? (box.width - iw * s) / 2 : -l * iw * s;
                 y = box.height / 2 - cy * ih * s;
                 if (ih * s >= box.height) y = Math.min(0, Math.max(box.height - ih * s, y));
-                img.style.maskImage = img.style.webkitMaskImage = 'linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent)';
+                img.style.maskImage = img.style.webkitMaskImage = wide ? '' : 'linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent)';
             } else {
                 x = (box.width - iw * s) / 2; y = (box.height - ih * s) / 2;
                 img.style.maskImage = img.style.webkitMaskImage = '';
@@ -1779,7 +1786,7 @@
                 wpc.iw = wpc.img.naturalWidth; wpc.ih = wpc.img.naturalHeight;
                 wpc.base = Math.max(wpc.fw / wpc.iw, wpc.fh / wpc.ih);
                 wpc.zoom = 1; wpc.x = (wpc.fw - wpc.iw * wpc.base) / 2; wpc.y = (wpc.fh - wpc.ih * wpc.base) / 2;
-                wpcZoomTo(2);                                            // start a little zoomed in, from the middle
+                wpcZoomTo(app.width >= 1024 ? 1 : 2);                    // phones start a little zoomed in; desktop shows the whole width, which is sharper
             };
             wpc.img.onerror = () => { URL.revokeObjectURL(url); toast('Couldn\'t use that photo', true); };
             wpc.img.src = url;
@@ -1804,12 +1811,20 @@
         wpc.frame.addEventListener('wheel', (e) => { e.preventDefault(); const r = wpc.frame.getBoundingClientRect(); wpcZoomTo(wpc.zoom * (e.deltaY < 0 ? 1.08 : 0.92), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
         $('wpc-cancel').addEventListener('click', closeFramer);
         $('wpc-done').addEventListener('click', () => {
-            // what's in the frame, redrawn at 900 px wide (this also strips the photo's location data)
-            const W = 900, H = Math.round(W * wpc.fh / wpc.fw), k = W / wpc.fw;
-            const c = document.createElement('canvas'); c.width = W; c.height = H;
-            c.getContext('2d').drawImage(wpc.img, wpc.x * k, wpc.y * k, wpc.iw * wpc.base * wpc.zoom * k, wpc.ih * wpc.base * wpc.zoom * k);
+            // what's in the frame, redrawn as sharp as this screen can show (this also strips the photo's location data).
+            // Never bigger than the photo itself, and small enough for the browser's storage.
+            const src = wpc.fw / (wpc.base * wpc.zoom), screenW = $('wpc').getBoundingClientRect().width * (window.devicePixelRatio || 1);
+            const c = document.createElement('canvas'), ctx = c.getContext('2d');
+            let W = Math.round(Math.max(900, Math.min(2560, screenW, src))), data;
+            for (;; W = Math.round(W * 0.8)) {
+                const H = Math.round(W * wpc.fh / wpc.fw), k = W / wpc.fw;
+                c.width = W; c.height = H; ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(wpc.img, wpc.x * k, wpc.y * k, wpc.iw * wpc.base * wpc.zoom * k, wpc.ih * wpc.base * wpc.zoom * k);
+                data = c.toDataURL('image/jpeg', 0.85);
+                if (data.length < 2.4e6 || W <= 900) break;
+            }
             closeFramer();
-            setWall({ type: 'own', data: c.toDataURL('image/jpeg', 0.72) });
+            setWall({ type: 'own', data });
         });
         $('in-wall').addEventListener('change', (e) => {
             const f = e.target.files[0]; e.target.value = '';

@@ -12,7 +12,7 @@ module.exports = {
         display: ['Barlow Condensed', 'Arial Narrow', 'sans-serif'],
       },
       colors: {
-        white: '#F7F5F0',            // off-white (Carbonography's --white)
+        white: '#EFEBE3',            // off-white
         slate: {                     // black and warm dark greys
           50: '#FBFAF7',
           100: '#EFECE6',
@@ -27,9 +27,9 @@ module.exports = {
           950: '#0A0A0A',
         },
         neon: {
-          blue: '#FF6A13',           // main accent: orange
-          green: '#FFB347',          // second accent: amber (points, Live, gradients)
-          pink: '#FF3B30',           // admin: red-orange
+          blue: '#EFEBE3',           // v1.34.0: main accent is off-white (was orange #FF6A13). Only the logo has colour
+          green: '#CFCAC0',          // second accent: light grey for points, Live and gradients (was amber #FFB347)
+          pink: '#B5B0A7',           // admin: mid grey (was red-orange #FF3B30)
         },
       },
       animation: {

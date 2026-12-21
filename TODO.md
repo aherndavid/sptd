@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.33.1)
+Last updated: 21 Dec 2026 (v1.34.0)
 
 ## David to do
 
@@ -20,6 +20,7 @@ Last updated: 21 Dec 2026 (v1.33.1)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.34.0" "Site" "New colours: black, greys and off-white, with only the logo in colour"`
   - `npm run log -- "1.33.1" "Site" "Updates now show properly straight away, instead of mixing with old saved styling"`
   - `npm run log -- "1.33.0" "Site" "Cleaner upright font across the site, with only the SPTD logo slanted"`
   - `npm run log -- "1.32.0" "Site" "Four more car wallpapers, and the wallpaper only changes when you press Select"`
@@ -63,6 +64,7 @@ Last updated: 21 Dec 2026 (v1.33.1)
 
 ## Done
 
+- **v1.34.0** (21 Dec 2026): colours changed to black, greys and off-white. Only the TD in the logo keeps its colour; errors stay red. David is trying it out. To go back, the old colours are noted in tailwind.config.js and the v1.33.1 commit
 - **v1.33.1** (21 Dec 2026): browsers now fetch the new styles with every version, so an update can't show with old styling
 - **v1.33.0** (21 Dec 2026): font changed from slanted Kanit to upright Barlow and Barlow Condensed, which looks more professional. Only the logo is slanted now
 - **v1.32.0** (21 Dec 2026): four more wallpapers (F40, 911 Carrera RS, Corvette ZR1, Abarth 695), eleven in all. The arrows only look through them now; "Select this one" sets the wallpaper

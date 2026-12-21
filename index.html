@@ -436,7 +436,7 @@
                 </div>
                 <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700/60 text-sm text-slate-300 space-y-2">
                     <h2 class="font-bold text-white">Points</h2>
-                    <p>The rarer the car, the more points: 10 for an everyday car, 25 for a special one (Porsche, Lotus, Bentley...), 50 for a rare one (Ferrari, Lamborghini, McLaren...) and 100 for a hypercar (Bugatti, Koenigsegg, LaFerrari...). 50 extra if you're the first to spot that car on SPTD, or 10 extra if you're the first to spot it in that area. You also get 1 point every time another spotter likes one of your spots.</p>
+                    <p>The rarer the car, the more points: 10 for an everyday car, 25 for a special one (Porsche, Lotus, Bentley...), 50 for a rare one (Ferrari, Lamborghini, McLaren...) and 100 for a hypercar (Bugatti, Koenigsegg, LaFerrari...). 50 extra if you're the first to spot that car on SPTD, or 10 extra if you're the first to spot it in that area. 5 extra if you covered every number plate before sending. You also get 1 point every time another spotter likes one of your spots.</p>
                 </div>
                 <div id="faq" class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 flex flex-col gap-3 scroll-mt-4">
                     <h2 class="font-display uppercase text-3xl tracking-wide">FAQs</h2>
@@ -458,7 +458,7 @@
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How do points work?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">The rarer the car, the more you get: <b>10</b> for an everyday car, <b>25</b> special, <b>50</b> rare and <b>100</b> for a hypercar. We set the tier when we check your spot. You get <b>50 extra</b> if you're the first person to spot that car on SPTD, or <b>10 extra</b> if you're the first to spot it in that area. Every like another spotter gives one of your spots is <b>1 more</b> (one like per person per spot, and you can't like your own). Points put you on the <b>Top</b> leaderboard.</p>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">The rarer the car, the more you get: <b>10</b> for an everyday car, <b>25</b> special, <b>50</b> rare and <b>100</b> for a hypercar. We set the tier when we check your spot. You get <b>50 extra</b> if you're the first person to spot that car on SPTD, or <b>10 extra</b> if you're the first to spot it in that area, and <b>5 extra</b> if every number plate in your photos was covered when you sent them. Every like another spotter gives one of your spots is <b>1 more</b> (one like per person per spot, and you can't like your own). Points put you on the <b>Top</b> leaderboard.</p>
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">How many photos can I add?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
@@ -671,7 +671,7 @@
         }
 
         const SITE = {
-            version: '1.24.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.24.3',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -2287,6 +2287,7 @@
                                 return `<button type="button" role="radio" aria-checked="${on}" data-tier="${t}" class="rv-tier rounded-xl py-2 text-center border-2 ${on ? 'border-neon-blue bg-neon-blue/20 text-white' : 'border-slate-700 text-slate-400'}"><span class="block text-xs font-bold uppercase">${r.label}</span><span class="block text-sm">${r.pts}</span></button>`;
                             }).join('')}
                         </div>
+                        ${'plates_covered' in s ? `<label class="flex gap-3 items-center text-sm bg-slate-900 border border-slate-700 rounded-xl px-3 py-3"><input type="checkbox" class="rv-plates w-5 h-5 shrink-0 accent-neon-blue"><span>Spotter covered every plate: <b class="text-neon-green">+5</b></span></label>` : ''}
                         <div class="grid grid-cols-2 gap-2 mt-1">
                             <button type="button" class="rv-decline font-display uppercase text-lg bg-slate-700 rounded-xl py-3">Turn down</button>
                             <button type="button" class="rv-approve font-display uppercase text-lg bg-neon-blue text-black rounded-xl py-3">Approve</button>
@@ -2320,9 +2321,11 @@
             }
             if (e.target.closest('.rv-approve')) {
                 const rarity = card.querySelector('.rv-tier[aria-checked="true"]')?.dataset.tier;
-                let { error } = await sb.from('sptd_spots').update({ status: 'approved', rarity }).eq('id', id);
+                const plates = card.querySelector('.rv-plates');   // only there once the blur bonus SQL has been run
+                const upd = { status: 'approved', ...(plates ? { plates_covered: plates.checked } : {}) };
+                let { error } = await sb.from('sptd_spots').update({ ...upd, rarity }).eq('id', id);
                 // Rarity SQL not run yet: approve the old way (flat 10 points)
-                if (error && /rarity/i.test(error.message || '')) ({ error } = await sb.from('sptd_spots').update({ status: 'approved' }).eq('id', id));
+                if (error && /rarity/i.test(error.message || '')) ({ error } = await sb.from('sptd_spots').update(upd).eq('id', id));
                 if (error) return toast('Couldn\'t approve', true);
                 toast('Approved and live'); card.remove(); refreshReviewCount(); return;
             }

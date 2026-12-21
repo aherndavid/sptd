@@ -3,10 +3,12 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.24.2)
+Last updated: 21 Dec 2026 (v1.24.3)
 
 ## David to do
 
+- [ ] **Switch on the blur bonus** (v1.24.3, on the `blur-bonus` branch, not live yet): Supabase SQL editor, paste and run `supabase/migrations/20261221d_sptd_blur_bonus.sql`, then merge the branch
+  - After it's live: `npm run log -- "1.24.3" "Points" "5 extra points when a spotter covers every number plate before sending"`
 - [ ] **Switch on the Events page** (v1.23.0): Supabase SQL editor, paste and run `supabase/migrations/20261221b_sptd_events.sql`. Until then the Events page says "Events are coming soon" and nobody can add one. After that, new events show at the top of Review (the pink tick in the header counts them too)
 - [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
 - [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
@@ -54,6 +56,7 @@ Last updated: 21 Dec 2026 (v1.24.2)
 
 ## Done
 
+- **v1.24.3** (21 Dec 2026, built, not live yet): 5 bonus points when the spotter covered every plate before sending. Ticked by the admin in Review; per spot, not per blur box
 - **v1.24.2** (21 Dec 2026): rules page says to blur every plate when there is more than one car in the photo
 - **v1.24.1** (21 Dec 2026): blur boxes can be tilted to fit a plate at an angle: drag the round button on the box's top left corner. Works when spotting and in Review. Blur right at the edge of a photo is now as strong as everywhere else
 - **v1.24.0** (21 Dec 2026): number plate lookup switched to the free DVLA Vehicle Enquiry Service (key arrived 21 Dec). Gives make, colour and year; the app lists that make's cars so the spotter picks the model, or fills in the make if it's not in the list. UK Vehicle Data still works as a fallback if its key is ever added

@@ -25,6 +25,7 @@
 
 - **10** per approved spot, **+50** if it's the first approved spot of that car ever. Turning down a spot that was approved takes its points back.
 - Change the numbers: `sptd_points_per_spot()` and `sptd_first_spot_bonus()` at the top of the SQL file, then re-run it. Also change the wording on the Top and Rules pages in index.html.
+- **Blur bonus**: **+5** if you tick "Spotter covered every plate" when approving. Change it in `sptd_blur_bonus()` (`20261221d_sptd_blur_bonus.sql`).
 - **Same car again**: a spotter can't post the same car within 24 hours anywhere, or in the same ~1 mile square within 7 days. Other spotters can. Change the intervals in `sptd_check_duplicate()`.
 
 ## 1. Database (2 minutes)

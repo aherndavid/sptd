@@ -57,13 +57,13 @@
         b.id = 'sptd-consent';
         b.setAttribute('role', 'dialog');
         b.setAttribute('aria-label', 'Analytics cookies');
-        b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;max-width:560px;margin:0 auto;background:#1C1C1B;border:1px solid #2E2D2B;border-radius:16px;padding:16px 18px;color:#E2DED6;font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.6)';
+        b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;max-width:560px;margin:0 auto;background:#1C1C1B;border:1px solid #2E2D2B;border-radius:16px;padding:16px 18px;color:#E2DED6;font:14px/1.5 Kanit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.6)';
         b.innerHTML =
             '<p style="margin:0 0 12px">Can we use Google Analytics cookies to see how SPTD is used? They help us make the site better. ' +
             '<a href="/cookies.html#analytics" style="color:#FF6A13">Cookie policy</a></p>' +
             '<div style="display:flex;gap:8px;justify-content:flex-end">' +
-            '<button type="button" data-v="denied" style="cursor:pointer;background:transparent;color:#E2DED6;border:1px solid #3A3936;border-radius:10px;padding:9px 16px;font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase">No thanks</button>' +
-            '<button type="button" data-v="granted" style="cursor:pointer;background:#FF6A13;color:#0A0A0A;border:0;border-radius:10px;padding:9px 16px;font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase">Accept</button>' +
+            '<button type="button" data-v="denied" style="cursor:pointer;background:transparent;color:#E2DED6;border:1px solid #3A3936;border-radius:10px;padding:9px 16px;font:italic 800 15px/1 Kanit,sans-serif;letter-spacing:.01em;text-transform:uppercase">No thanks</button>' +
+            '<button type="button" data-v="granted" style="cursor:pointer;background:#FF6A13;color:#0A0A0A;border:0;border-radius:10px;padding:9px 16px;font:italic 800 15px/1 Kanit,sans-serif;letter-spacing:.01em;text-transform:uppercase">Accept</button>' +
             '</div>';
         b.addEventListener('click', function (e) {
             var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v');

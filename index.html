@@ -670,7 +670,7 @@
         }
 
         const SITE = {
-            version: '1.23.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.24.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -2109,24 +2109,29 @@
             }
             if (!info || info.error) { msg.textContent = info?.error || 'No car found for that plate.'; return; }
             $('plate-in').value = '';   // don't keep the plate on screen
-            const label = [info.make, info.range || info.model].map(titleCase).join(' ');
-            // Best match in the list: make + range ("Porsche 911"), then make + first word of the model
+            const model = info.range || info.model || '';
+            const label = [info.colour ? info.colour.toLowerCase() : '', titleCase(info.make), titleCase(model)].filter(Boolean).join(' ');
+            const said = `It's a ${label}${info.year ? ' from ' + info.year : ''}.`;
+            // Best match in the list: make + range ("Porsche 911"), then make + first word of the model, then just the make
             const first = (t) => String(t || '').split(/\s+/)[0];
-            const tries = [`${info.make} ${info.range} ${first(info.variant)}`, `${info.make} ${info.range}`, `${info.make} ${first(info.model)}`].map((q) => q.trim());
-            let hits = [];
-            for (const q of tries) { hits = searchCars(q); if (hits.length) break; }
-            if (hits.length === 1) { pickCar(hits[0]); toast('Found it: ' + hits[0].full); return; }
+            const tries = [...new Set([`${info.make} ${info.range} ${first(info.variant)}`, `${info.make} ${info.range}`, `${info.make} ${first(info.model)}`, info.make]
+                .map((q) => q.replace(/\s+/g, ' ').trim()).filter(Boolean))];
+            let hits = [], hitQ = '';
+            for (const q of tries) { hits = searchCars(q); if (hits.length) { hitQ = q; break; } }
+            if (model && hits.length === 1) { pickCar(hits[0]); toast('Found it: ' + hits[0].full); return; }
             if (hits.length) {
-                $('car-search').value = titleCase(tries.find((q) => searchCars(q).length) || '');
+                $('car-search').value = titleCase(hitQ);
                 $('car-results').innerHTML = hits.map(carRow).join('');
-                msg.textContent = `It's a ${label}${info.year ? ' (' + info.year + ')' : ''}. Pick the right one below.`;
+                msg.textContent = `${said} Pick the right one below${model ? '' : ', or type the model to narrow it down'}.`;
+                if (!model) $('car-search').focus();
                 return;
             }
             // Not in the list yet: fill in the "type it in" boxes for them
             show($('car-custom'), 'grid');
             $('car-make').value = titleCase(info.make);
-            $('car-model').value = titleCase(info.model || info.range);
-            msg.textContent = `It's a ${label}. It's not in our list yet, so we've filled it in for you below.`;
+            $('car-model').value = titleCase(model);
+            msg.textContent = `${said} It's not in our list yet, so we've filled in ${model ? 'it' : 'the make'} below${model ? '' : '. Add the model'}.`;
+            if (!model) $('car-model').focus();
         });
 
         // ---------- Spot a car: where (rounded to ~1 mile, exact never sent) ----------

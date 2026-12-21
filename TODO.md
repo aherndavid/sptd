@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.23.0)
+Last updated: 21 Dec 2026 (v1.24.0)
 
 ## David to do
 
@@ -11,12 +11,13 @@ Last updated: 21 Dec 2026 (v1.23.0)
 - [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
 - [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
 - [ ] **Switch on rarity points and the once-a-month name limit** (one file): Supabase SQL editor, paste and run `supabase/migrations/20261221_sptd_catchup.sql`. It replaces running `20261219b_sptd_rarity.sql` and `20261220_sptd_rename_limit.sql` separately (the rarity file on its own would now clash with the likes update). Until then, approving gives a flat 10 points, the rarity filter doesn't show, and names can be changed any time
-- [ ] **Number plate lookup: parked** (decided 18 Dec). UK Vehicle Data needs a £50 top-up, so we're waiting for the free DVLA key instead (make, colour, year is enough: spotters know the model). When the DVLA key arrives, switch `sptd-plate` over to DVLA. The UK Vehicle Data version is built (v1.5.0) if we ever want it. Its setup steps: Full steps in SETUP.md:
-  1. Sign up at ukvehicledata.co.uk, top up, copy the API key (a paid key, because the trial key isn't allowed on a public site)
-  2. Supabase SQL editor: run `supabase/migrations/20261218d_sptd_plate_lookups.sql`
-  3. Supabase → Edge Functions → Secrets: add `UKVD_API_KEY`
-  4. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
+- [ ] **Switch on the number plate lookup with your DVLA key** (v1.24.0). Steps in SETUP.md under "Number plate lookup":
+  1. Supabase SQL editor: run `supabase/migrations/20261218d_sptd_plate_lookups.sql` (skip if already run)
+  2. Supabase → Edge Functions → Secrets: add `DVLA_API_KEY` (and `DVLA_API_URL` for the test address if it's a test key)
+  3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
+  4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.24.0" "Spotting" "Number plate lookup now uses the free DVLA service: type a plate and it finds the make, colour and year, then you pick the model"`
   - `npm run log -- "1.23.0" "Site" "New Events page: car meets, shows and cruises. Anyone signed in can add one free, and it goes live once David approves it"`
   - `npm run log -- "1.4.0" "Spotting" "Chunkier spot screen, slanted logo, drag-to-blur boxes and profile photos"`
   - `npm run log -- "1.5.0" "Spotting" "Type a number plate and the app finds the car"`
@@ -34,7 +35,7 @@ Last updated: 21 Dec 2026 (v1.23.0)
 
 ## Waiting for
 
-- **DVLA Vehicle Enquiry Service API key**: requested 18 Dec 2026, along with a test environment. It's free but only gives make, colour and year, not the model, so it can't replace UK Vehicle Data. When it arrives, it could be used to double-check colour or year.
+- Nothing right now
 
 ## Ideas / later
 
@@ -51,6 +52,7 @@ Last updated: 21 Dec 2026 (v1.23.0)
 
 ## Done
 
+- **v1.24.0** (21 Dec 2026): number plate lookup switched to the free DVLA Vehicle Enquiry Service (key arrived 21 Dec). Gives make, colour and year; the app lists that make's cars so the spotter picks the model, or fills in the make if it's not in the list. UK Vehicle Data still works as a fallback if its key is ever added
 - **v1.23.0** (21 Dec 2026): Events page (`#events`): upcoming meets, shows, cruises and track days grouped by month, with map and Add to calendar links. "Got an event coming up? Add it free" form for signed-in spotters (at most 5 waiting each). Events wait in Review for approval; admins can take a live one down. Links in the desktop menu, a calendar button in the phone header, the footer and the Me page
 - **v1.22.0** (20 Dec 2026): Google Analytics (G-ERRJY16GZQ) on every page, through `analytics.js`. It only loads after a visitor taps Accept on the cookie banner (UK law). Cookie and privacy policies updated, with a "change your analytics choice" link on the cookie page
 - **v1.21.1** (19 Dec 2026): desktop footer always sits at the bottom of the screen on short pages (same place on every page), and after the content on long ones

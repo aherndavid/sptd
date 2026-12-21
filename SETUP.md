@@ -101,16 +101,20 @@ Car page link: `https://www.sptd.uk/#car/<slug>` (the slug is the Collection one
 
 Tailwind. After changing classes in index.html: `npm install` once, then `npm run build`.
 
-## Number plate lookup (v1.5.0)
+## Number plate lookup (v1.24.0, DVLA)
 
-Spotters type a plate and the app finds the car. Uses UK Vehicle Data (paid per lookup, pay-as-you-go top-ups). The plate is never saved or shown.
+Spotters type a plate and the app finds the car. Uses the free DVLA Vehicle Enquiry Service. DVLA gives the make, colour and year but not the model, so the app shows that make's cars from the list and the spotter picks the model. The plate is never saved or shown.
 
-1. Sign up at ukvehicledata.co.uk, top up, and copy your API key from the control panel. A trial (sandbox) key can't be used on a public site, so use a paid key for sptd.uk.
-2. Supabase → SQL Editor → run `supabase/migrations/20261218d_sptd_plate_lookups.sql` (the daily-limit counter).
-3. Supabase → Edge Functions → Secrets → add `UKVD_API_KEY` = your key. Optional: `PLATE_DAILY_LIMIT` (default 20 lookups per spotter per day).
-4. Supabase → Edge Functions → Deploy a new function → Via editor → name `sptd-plate` → paste `supabase/functions/sptd-plate/index.ts` → deploy. Leave Verify JWT on.
+1. Supabase → SQL Editor → run `supabase/migrations/20261218d_sptd_plate_lookups.sql` (the daily-limit counter). Skip if already run.
+2. Supabase → Edge Functions → Secrets → add `DVLA_API_KEY` = the key from DVLA's email. Never put it in this repo or in index.html.
+   - If DVLA sent a **test (UAT) key**, also add `DVLA_API_URL` = `https://uat.driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles`. Test keys only return made-up test cars. Delete this secret once you have the live key.
+   - Optional: `PLATE_DAILY_LIMIT` (default 20 lookups per spotter per day).
+3. Supabase → Edge Functions → `sptd-plate` (or Deploy a new function → Via editor → name `sptd-plate`) → paste `supabase/functions/sptd-plate/index.ts` → deploy. Leave Verify JWT on.
+4. On your phone: Spot a car → type a real plate → Find. It should say e.g. "It's a red Porsche from 2019" and list Porsches.
 
 Until it's set up, the plate box just says "Plate lookup isn't set up yet" and the list search works as before.
+
+UK Vehicle Data (paid, gives the model too) is still supported: add `UKVD_API_KEY` instead. It's only used when there's no `DVLA_API_KEY`.
 
 ## Shop (Stripe Payment Links)
 

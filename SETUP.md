@@ -16,7 +16,7 @@
 
 ## Privacy built in
 
-- **Plates**: after picking a photo, the blur editor opens. Drag a box over the plate or a face, or tap for a plate-sized box. Undo works. You can blur more in Review (tap a photo, **Blur more**) and it overwrites the stored photo.
+- **Plates**: after picking a photo, the blur editor opens. Drag a box over the plate or a face, or tap for a plate-sized box. Drag the top left corner button to tilt the box for a plate at an angle. You can blur more in Review (tap a photo, **Blur more**) and it overwrites the stored photo.
 - **Location**: "Use my location" snaps the phone's position to the middle of a ~1 mile square *on the phone*, then looks up the area name ("Mayfair, London"). The exact position is never sent or stored. People can also just type the area.
 - **Photo data**: every photo is redrawn on the phone before upload, which strips hidden EXIF data, including GPS.
 - **Storage**: photos are private. Anyone can see photos of approved spots; pending ones only the spotter and admins.

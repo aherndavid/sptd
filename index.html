@@ -620,7 +620,7 @@
                 <span class="font-display uppercase text-xl tracking-wide">Blur the plate</span>
                 <button type="button" id="ed-done" class="bg-neon-blue text-black font-display uppercase text-lg rounded-xl px-5 py-2 disabled:opacity-50">Done</button>
             </div>
-            <p class="px-5 pb-3 text-base text-slate-300 text-center leading-snug">Drag the blur box onto the number plate. Pull the corner to resize. Add more for faces.</p>
+            <p class="px-5 pb-3 text-base text-slate-300 text-center leading-snug">Drag the blur box onto the number plate. Pull the bottom corner to resize, or the top left one to tilt. Add more for faces.</p>
             <div id="ed-stage" class="flex-1 flex items-center justify-center overflow-hidden touch-none select-none relative">
                 <canvas id="ed-canvas" class="max-w-full max-h-full"></canvas>
                 <div id="ed-blocks" class="absolute inset-0 pointer-events-none"></div>
@@ -670,7 +670,7 @@
         }
 
         const SITE = {
-            version: '1.24.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.24.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1907,7 +1907,8 @@
         });
 
         // ---------- Blur editor (used by spotters and in review) ----------
-        // Blur blocks sit over the photo (live preview via backdrop-filter). Drag to move, pull the corner to resize.
+        // Blur blocks sit over the photo (live preview via backdrop-filter). Drag to move, pull the bottom right corner to resize, the top left one to tilt.
+        // A block is x, y, w, h in photo pixels plus a: its tilt in radians, turned about its middle.
         // On Done each block is baked into the photo with a heavy Gaussian blur before anything is uploaded.
         const ed = { canvas: $('ed-canvas'), stage: $('ed-stage'), layer: $('ed-blocks'), blocks: [], target: null, drag: null, active: null };
         const edCtx = ed.canvas.getContext('2d', { willReadFrequently: true });
@@ -1936,18 +1937,19 @@
             const W = ed.canvas.width, H = ed.canvas.height;
             // first block lands where a plate usually is (lower middle); extra ones land in the middle, face-sized
             const w = plate ? W * 0.38 : W * 0.2, h = plate ? w * 0.3 : w;
-            const b = { x: (W - w) / 2 + ed.blocks.length * W * 0.03, y: (plate ? H * 0.7 : H * 0.4) - h / 2, w, h };
+            const b = { x: (W - w) / 2 + ed.blocks.length * W * 0.03, y: (plate ? H * 0.7 : H * 0.4) - h / 2, w, h, a: 0 };
             const el = document.createElement('div');
             el.className = 'blur-block absolute pointer-events-auto rounded-lg border-[3px] border-dashed border-neon-blue touch-none';
             el.style.cssText += '-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:rgba(255,106,19,.12);box-shadow:0 0 0 2px rgba(0,0,0,.5);cursor:move';
             el.innerHTML = `<button type="button" class="bb-del absolute -top-4 -right-4 w-9 h-9 rounded-full bg-black border-2 border-white text-white text-xl leading-none" aria-label="Remove blur">×</button>
+                <span class="bb-tilt absolute -top-4 -left-4 w-9 h-9 rounded-full bg-neon-blue border-2 border-black flex items-center justify-center text-black" style="cursor:grab" aria-label="Tilt"><i class="ph-fill ph-arrow-clockwise"></i></span>
                 <span class="bb-size absolute -bottom-4 -right-4 w-9 h-9 rounded-full bg-neon-blue border-2 border-black flex items-center justify-center text-black" style="cursor:nwse-resize" aria-label="Resize"><i class="ph-fill ph-arrows-out-simple"></i></span>`;
             b.el = el; ed.blocks.push(b); ed.layer.appendChild(el);
             placeBlock(b); setActive(b);
         }
         function placeBlock(b) {
             const { k, ox, oy } = edScale();
-            Object.assign(b.el.style, { left: ox + b.x / k + 'px', top: oy + b.y / k + 'px', width: b.w / k + 'px', height: b.h / k + 'px' });
+            Object.assign(b.el.style, { left: ox + b.x / k + 'px', top: oy + b.y / k + 'px', width: b.w / k + 'px', height: b.h / k + 'px', transform: `rotate(${b.a}rad)` });
         }
         function setActive(b) {
             ed.active = b;
@@ -1956,7 +1958,13 @@
         function clampBlock(b) {
             const W = ed.canvas.width, H = ed.canvas.height, min = Math.max(24, W * 0.04);
             b.w = Math.min(Math.max(b.w, min), W); b.h = Math.min(Math.max(b.h, min * 0.5), H);
-            b.x = Math.min(Math.max(b.x, 0), W - b.w); b.y = Math.min(Math.max(b.y, 0), H - b.h);
+            const s = blockSpan(b), hw = Math.min(s.w, W) / 2, hh = Math.min(s.h, H) / 2;
+            const cx = Math.min(Math.max(b.x + b.w / 2, hw), W - hw), cy = Math.min(Math.max(b.y + b.h / 2, hh), H - hh);
+            b.x = cx - b.w / 2; b.y = cy - b.h / 2;
+        }
+        function blockSpan(b, pad = 0) {   // how much room a tilted block takes up, straight across and down
+            const c = Math.abs(Math.cos(b.a)), s = Math.abs(Math.sin(b.a)), w = b.w + pad * 2, h = b.h + pad * 2;
+            return { w: w * c + h * s, h: w * s + h * c };
         }
         ed.layer.addEventListener('pointerdown', (e) => {
             const el = e.target.closest('.blur-block'); if (!el) return;
@@ -1967,13 +1975,26 @@
             }
             e.preventDefault(); e.stopPropagation();
             setActive(b);
-            ed.drag = { b, resize: !!e.target.closest('.bb-size'), sx: e.clientX, sy: e.clientY, x: b.x, y: b.y, w: b.w, h: b.h, k: edScale().k };
+            const { k, r } = edScale();
+            ed.drag = { b, resize: !!e.target.closest('.bb-size'), tilt: !!e.target.closest('.bb-tilt'), sx: e.clientX, sy: e.clientY, x: b.x, y: b.y, w: b.w, h: b.h, a: b.a, k };
+            if (ed.drag.tilt) {
+                ed.drag.cx = r.left + (b.x + b.w / 2) / k; ed.drag.cy = r.top + (b.y + b.h / 2) / k;
+                ed.drag.from = Math.atan2(e.clientY - ed.drag.cy, e.clientX - ed.drag.cx);
+            }
             el.setPointerCapture(e.pointerId);
         });
         ed.layer.addEventListener('pointermove', (e) => {
             const d = ed.drag; if (!d) return;
             const dx = (e.clientX - d.sx) * d.k, dy = (e.clientY - d.sy) * d.k;
-            if (d.resize) { d.b.w = d.w + dx; d.b.h = d.h + dy; d.b.x = d.x; d.b.y = d.y; }
+            if (d.tilt) {
+                d.b.x = d.x; d.b.y = d.y;
+                d.b.a = d.a + Math.atan2(e.clientY - d.cy, e.clientX - d.cx) - d.from;
+            } else if (d.resize) {   // measured along the block's own sides; the top left corner stays put
+                const c = Math.cos(d.a), s = Math.sin(d.a), min = Math.max(24, ed.canvas.width * 0.04);
+                d.b.w = Math.max(d.w + dx * c + dy * s, min); d.b.h = Math.max(d.h - dx * s + dy * c, min * 0.5);
+                const gw = (d.b.w - d.w) / 2, gh = (d.b.h - d.h) / 2;
+                d.b.x = d.x + gw * c - gh * s - gw; d.b.y = d.y + gw * s + gh * c - gh;
+            }
             else { d.b.x = d.x + dx; d.b.y = d.y + dy; }
             clampBlock(d.b); placeBlock(d.b);
         });
@@ -1992,12 +2013,14 @@
         $('ed-add').addEventListener('click', () => addBlock(false));
 
         function bakeBlur(b) {   // heavy Gaussian blur inside the box, a little past its edges
-            const pad = Math.round(Math.min(b.w, b.h) * 0.15);
-            const x = Math.max(0, Math.round(b.x - pad)), y = Math.max(0, Math.round(b.y - pad));
-            const w = Math.min(ed.canvas.width - x, Math.round(b.w + pad * 2)), h = Math.min(ed.canvas.height - y, Math.round(b.h + pad * 2));
-            const radius = Math.max(12, Math.round(Math.min(w, h) * 0.3));
+            const pad = Math.round(Math.min(b.w, b.h) * 0.15), span = blockSpan(b, pad);
+            const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+            const x = Math.max(0, Math.round(cx - span.w / 2)), y = Math.max(0, Math.round(cy - span.h / 2));
+            const w = Math.min(ed.canvas.width - x, Math.round(span.w)), h = Math.min(ed.canvas.height - y, Math.round(span.h));
+            const radius = Math.max(12, Math.round((Math.min(b.w, b.h) + pad * 2) * 0.3));
             const src = document.createElement('canvas'); src.width = w + radius * 4; src.height = h + radius * 4;
             const sc = src.getContext('2d');
+            sc.drawImage(ed.canvas, x, y, w, h, 0, 0, src.width, src.height);   // fills in past the photo's edge, so the blur never goes see-through there
             sc.drawImage(ed.canvas, x - radius * 2, y - radius * 2, src.width, src.height, 0, 0, src.width, src.height);
             const out = document.createElement('canvas'); out.width = w; out.height = h;
             const oc = out.getContext('2d');
@@ -2017,7 +2040,11 @@
                 oc.drawImage(mid, 0, 0, mid.width, mid.height, -radius * 2, -radius * 2, src.width, src.height);
             }
             edCtx.save();
-            edCtx.beginPath(); edCtx.rect(Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)); edCtx.clip();
+            edCtx.beginPath();
+            edCtx.translate(cx, cy); edCtx.rotate(b.a);
+            edCtx.rect(-b.w / 2, -b.h / 2, b.w, b.h);
+            edCtx.setTransform(1, 0, 0, 1, 0, 0);
+            edCtx.clip();
             edCtx.drawImage(out, x, y);
             edCtx.restore();
         }

@@ -5,14 +5,13 @@
 @layer base {
   html, body { overflow: hidden; overscroll-behavior: none; }
   body { background-color: #0A0A0A; }
-  /* v1.31.0: extra bold slanted Kanit headings, to match the SPTD logo */
-  h1, h2, h3 { font-family: 'Kanit', 'Arial Black', sans-serif; font-weight: 800; font-style: italic; font-synthesis: none; text-transform: uppercase; letter-spacing: 0.01em; }
+  /* v1.33.0: upright Barlow Condensed headings; only the logo is slanted */
+  h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-synthesis: none; text-transform: uppercase; letter-spacing: 0.01em; }
 }
 
 @layer components {
-  /* Big buttons, menus and numbers: the same slanted lettering, with small print inside them kept plain */
-  .font-display { font-synthesis: none; font-weight: 800; font-style: italic; letter-spacing: 0.01em; }
-  .font-display .font-sans, .font-display i, summary .font-display { font-style: normal; }
+  /* Big buttons, menus and numbers: the same lettering, with small print inside them kept plain */
+  .font-display { font-synthesis: none; font-weight: 700; letter-spacing: 0.01em; }
   .font-display .font-sans { font-weight: 400; }
 }
 

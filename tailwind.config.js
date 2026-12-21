@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 // v1.3.0 (18 Dec 2026): Carbonography-style look. Black background, dark greys, off-white text, orange accents,
-// v1.31.0: Kanit everywhere, extra bold and slanted for headings and buttons to match the logo (Anton is only used to draw
+// v1.33.0: Barlow, with upright Barlow Condensed for headings and buttons. Only the logo is slanted (Anton is only used to draw
 // the logo on posters). The colour names are kept from v1 (slate, neon-blue …) so the classes in index.html
 // didn't have to change: only what they mean.
 module.exports = {
@@ -8,8 +8,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Kanit', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Kanit', 'Arial Black', 'sans-serif'],
+        sans: ['Barlow', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Barlow Condensed', 'Arial Narrow', 'sans-serif'],
       },
       colors: {
         white: '#F7F5F0',            // off-white (Carbonography's --white)

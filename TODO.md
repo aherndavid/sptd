@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.32.0)
+Last updated: 21 Dec 2026 (v1.33.0)
 
 ## David to do
 
@@ -20,6 +20,7 @@ Last updated: 21 Dec 2026 (v1.32.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.33.0" "Site" "Cleaner upright font across the site, with only the SPTD logo slanted"`
   - `npm run log -- "1.32.0" "Site" "Four more car wallpapers, and the wallpaper only changes when you press Select"`
   - `npm run log -- "1.31.3" "Site" "Both BMW M2s taken out of the wallpapers"`
   - `npm run log -- "1.26.0" "Spotting" "Location comes only from the phone, rounded to a square mile; type the car in if the plate is not found; report link on every spot"`
@@ -61,10 +62,11 @@ Last updated: 21 Dec 2026 (v1.32.0)
 
 ## Done
 
+- **v1.33.0** (21 Dec 2026): font changed from slanted Kanit to upright Barlow and Barlow Condensed, which looks more professional. Only the logo is slanted now
 - **v1.32.0** (21 Dec 2026): four more wallpapers (F40, 911 Carrera RS, Corvette ZR1, Abarth 695), eleven in all. The arrows only look through them now; "Select this one" sets the wallpaper
 - **v1.31.3** (21 Dec 2026): both BMW M2s taken out of the wallpapers, leaving seven
 - **v1.31.1** (21 Dec 2026): Bugatti Chiron taken out of the wallpapers, leaving nine
-- **v1.31.0** (21 Dec 2026): new font, Kanit, on every page. Headings, menus and buttons are slanted to match the logo. David is trying it out (other options: Barlow Condensed, Exo 2, Saira). The wallpaper picker shows one at a time with left and right arrows, and keeps your own photo when you try the cars. On desktop, the Me page panels let a little of the wallpaper through; the number boxes and buttons stay solid
+- **v1.31.0** (21 Dec 2026): new font, Kanit, on every page. Headings, menus and buttons are slanted to match the logo. The wallpaper picker shows one at a time with left and right arrows, and keeps your own photo when you try the cars. On desktop, the Me page panels let a little of the wallpaper through; the number boxes and buttons stay solid
 - **v1.30.0** (21 Dec 2026): ten new ready-made wallpapers from David replace the old six, in high resolution (`Assets/wallpapers/`)
 - **v1.29.0** (21 Dec 2026): the Me page has a proper desktop layout: profile, points and menu on the left, spots and wallpaper on the right. Wallpapers are sharper: your own photo is saved at the screen's full size (was 900 px wide), and the ready-made cars show the whole photo on desktop instead of a stretched close-up. Mobile layout is unchanged
 - **v1.28.0** (21 Dec 2026): on desktop, the Rules and Events pages use bigger text and the same width as the feed, and each Shop description fits on one line so the Coming soon buttons line up. Mobile is unchanged

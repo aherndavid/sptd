@@ -206,7 +206,7 @@
                             <input id="in-library" type="file" accept="image/*" multiple class="sr-only">
                         </label>
                     </div>
-                    <p class="text-sm text-slate-300 mt-4 leading-snug"><i class="ph-fill ph-shield-check text-neon-green"></i> Tap a photo to blur the number plate and anyone nearby. Hidden location data in the photo is removed before it leaves your phone.</p>
+                    <p class="text-sm text-slate-300 mt-4 leading-snug"><i class="ph-fill ph-shield-check text-neon-green"></i> Number plates and faces are blurred for you when you send. Tap a photo if you want to blur anything else. Hidden location data in the photo is removed before it leaves your phone.</p>
                 </div>
 
                 <!-- 2. Car -->
@@ -248,10 +248,6 @@
                 <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600 flex flex-col gap-4">
                     <h2 class="font-display uppercase text-2xl tracking-wide flex items-center"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">4</span>Finish off</h2>
                     <textarea id="spot-caption" rows="2" maxlength="280" placeholder="Anything to add? (optional)" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue"></textarea>
-                    <label class="flex gap-3 items-start text-base leading-snug bg-slate-900 border-2 border-slate-600 rounded-xl p-4">
-                        <input id="chk-blur" type="checkbox" class="mt-0.5 w-6 h-6 shrink-0 accent-neon-blue">
-                        <span>I've blurred the number plate, and any faces.</span>
-                    </label>
                     <label class="flex gap-3 items-start text-base leading-snug bg-slate-900 border-2 border-slate-600 rounded-xl p-4">
                         <input id="chk-rules" type="checkbox" class="mt-0.5 w-6 h-6 shrink-0 accent-neon-blue">
                         <span>It's on a public road or car park, not a driveway or home, with no kids and no one inside. <a href="#rules" class="text-neon-blue underline">The rules</a></span>
@@ -412,7 +408,7 @@
                     <h2 class="font-bold text-neon-green mb-2"><i class="ph-fill ph-check-circle"></i> Do</h2>
                     <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1">
                         <li>Photograph cars on public roads, in public car parks, at shows and meets.</li>
-                        <li>Blur the number plate before you send (tap the photo). We check it again too.</li>
+                        <li>Leave the number plate to us. Plates and faces are blurred automatically when you send, and we check every photo too.</li>
                         <li>Use your own photos, taken by you.</li>
                         <li>Keep it respectful. If an owner asks you not to take a photo, don't.</li>
                     </ul>
@@ -444,8 +440,8 @@
                         <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Type your email and we'll send you a code. Enter it and you're in. There's no password to remember.</p>
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
-                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Why do I have to blur the number plate?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">Number plates can identify the owner, so we never show them. Tap each photo before you send it and drag the blur box over the plate. We check every photo again before it goes live.</p>
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Do I have to blur the number plate?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 -mt-1 text-base text-slate-300 leading-relaxed">No, it's done for you. Number plates can identify the owner, so plates and faces are blurred automatically when you send a photo, and only the blurred copy is saved. We check every photo again before it goes live. To blur something else, tap the photo before you send it.</p>
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 text-lg font-bold">Why is my spot waiting?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
@@ -617,10 +613,10 @@
         <div id="editor" class="hidden absolute inset-0 z-[70] bg-black flex-col">
             <div class="flex items-center justify-between px-4 pt-12 pb-3">
                 <button type="button" id="ed-cancel" class="text-slate-200 text-lg font-bold px-2 py-2">Cancel</button>
-                <span class="font-display uppercase text-xl tracking-wide">Blur the plate</span>
+                <span class="font-display uppercase text-xl tracking-wide">Blur more</span>
                 <button type="button" id="ed-done" class="bg-neon-blue text-black font-display uppercase text-lg rounded-xl px-5 py-2 disabled:opacity-50">Done</button>
             </div>
-            <p class="px-5 pb-3 text-base text-slate-300 text-center leading-snug">Drag the blur box onto the number plate. Pull the corner to resize. Add more for faces.</p>
+            <p class="px-5 pb-3 text-base text-slate-300 text-center leading-snug">Drag the blur box over anything you want hidden. Pull the corner to resize.</p>
             <div id="ed-stage" class="flex-1 flex items-center justify-center overflow-hidden touch-none select-none relative">
                 <canvas id="ed-canvas" class="max-w-full max-h-full"></canvas>
                 <div id="ed-blocks" class="absolute inset-0 pointer-events-none"></div>
@@ -670,13 +666,14 @@
         }
 
         const SITE = {
-            version: '1.24.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.25.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
             maxPhotos: 4,
             maxPx: 2000,          // longest side of an uploaded photo
             jpegQuality: 0.85,
+            maxBytes: 2900000,    // the blur service takes photos up to 3 MB
             mileDeg: 0.0145,      // ~1 mile of latitude; location is snapped to this grid
             pageSize: 12,
         };
@@ -1872,7 +1869,12 @@
             c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
             return canvasToBlob(c);
         }
-        const canvasToBlob = (c) => new Promise((res) => c.toBlob(res, 'image/jpeg', SITE.jpegQuality));
+        async function canvasToBlob(c) {
+            for (let q = SITE.jpegQuality; ; q -= 0.15) {
+                const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', q));
+                if (!blob || blob.size <= SITE.maxBytes || q < 0.45) return blob;
+            }
+        }
 
         async function addFiles(files) {
             for (const f of files) {
@@ -1884,8 +1886,6 @@
                 } catch (e) { toast('That photo couldn\'t be read', true); }
             }
             renderShots();
-            const firstNew = shots.findIndex((s) => !s.edited);
-            if (firstNew >= 0) openEditor(firstNew, 'spot');
         }
         $('in-camera').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
         $('in-library').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
@@ -1895,7 +1895,7 @@
             $('photo-grid').innerHTML = shots.map((s, i) => `
                 <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-900">
                     <button type="button" class="shot-edit w-full h-full" data-i="${i}" aria-label="Blur parts of photo ${i + 1}"><img src="${s.url}" alt="" class="w-full h-full object-cover"></button>
-                    <span class="absolute bottom-1 left-1 text-xs font-bold px-2 py-0.5 rounded ${s.edited ? 'bg-neon-green text-black' : 'bg-yellow-400 text-black'}">${s.edited ? 'Blurred' : 'Tap to blur'}</span>
+                    ${s.edited ? '<span class="absolute bottom-1 left-1 text-xs font-bold px-2 py-0.5 rounded bg-neon-green text-black">Extra blur</span>' : ''}
                     <button type="button" class="shot-del absolute top-1 right-1 w-8 h-8 rounded-full bg-black/80 text-white text-lg" data-i="${i}" aria-label="Remove photo ${i + 1}">×</button>
                 </div>`).join('');
         }
@@ -2025,7 +2025,7 @@
         $('ed-cancel').addEventListener('click', () => hide($('editor'), 'flex'));
         $('ed-done').addEventListener('click', async () => {
             const t = ed.target;
-            if (!ed.blocks.length && !confirm('No blur added. Use this photo as it is?')) return;
+            if (!ed.blocks.length) { hide($('editor'), 'flex'); return; }
             ed.blocks.forEach(bakeBlur);
             ed.blocks = []; ed.layer.innerHTML = '';
             const blob = await canvasToBlob(ed.canvas);
@@ -2035,8 +2035,6 @@
                 Object.assign(s, { blob, url: URL.createObjectURL(blob), edited: true });
                 renderShots();
                 hide($('editor'), 'flex');
-                const next = shots.findIndex((x) => !x.edited);
-                if (next >= 0) setTimeout(() => openEditor(next, 'spot'), 250);
             } else {
                 $('ed-done').disabled = true;
                 const { error } = await sb.storage.from(SITE.bucket).upload(t.reviewPath, blob, { upsert: true, contentType: 'image/jpeg' });
@@ -2165,6 +2163,16 @@
 
         // ---------- Spot a car: send ----------
         function spotFormError(msg) { const e = $('spot-error'); e.textContent = msg; show(e); e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        // Photos never go straight to storage: the sptd-blur function blurs plates and faces and saves only the blurred copy.
+        async function sendForBlur(spot, n, blob) {
+            const form = new FormData();
+            form.append('spot', spot); form.append('n', String(n)); form.append('photo', blob, 'photo.jpg');
+            const { data, error } = await sb.functions.invoke('sptd-blur', { body: form });
+            if (!error && data?.path) return;
+            const err = new Error('blur failed');
+            try { err.friendly = (await error.context.json()).error; } catch (_) {}
+            throw err;
+        }
         $('btn-submit').addEventListener('click', async () => {
             hide($('spot-error'));
             const make = pickedCar ? pickedCar.make : $('car-make').value.trim();
@@ -2173,7 +2181,7 @@
             if (!shots.length) return spotFormError('Add at least one photo.');
             if (!make || !model) return spotFormError('Pick the car, or type its make and model.');
             if (area.length < 2) return spotFormError('Add roughly where you saw it.');
-            if (!$('chk-blur').checked || !$('chk-rules').checked) return spotFormError('Tick both boxes to confirm the rules.');
+            if (!$('chk-rules').checked) return spotFormError('Tick the box to confirm the rules.');
             if (!profile?.username) { toast('Pick a spotter name first'); location.hash = '#profile'; return; }
 
             const btn = $('btn-submit');
@@ -2183,10 +2191,9 @@
             try {
                 for (let i = 0; i < shots.length; i++) {
                     const path = `${user.id}/${id}/${i + 1}.jpg`;
-                    btn.textContent = `Uploading photo ${i + 1} of ${shots.length}...`;
-                    const { error } = await sb.storage.from(SITE.bucket).upload(path, shots[i].blob, { contentType: 'image/jpeg' });
-                    if (error) throw error;
-                    paths.push(path);
+                    btn.textContent = `Blurring photo ${i + 1} of ${shots.length}...`;
+                    paths.push(path);   // listed first, so it's cleaned up even if the reply gets lost
+                    await sendForBlur(id, i + 1, shots[i].blob);
                 }
                 btn.textContent = 'Sending...';
                 const { error } = await sb.from('sptd_spots').insert({
@@ -2201,7 +2208,7 @@
             } catch (err) {
                 if (paths.length) sb.storage.from(SITE.bucket).remove(paths).catch(() => {});
                 const dup = String(err?.message || '').includes('SPTD_DUPLICATE');
-                spotFormError(dup ? 'You\'ve already posted this car recently. Spot it somewhere else, another day.' : 'Couldn\'t send that. Check your signal and try again.');
+                spotFormError(dup ? 'You\'ve already posted this car recently. Spot it somewhere else, another day.' : err?.friendly || 'Couldn\'t send that. Check your signal and try again.');
             } finally {
                 btn.disabled = false; btn.textContent = 'Send for approval';
             }
@@ -2210,7 +2217,7 @@
             shots.splice(0).forEach((s) => URL.revokeObjectURL(s.url));
             renderShots(); pickCar(null); spotCell = null;
             ['car-make', 'car-model', 'spot-area', 'spot-caption', 'car-search'].forEach((id) => ($(id).value = ''));
-            $('chk-blur').checked = false; $('chk-rules').checked = false;
+            $('chk-rules').checked = false;
             hide($('car-custom'), 'grid');
             $('btn-locate-label').textContent = 'Use my location';
         }
@@ -2231,7 +2238,11 @@
             const keys = [...new Set(spots.map((s) => s.car_key))];
             const { data: tiers } = keys.length ? await sb.from('sptd_car_tiers').select('car_key, tier').in('car_key', keys) : { data: [] };
             const carTiers = new Map((tiers || []).map((t) => [t.car_key, t.tier]));
-            const allUrls = await photoUrls(spots.flatMap((s) => s.photos));
+            const allPaths = spots.flatMap((s) => s.photos);
+            const allUrls = await photoUrls(allPaths);
+            // Photos where the automatic blur found no plate (or there's no record of it) get a yellow warning
+            const { data: blurs } = allPaths.length ? await sb.from('sptd_photo_blurs').select('path, plates').in('path', allPaths) : { data: [] };
+            const plateFound = new Set((blurs || []).filter((b) => b.plates > 0).map((b) => b.path));
             let k = 0;
             list.innerHTML = spots.map((s) => {
                 const p = who.get(s.user_id);
@@ -2239,6 +2250,7 @@
                 const pics = s.photos.map((path) => `<button type="button" class="rv-blur relative shrink-0 w-4/5 snap-center" data-path="${esc(path)}">
                         <img src="${esc(allUrls[k++])}" alt="" class="w-full rounded-xl">
                         <span class="absolute bottom-2 left-2 bg-black/70 text-xs px-2 py-1 rounded-full"><i class="ph ph-drop-half"></i> Blur more</span>
+                        ${plateFound.has(path) ? '' : '<span class="absolute top-2 left-2 bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">No plate found: check</span>'}
                     </button>`).join('');
                 return `<article class="bg-slate-800 rounded-2xl border border-slate-700/60 overflow-hidden" data-id="${s.id}">
                     <div class="flex gap-2 overflow-x-auto snap-x p-3 hide-scrollbar">${pics}</div>

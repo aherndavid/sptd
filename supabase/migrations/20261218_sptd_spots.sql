@@ -202,6 +202,7 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('sptd-spots', 'sptd-spots', false, 5242880, array['image/jpeg'])
 on conflict (id) do nothing;
 
+-- If you ever re-run this file, run 20261221c_sptd_auto_blur.sql again after it: this rule lets spotters upload unblurred photos.
 drop policy if exists "sptd upload own" on storage.objects;
 create policy "sptd upload own" on storage.objects
   for insert to authenticated

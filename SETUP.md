@@ -5,7 +5,7 @@
 ## What's on the site
 
 - **Feed** (`/#feed`): approved spots, newest first. Anyone can look; no sign-in needed.
-- **Spot** (camera button): photos (up to 4), which car, roughly where, two rule ticks, **Send for approval**. Sign-in needed.
+- **Spot** (camera button): photos (up to 4), which car, roughly where, a rule tick, **Send for approval**. Sign-in needed.
 - **Car page** (`/#car/<slug>`): the Collection picture, a **Fact sheet** link to carbonography.co.uk, and every spot of that car. This is the link for Instagram posts.
 - **Spot page** (`/#s/<id>`): one spot, all its photos, Share.
 - **Top**: leaderboard. **Rules**: the spotting rules. **Me**: spotter name, points, my spots with their status.
@@ -16,7 +16,7 @@
 
 ## Privacy built in
 
-- **Plates**: after picking a photo, the blur editor opens. Drag a box over the plate or a face, or tap for a plate-sized box. Undo works. You can blur more in Review (tap a photo, **Blur more**) and it overwrites the stored photo.
+- **Plates and faces**: blurred automatically when a spot is sent (`sptd-blur` function), and only the blurred copy is saved. If the blur fails, the spot isn't sent. Spotters can tap a photo to blur anything else. In Review, a photo where no plate was found has a yellow **No plate found: check** label; tap it to **Blur more**, which overwrites the stored photo.
 - **Location**: "Use my location" snaps the phone's position to the middle of a ~1 mile square *on the phone*, then looks up the area name ("Mayfair, London"). The exact position is never sent or stored. People can also just type the area.
 - **Photo data**: every photo is redrawn on the phone before upload, which strips hidden EXIF data, including GPS.
 - **Storage**: photos are private. Anyone can see photos of approved spots; pending ones only the spotter and admins.
@@ -60,7 +60,7 @@ Supabase → Authentication → **URL Configuration** → Redirect URLs → add 
 ## 4. Test
 
 1. Open the site, sign in, go to **Me** and pick a spotter name.
-2. Camera button → add a photo → blur → pick a car → **Use my location** → tick both → **Send for approval**.
+2. Camera button → add a photo → pick a car → **Use my location** → tick the box → **Send for approval**.
 3. The pink badge shows 1 (and the alert email arrives). Tap it → **Approve**.
 4. The spot is on the Feed; your points show in the header (60 if it's the first of that car).
 
@@ -115,6 +115,24 @@ Spotters type a plate and the app finds the car. Uses the free DVLA Vehicle Enqu
 Until it's set up, the plate box just says "Plate lookup isn't set up yet" and the list search works as before.
 
 UK Vehicle Data (paid, gives the model too) is still supported: add `UKVD_API_KEY` instead. It's only used when there's no `DVLA_API_KEY`.
+
+## Automatic blurring (v1.25.0, Plate Recognizer)
+
+Do these in one sitting, in this order. Between steps 4 and 5 nobody can send a spot from the old version of the site.
+
+1. Sign up at platerecognizer.com, turn on **Blur**, and copy the API token. The free plan covers 2,500 photos a month. In the account settings, turn off storing images.
+2. Supabase → Edge Functions → Secrets → add `PLATE_RECOGNIZER_TOKEN` = the token. Never put it in this repo or in index.html.
+   - Optional: `BLUR_DAILY_LIMIT` (default 40 photos per spotter per day).
+3. Supabase → Edge Functions → Deploy a new function → Via editor → name `sptd-blur` → paste `supabase/functions/sptd-blur/index.ts` → deploy. Leave Verify JWT on.
+4. Supabase → SQL Editor → run `supabase/migrations/20261221c_sptd_auto_blur.sql`. This also stops spotters uploading photos without the blur.
+5. Merge the `auto-blur` branch into `main`, and wait for the site to show v1.25.0.
+6. On your phone: send a spot with a clear plate. In Review the plate should be blurred.
+
+If you ever re-run `20261218_sptd_spots.sql`, run step 4 again straight after, because the old file lets unblurred uploads back in.
+
+To change provider, rewrite the `blurPhoto` function in `supabase/functions/sptd-blur/index.ts`. Nothing else needs to change, apart from the name in privacy.html.
+
+Profile photos don't go through the blur.
 
 ## Shop (Stripe Payment Links)
 

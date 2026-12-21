@@ -3,10 +3,12 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.24.0)
+Last updated: 21 Dec 2026 (v1.25.0)
 
 ## David to do
 
+- [ ] **Switch on automatic plate and face blurring** (v1.25.0, waiting on the `auto-blur` branch, not live yet). Steps in SETUP.md under "Automatic blurring". Do them in one sitting: Plate Recognizer token, function, SQL, then merge the branch
+  - After it's live: `npm run log -- "1.25.0" "Spotting" "Number plates and faces are blurred automatically when a spot is sent, and only the blurred photo is saved"`
 - [ ] **Switch on the Events page** (v1.23.0): Supabase SQL editor, paste and run `supabase/migrations/20261221b_sptd_events.sql`. Until then the Events page says "Events are coming soon" and nobody can add one. After that, new events show at the top of Review (the pink tick in the header counts them too)
 - [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
 - [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
@@ -46,12 +48,13 @@ Last updated: 21 Dec 2026 (v1.24.0)
 - Short video clips (say 10 seconds max) once people are using it; full phone videos are too big
 - Wallpaper: save it to the spotter's account so it follows them to other devices (it's per phone for now)
 - Restyle the car and spot detail pages to match (Feed, Top and Me done in v1.6.0)
-- Automatic number plate detection in photos (would need a plate-recognition model; for now the blur box starts where plates usually are)
+- Blur plates in profile photos too (only spot photos go through the automatic blur)
 - Cars that people type in themselves have no collection image or fact sheet, so maybe add them to the collection once approved
 - Bold icons (`ph-bold`, e.g. on the Share button) don't show because only the regular and fill icon styles are loaded
 
 ## Done
 
+- **v1.25.0** (21 Dec 2026, built, not live yet): number plates and faces blurred automatically on the server when a spot is sent, using Plate Recognizer. Only the blurred copy is saved, and nothing is sent if the blur fails. Review marks photos where no plate was found
 - **v1.24.0** (21 Dec 2026): number plate lookup switched to the free DVLA Vehicle Enquiry Service (key arrived 21 Dec). Gives make, colour and year; the app lists that make's cars so the spotter picks the model, or fills in the make if it's not in the list. UK Vehicle Data still works as a fallback if its key is ever added
 - **v1.23.0** (21 Dec 2026): Events page (`#events`): upcoming meets, shows, cruises and track days grouped by month, with map and Add to calendar links. "Got an event coming up? Add it free" form for signed-in spotters (at most 5 waiting each). Events wait in Review for approval; admins can take a live one down. Links in the desktop menu, a calendar button in the phone header, the footer and the Me page
 - **v1.22.0** (20 Dec 2026): Google Analytics (G-ERRJY16GZQ) on every page, through `analytics.js`. It only loads after a visitor taps Accept on the cookie banner (UK law). Cookie and privacy policies updated, with a "change your analytics choice" link on the cookie page

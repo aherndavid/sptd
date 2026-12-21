@@ -186,32 +186,12 @@
             <section id="view-spot" class="view hidden flex-col gap-5 p-4 lg:w-full lg:max-w-2xl lg:mx-auto lg:pt-10">
                 <div>
                     <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Spot a car</h1>
-                    <p class="text-base text-slate-300 mt-2">Photos, the car, roughly where. That's it.</p>
+                    <p class="text-base text-slate-300 mt-2">The car, your photos, roughly where. That's it.</p>
                 </div>
 
-                <!-- 1. Photos -->
+                <!-- 1. Car -->
                 <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="font-display uppercase text-2xl tracking-wide flex items-center"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">1</span>Photos</h2>
-                        <span class="text-base font-bold text-slate-300"><span id="photo-count">0</span> of 4</span>
-                    </div>
-                    <div id="photo-grid" class="grid grid-cols-4 gap-2 mb-3"></div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-neon-blue text-slate-900 font-bold text-lg rounded-xl py-4 active:scale-95 transition-transform">
-                            <i class="ph-fill ph-camera text-lg"></i> Take photo
-                            <input id="in-camera" type="file" accept="image/*" capture="environment" class="sr-only">
-                        </label>
-                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-slate-700 text-white font-bold text-lg rounded-xl py-4 active:scale-95 transition-transform">
-                            <i class="ph ph-images text-lg"></i> Choose
-                            <input id="in-library" type="file" accept="image/*" multiple class="sr-only">
-                        </label>
-                    </div>
-                    <p class="text-sm text-slate-300 mt-4 leading-snug"><i class="ph-fill ph-shield-check text-neon-green"></i> Tap a photo to blur the number plate and anyone nearby. Hidden location data in the photo is removed before it leaves your phone.</p>
-                </div>
-
-                <!-- 2. Car -->
-                <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
-                    <h2 class="font-display uppercase text-2xl tracking-wide flex items-center mb-4"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">2</span>Which car?</h2>
+                    <h2 class="font-display uppercase text-2xl tracking-wide flex items-center mb-4"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">1</span>Which car?</h2>
                     <div id="car-picked" class="hidden items-center gap-3 bg-slate-900 rounded-xl p-2 mb-2"></div>
                     <div id="car-search-wrap">
                         <form id="plate-form" class="flex gap-2 mb-2" novalidate>
@@ -232,6 +212,26 @@
                         <input id="car-model" type="text" placeholder="Model (e.g. T.50)" maxlength="80" class="bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
                         <p class="col-span-2 text-sm text-slate-300">New cars get added to the list when your spot is approved.</p>
                     </div>
+                </div>
+
+                <!-- 2. Photos -->
+                <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-display uppercase text-2xl tracking-wide flex items-center"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">2</span>Photos</h2>
+                        <span class="text-base font-bold text-slate-300"><span id="photo-count">0</span> of 4</span>
+                    </div>
+                    <div id="photo-grid" class="grid grid-cols-4 gap-2 mb-3"></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-neon-blue text-slate-900 font-bold text-lg rounded-xl py-4 active:scale-95 transition-transform">
+                            <i class="ph-fill ph-camera text-lg"></i> Take photo
+                            <input id="in-camera" type="file" accept="image/*" capture="environment" class="sr-only">
+                        </label>
+                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-slate-700 text-white font-bold text-lg rounded-xl py-4 active:scale-95 transition-transform">
+                            <i class="ph ph-images text-lg"></i> Choose
+                            <input id="in-library" type="file" accept="image/*" multiple class="sr-only">
+                        </label>
+                    </div>
+                    <p class="text-sm text-slate-300 mt-4 leading-snug"><i class="ph-fill ph-shield-check text-neon-green"></i> Tap a photo to blur the number plate and anyone nearby. Hidden location data in the photo is removed before it leaves your phone.</p>
                 </div>
 
                 <!-- 3. Where -->
@@ -671,7 +671,7 @@
         }
 
         const SITE = {
-            version: '1.24.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.24.4',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -2198,8 +2198,8 @@
             const make = pickedCar ? pickedCar.make : $('car-make').value.trim();
             const model = pickedCar ? [pickedCar.model, pickedCar.variant].filter(Boolean).join(' ') : $('car-model').value.trim();
             const area = $('spot-area').value.trim();
-            if (!shots.length) return spotFormError('Add at least one photo.');
             if (!make || !model) return spotFormError('Pick the car, or type its make and model.');
+            if (!shots.length) return spotFormError('Add at least one photo.');
             if (area.length < 2) return spotFormError('Add roughly where you saw it.');
             if (!$('chk-blur').checked || !$('chk-rules').checked) return spotFormError('Tick both boxes to confirm the rules.');
             if (!profile?.username) { toast('Pick a spotter name first'); location.hash = '#profile'; return; }

@@ -5,7 +5,7 @@
 ## What's on the site
 
 - **Feed** (`/#feed`): approved spots, newest first. Anyone can look; no sign-in needed.
-- **Spot** (camera button): photos (up to 4), which car, roughly where, two rule ticks, **Send for approval**. Sign-in needed.
+- **Spot** (camera button): which car, photos (up to 4), roughly where, two rule ticks, **Send for approval**. Sign-in needed.
 - **Car page** (`/#car/<slug>`): the Collection picture, a **Fact sheet** link to carbonography.co.uk, and every spot of that car. This is the link for Instagram posts.
 - **Spot page** (`/#s/<id>`): one spot, all its photos, Share.
 - **Top**: leaderboard. **Rules**: the spotting rules. **Me**: spotter name, points, my spots with their status.
@@ -60,7 +60,7 @@ Supabase → Authentication → **URL Configuration** → Redirect URLs → add 
 ## 4. Test
 
 1. Open the site, sign in, go to **Me** and pick a spotter name.
-2. Camera button → add a photo → blur → pick a car → **Use my location** → tick both → **Send for approval**.
+2. Camera button → pick a car → add a photo → blur → **Use my location** → tick both → **Send for approval**.
 3. The pink badge shows 1 (and the alert email arrives). Tap it → **Approve**.
 4. The spot is on the Feed; your points show in the header (60 if it's the first of that car).
 

@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.38.0)
+Last updated: 22 Dec 2026 (v1.39.0)
 
 ## David to do
 
@@ -26,6 +26,7 @@ Last updated: 22 Dec 2026 (v1.38.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.39.0" "Site" "The shop now has a row for men's and a row for ladies"`
   - `npm run log -- "1.38.0" "Site" "New in the shop: men's and women's sweatshirts and a navy long sleeve tee, plus a back photo for the women's tee"`
   - `npm run log -- "1.37.2" "Site" "Women's tee added to the shop"`
   - `npm run log -- "1.37.1" "Site" "Sticker pack taken out of the shop"`
@@ -80,6 +81,7 @@ Last updated: 22 Dec 2026 (v1.38.0)
 ## Done
 
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
+- **v1.39.0** (22 Dec 2026): shop split into rows: Men's (zip hoodie, sweatshirt, long sleeve tee), Ladies (sweatshirt, tee) and For everyone (beanie). Set by `group` in `MERCH`
 - **v1.38.0** (22 Dec 2026): sweatshirts (men's and women's) and navy long sleeve tee added to the shop, back photo added to the women's tee. Lamborghini-print photos removed by David, so the hoodie shows its front only and the men's short sleeve tee is hidden until its new front arrives. Three to a row on desktop
 - **v1.37.2** (22 Dec 2026): women's tee added to the shop, back to four in a row on desktop
 - **v1.37.1** (22 Dec 2026): sticker pack taken out of the shop; three items to a row on desktop

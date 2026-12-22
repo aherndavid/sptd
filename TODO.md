@@ -3,11 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.37.1)
+Last updated: 22 Dec 2026 (v1.37.2)
 
 ## David to do
 
-- [ ] **Shop prices**: send the price for the hoodie, men's tee and beanie, plus the women's tee photo. No prices show until then
+- [ ] **Shop prices**: send the price for the hoodie, men's tee, women's tee and beanie. No prices show until then
 - [ ] **Fix the stuck blur** (22 Dec: two test spots never got past "Blurring"; the upload is fast, so it's the function or the blur service)
   - Done 22 Dec: the grants SQL was run, and the new `sptd-blur` was deployed. Still stuck after that: the log only showed "booted" and "shutdown"
   - Now: v1.36.3 sends files of about 1 MB instead of up to 2.9 MB. Try one photo from the desktop, and the same one from the phone
@@ -24,6 +24,7 @@ Last updated: 22 Dec 2026 (v1.37.1)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.37.2" "Site" "Women's tee added to the shop"`
   - `npm run log -- "1.37.1" "Site" "Sticker pack taken out of the shop"`
   - `npm run log -- "1.37.0" "Site" "Real merch photos in the shop: zip hoodie, men's tee and beanie"`
   - `npm run log -- "1.36.1" "Spotting" "Sending a spot shows upload progress, waits longer for the blur, and says which part went wrong"`
@@ -75,6 +76,7 @@ Last updated: 22 Dec 2026 (v1.37.1)
 
 ## Done
 
+- **v1.37.2** (22 Dec 2026): women's tee added to the shop, back to four in a row on desktop
 - **v1.37.1** (22 Dec 2026): sticker pack taken out of the shop; three items to a row on desktop
 - **v1.37.0** (22 Dec 2026): real merch photos in the shop: zip hoodie (front and back), men's tee and beanie, on off-white tiles. Placeholder prices taken off. The site uses the square `.webp` copies in `Assets/merch/`, made from David's originals beside them
 - **v1.36.3** (22 Dec 2026): photos are sent at about 1 MB and up to 1,800 px (were up to 2.9 MB and 2,000 px), to see if that stops the blur getting stuck

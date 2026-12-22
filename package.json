@@ -1,6 +1,6 @@
 {
   "name": "sptd",
-  "version": "1.42.0",
+  "version": "1.42.1",
   "description": "SPTD car spotting app - www.sptd.uk",
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./styles.css --minify && node scripts/stamp-version.mjs",

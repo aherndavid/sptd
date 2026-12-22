@@ -5,6 +5,10 @@
 @layer base {
   html, body { overflow: hidden; overscroll-behavior: none; }
   body { background-color: #0A0A0A; }
+  /* iPhones give date and time boxes their own minimum width and height: make them fit the form like the rest */
+  input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; min-height: calc(1.5em + 1.5rem + 4px); color-scheme: dark; }
+  input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-date-and-time-value { text-align: left; }
+  select { color-scheme: dark; }
   /* v1.33.0: upright Barlow Condensed headings; only the logo is slanted */
   h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-synthesis: none; text-transform: uppercase; letter-spacing: 0.01em; }
 }

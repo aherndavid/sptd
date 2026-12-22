@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.35.1)
+Last updated: 22 Dec 2026 (v1.36.0)
 
 ## David to do
 
@@ -21,6 +21,7 @@ Last updated: 22 Dec 2026 (v1.35.1)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.36.0" "Feed" "Spots now show the car's stats from its fact sheet: headline facts in the feed, and power, speed, weight and more on the spot page"`
   - `npm run log -- "1.35.1" "Spotting" "If blurring a photo gets no answer, it stops after 45 seconds and lets you try again"`
   - `npm run log -- "1.35.0" "Site" "New spotted Lamborghini video and photo on the login page, portrait on phones and landscape on desktop"`
   - `npm run log -- "1.34.1" "Site" "Yellow Lamborghini video taken off the mobile login page"`
@@ -68,6 +69,7 @@ Last updated: 22 Dec 2026 (v1.35.1)
 
 ## Done
 
+- **v1.36.0** (22 Dec 2026): spots show the car's stats from its fact sheet: three headline facts on the feed card, and a stats panel with a link to the full sheet on the spot page. Cars typed in by hand have no fact sheet, so they show none
 - **v1.35.1** (22 Dec 2026): blurring a photo stops after 45 seconds with a clear message, and keeps the photos, instead of saying "Blurring" forever
 - **v1.35.0** (22 Dec 2026): sign-in screen shows the spotted Lamborghini: the video plays once, then the photo for a minute, then the video again (portrait on phones, landscape on desktop). The site uses the small silent copies (`Assets/spotted-lambo-*-web.mp4` and `.webp`), made from David's originals beside them. All spotted Ferrari photos removed, and the link preview is now the Lamborghini (`Assets/sptd-share.jpg`)
 - **v1.34.1** (22 Dec 2026): yellow Lamborghini video removed from the mobile sign-in screen, which now just shows the photo

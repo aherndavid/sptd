@@ -3,12 +3,12 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.42.4)
+Last updated: 22 Dec 2026 (v1.42.5)
 
 ## David to do
 
 - [ ] **Shop prices**: send the price for the men's and ladies hoodies, sweatshirts, acid wash sweater, long sleeve tee, men's and ladies tees and beanie. No prices show until then
-- [ ] **Shop photos still to come**: a new hoodie back, and backs for the two sweatshirts and the acid wash sweater
+- [ ] **Shop photos still to come**: a new hoodie back, and backs for the ladies sweatshirt and the acid wash long sleeve tee
 - [ ] **Fix the stuck blur**. Cause found 22 Dec: the function can't find the `PLATE_RECOGNIZER_TOKEN` secret (missing, empty or misspelt), and its answer got lost because it replied before taking in the photo
   1. Supabase, Edge Functions, Secrets: add `PLATE_RECOGNIZER_TOKEN` with the API token from the david@dpaul.studio Plate Recognizer account
   2. Edge Functions, `sptd-blur`, Code: replace it all with `supabase/functions/sptd-blur/index.ts` and deploy, so errors like this show on the page
@@ -26,6 +26,7 @@ Last updated: 22 Dec 2026 (v1.42.4)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.42.5" "Site" "Back photo added for the men's sweatshirt"`
   - `npm run log -- "1.42.4" "Site" "New photo for the men's sweatshirt, showing the crew neck and sleeve logo"`
   - `npm run log -- "1.42.3" "Site" "Acid wash sweater renamed to Men's Acid Wash Long Sleeve Tee"`
   - `npm run log -- "1.42.2" "Site" "Men's long sleeve tee now shows as black in the shop, not navy"`
@@ -85,6 +86,7 @@ Last updated: 22 Dec 2026 (v1.42.4)
 ## Done
 
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
+- **v1.42.5** (22 Dec 2026): back photo added for the men's sweatshirt
 - **v1.42.4** (22 Dec 2026): men's sweatshirt photo and description now match the real one (crew neck, SPTD on the sleeve)
 - **v1.42.3** (22 Dec 2026): acid wash sweater renamed Men's Acid Wash Long Sleeve Tee, as it's a T-shirt
 - **v1.42.2** (22 Dec 2026): men's long sleeve tee is black, not navy: photos recoloured and description changed

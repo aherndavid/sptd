@@ -3,10 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 21 Dec 2026 (v1.34.0)
+Last updated: 22 Dec 2026 (v1.34.1)
 
 ## David to do
 
+- [ ] **Send the two new Lamborghini photos** (portrait for the mobile sign-in screen, landscape for desktop). Then the spotted Ferrari photos come out of the site and `Assets/`
 - [ ] **Make david@sptd.uk the only admin**: sign in to the site as david@sptd.uk first, then in the Supabase SQL editor paste and run `supabase/migrations/20261221f_sptd_one_admin.sql`. It should list david@sptd.uk only
   - Afterwards: `npm run log -- "1.26.1" "Admin" "david@sptd.uk is the only admin"`
 - [ ] **Switch on the 3-hour delay on posts**: Supabase SQL editor, paste and run `supabase/migrations/20261221e_sptd_post_delay.sql`
@@ -20,6 +21,7 @@ Last updated: 21 Dec 2026 (v1.34.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.34.1" "Site" "Yellow Lamborghini video taken off the mobile login page"`
   - `npm run log -- "1.34.0" "Site" "New colours: black, greys and off-white, with only the logo in colour"`
   - `npm run log -- "1.33.1" "Site" "Updates now show properly straight away, instead of mixing with old saved styling"`
   - `npm run log -- "1.33.0" "Site" "Cleaner upright font across the site, with only the SPTD logo slanted"`
@@ -64,6 +66,7 @@ Last updated: 21 Dec 2026 (v1.34.0)
 
 ## Done
 
+- **v1.34.1** (22 Dec 2026): yellow Lamborghini video removed from the mobile sign-in screen, which now just shows the photo
 - **v1.34.0** (21 Dec 2026): colours changed to black, greys and off-white. Only the TD in the logo keeps its colour; errors stay red. David is trying it out. To go back, the old colours are noted in tailwind.config.js and the v1.33.1 commit
 - **v1.33.1** (21 Dec 2026): browsers now fetch the new styles with every version, so an update can't show with old styling
 - **v1.33.0** (21 Dec 2026): font changed from slanted Kanit to upright Barlow and Barlow Condensed, which looks more professional. Only the logo is slanted now

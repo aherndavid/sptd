@@ -3,11 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.36.0)
+Last updated: 22 Dec 2026 (v1.36.1)
 
 ## David to do
 
-- [ ] **Slow blur**: a test spot on 22 Dec sat on "Blurring photo 1 of 1" for over a minute. Cause not known yet: check Supabase, Edge Functions, `sptd-blur`, Logs
+- [ ] **Slow blur**: a test spot on 22 Dec sat on "Blurring photo 1 of 1" for over a minute, and a second one (4 photos) timed out at 45 seconds. Cause not known yet: check Supabase, Edge Functions, `sptd-blur`, Logs
 - [ ] **Make david@sptd.uk the only admin**: sign in to the site as david@sptd.uk first, then in the Supabase SQL editor paste and run `supabase/migrations/20261221f_sptd_one_admin.sql`. It should list david@sptd.uk only
   - Afterwards: `npm run log -- "1.26.1" "Admin" "david@sptd.uk is the only admin"`
 - [ ] **Switch on the 3-hour delay on posts**: Supabase SQL editor, paste and run `supabase/migrations/20261221e_sptd_post_delay.sql`
@@ -21,6 +21,7 @@ Last updated: 22 Dec 2026 (v1.36.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.36.1" "Spotting" "Sending a spot shows upload progress, waits longer for the blur, and says which part went wrong"`
   - `npm run log -- "1.36.0" "Feed" "Spots now show the car's stats from its fact sheet: headline facts in the feed, and power, speed, weight and more on the spot page"`
   - `npm run log -- "1.35.1" "Spotting" "If blurring a photo gets no answer, it stops after 45 seconds and lets you try again"`
   - `npm run log -- "1.35.0" "Site" "New spotted Lamborghini video and photo on the login page, portrait on phones and landscape on desktop"`
@@ -69,6 +70,7 @@ Last updated: 22 Dec 2026 (v1.36.0)
 
 ## Done
 
+- **v1.36.1** (22 Dec 2026): sending a spot shows upload progress, allows 75 seconds for the blur (was 45 for upload and blur together), and the error says whether the upload or the blur failed
 - **v1.36.0** (22 Dec 2026): spots show the car's stats from its fact sheet: three headline facts on the feed card, and a stats panel with a link to the full sheet on the spot page. Cars typed in by hand have no fact sheet, so they show none
 - **v1.35.1** (22 Dec 2026): blurring a photo stops after 45 seconds with a clear message, and keeps the photos, instead of saying "Blurring" forever
 - **v1.35.0** (22 Dec 2026): sign-in screen shows the spotted Lamborghini: the video plays once, then the photo for a minute, then the video again (portrait on phones, landscape on desktop). The site uses the small silent copies (`Assets/spotted-lambo-*-web.mp4` and `.webp`), made from David's originals beside them. All spotted Ferrari photos removed, and the link preview is now the Lamborghini (`Assets/sptd-share.jpg`)

@@ -15,6 +15,7 @@ create index if not exists sptd_photo_blurs_user_time on public.sptd_photo_blurs
 create index if not exists sptd_photo_blurs_path on public.sptd_photo_blurs (path);
 alter table public.sptd_photo_blurs enable row level security;
 revoke all on public.sptd_photo_blurs from anon, authenticated;
+grant all on public.sptd_photo_blurs to service_role;
 grant select on public.sptd_photo_blurs to authenticated;
 drop policy if exists "admins read blurs" on public.sptd_photo_blurs;
 create policy "admins read blurs" on public.sptd_photo_blurs

@@ -1,7 +1,7 @@
 // sptd-blur: the only way a spotter's photo gets into storage. Verify JWT: ON.
 // The photo arrives here, number plates and faces are blurred, and only the blurred copy is saved.
 // If the blur fails for any reason, nothing is saved and the spotter is asked to try again.
-// Secret: PLATE_RECOGNIZER_TOKEN. Optional: BLUR_DAILY_LIMIT (photos per spotter per day, default 40).
+// The logs show how long each step took. Secret: PLATE_RECOGNIZER_TOKEN. Optional: BLUR_DAILY_LIMIT (photos per spotter per day, default 40).
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const ORIGINS = (Deno.env.get('SPTD_ORIGINS') || 'https://www.sptd.uk,https://sptd.uk,http://localhost:8001').split(',');
@@ -11,30 +11,42 @@ const BUCKET = 'sptd-spots';
 const FAILED = 'Couldn\'t blur that photo, so it wasn\'t sent. Try again in a minute.';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
+const BLUR_URL = Deno.env.get('BLUR_API_URL') || 'https://blur.platerecognizer.com/v1/blur';
+
+// Every step has a time limit and is timed in the logs, so nothing can hang and the log shows which step was slow.
+async function step<T>(name: string, secs: number, work: PromiseLike<T>): Promise<T> {
+  const t0 = Date.now();
+  let timer = 0;
+  const late = new Promise<never>((_, no) => { timer = setTimeout(() => no(new Error(`${name}: no answer after ${secs}s`)), secs * 1000); });
+  try { return await Promise.race([work, late]); }
+  finally { clearTimeout(timer); console.log(`sptd-blur ${name}: ${((Date.now() - t0) / 1000).toFixed(1)}s`); }
+}
+
 type Blurred = { image: Uint8Array; plates: number; faces: number };
 
 // ---------- The blur provider. To change provider, rewrite this one function. ----------
 // Must return the blurred JPEG, or throw. Never return the original.
 async function blurPhoto(photo: Uint8Array): Promise<Blurred> {
   const token = Deno.env.get('PLATE_RECOGNIZER_TOKEN')!;
-  let res: Response;
-  for (let attempt = 1; ; attempt++) {
+  // One try: send the photo and read the whole answer. A fresh request each time.
+  const ask = async () => {
     const form = new FormData();
     form.append('upload', new Blob([photo], { type: 'image/jpeg' }), 'photo.jpg');
     form.append('plates', '10');   // 1 to 10, 10 is the strongest blur
     form.append('faces', '10');
-    res = await fetch('https://blur.platerecognizer.com/v1/blur', {
-      method: 'POST',
-      headers: { Authorization: `Token ${token}` },
-      body: form,
-      signal: AbortSignal.timeout(30_000),
-    });
-    if (res.status !== 429 || attempt === 3) break;
-    await res.body?.cancel();
-    await new Promise((r) => setTimeout(r, 1200 * attempt));   // too many at once: wait, then try again
+    const res = await fetch(BLUR_URL, { method: 'POST', headers: { Authorization: `Token ${token}` }, body: form, signal: AbortSignal.timeout(26_000) });
+    return { ok: res.ok, status: res.status, text: await res.text() };
+  };
+  let res: Awaited<ReturnType<typeof ask>> | null = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try { res = await step(`blur service, try ${attempt}`, 25, ask()); }
+    catch (e) { if (attempt === 2) throw e; console.error('sptd-blur trying again:', (e as Error).message); continue; }
+    if (res.status !== 429 && res.status < 500) break;
+    if (attempt === 1) await new Promise((r) => setTimeout(r, 1500));   // busy: wait, then try once more
   }
-  if (!res.ok) throw new Error(`provider status ${res.status}`);
-  const data = await res.json();
+  if (!res) throw new Error('blur service: no answer');
+  if (!res.ok) throw new Error(`blur service status ${res.status}: ${res.text.slice(0, 200)}`);
+  const data = JSON.parse(res.text);
   if (!Array.isArray(data?.plates) || !Array.isArray(data?.faces) || !data?.blur?.base64) throw new Error('provider sent no blurred photo');
   const image = Uint8Array.from(atob(data.blur.base64), (c) => c.charCodeAt(0));
   return { image, plates: data.plates.length, faces: data.faces.length };
@@ -63,10 +75,10 @@ Deno.serve(async (req) => {
 
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const jwt = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-    const { data: { user } } = await admin.auth.getUser(jwt);
+    const { data: { user } } = await step('sign-in check', 10, admin.auth.getUser(jwt));
     if (!user) return reply({ error: 'Sign in first' }, 401);
 
-    const form = await req.formData().catch(() => null);
+    const form = await step('receiving photo', 60, req.formData()).catch(() => null);
     const spot = String(form?.get('spot') || '');
     const n = String(form?.get('n') || '');
     const file = form?.get('photo');
@@ -76,28 +88,28 @@ Deno.serve(async (req) => {
     if (!isJpeg(photo)) return reply({ error: 'That photo couldn\'t be read.' }, 400);
 
     // Photos can't be added to or swapped on a spot that has already been sent.
-    const { data: sent, error: sentErr } = await admin.from('sptd_spots').select('id').eq('id', spot).maybeSingle();
+    const { data: sent, error: sentErr } = await step('spot check', 10, admin.from('sptd_spots').select('id').eq('id', spot).maybeSingle());
     if (sentErr) throw new Error('spot check: ' + sentErr.message);
     if (sent) return reply({ error: 'That spot has already been sent.' }, 409);
 
     // Daily limit per spotter, because every photo uses up the monthly allowance.
     const since = new Date(Date.now() - 864e5).toISOString();
-    const { count, error: countErr } = await admin.from('sptd_photo_blurs').select('id', { count: 'exact', head: true })
-      .eq('user_id', user.id).gte('created_at', since);
+    const { count, error: countErr } = await step('limit check', 10, admin.from('sptd_photo_blurs').select('id', { count: 'exact' })
+      .eq('user_id', user.id).gte('created_at', since).limit(1));   // not head: true, which hides the reason for an error
     if (countErr) throw new Error('limit check: ' + countErr.message);
     if ((count || 0) >= LIMIT) return reply({ error: 'That\'s enough photos for today. Come back tomorrow.' }, 429);
     const path = `${user.id}/${spot}/${n}.jpg`;
-    const { data: row, error: rowErr } = await admin.from('sptd_photo_blurs').insert({ user_id: user.id, path }).select('id').single();
+    const { data: row, error: rowErr } = await step('log', 10, admin.from('sptd_photo_blurs').insert({ user_id: user.id, path }).select('id').single());
     if (rowErr) throw new Error('log: ' + rowErr.message);
 
     const out = await blurPhoto(photo);
     if (!isJpeg(out.image)) throw new Error('blurred photo is not a JPEG');
     if (out.plates + out.faces > 0 && same(out.image, photo)) throw new Error('photo came back unchanged');
 
-    const { error: upErr } = await admin.storage.from(BUCKET).upload(path, out.image, { contentType: 'image/jpeg', upsert: false });
+    const { error: upErr } = await step('saving', 20, admin.storage.from(BUCKET).upload(path, out.image, { contentType: 'image/jpeg', upsert: false }));
     if (upErr) throw new Error('save: ' + upErr.message);
     // If this fails the counts stay empty, and Review shows "Check the plate".
-    await admin.from('sptd_photo_blurs').update({ plates: out.plates, faces: out.faces }).eq('id', row.id);
+    await step('counts', 5, admin.from('sptd_photo_blurs').update({ plates: out.plates, faces: out.faces }).eq('id', row.id)).catch(() => null);
     return reply({ path, plates: out.plates, faces: out.faces });
   } catch (e) {
     console.error('sptd-blur failed:', (e as Error).message);

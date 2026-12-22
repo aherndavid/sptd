@@ -8,3 +8,4 @@ create table if not exists public.sptd_plate_lookups (
 create index if not exists sptd_plate_lookups_user_time on public.sptd_plate_lookups (user_id, looked_at desc);
 alter table public.sptd_plate_lookups enable row level security;
 revoke all on public.sptd_plate_lookups from anon, authenticated;
+grant all on public.sptd_plate_lookups to service_role;

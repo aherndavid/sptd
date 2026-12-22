@@ -3,11 +3,14 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.36.1)
+Last updated: 22 Dec 2026 (v1.36.2)
 
 ## David to do
 
-- [ ] **Slow blur**: a test spot on 22 Dec sat on "Blurring photo 1 of 1" for over a minute, and a second one (4 photos) timed out at 45 seconds. Cause not known yet: check Supabase, Edge Functions, `sptd-blur`, Logs
+- [ ] **Fix the stuck blur** (22 Dec: two test spots never got past "Blurring"; the upload is fast, so it's the function or the blur service)
+  1. Supabase SQL editor: paste and run `supabase/migrations/20261222_sptd_service_grants.sql` (also fixes "permission denied for table sptd_plate_lookups", which meant the plate lookup's daily limit wasn't being counted)
+  2. Supabase, Edge Functions, `sptd-blur`, Code: replace it all with `supabase/functions/sptd-blur/index.ts` and deploy
+  3. Send one photo. If it fails, the function's log shows how long each step took and which one failed
 - [ ] **Make david@sptd.uk the only admin**: sign in to the site as david@sptd.uk first, then in the Supabase SQL editor paste and run `supabase/migrations/20261221f_sptd_one_admin.sql`. It should list david@sptd.uk only
   - Afterwards: `npm run log -- "1.26.1" "Admin" "david@sptd.uk is the only admin"`
 - [ ] **Switch on the 3-hour delay on posts**: Supabase SQL editor, paste and run `supabase/migrations/20261221e_sptd_post_delay.sql`
@@ -70,6 +73,7 @@ Last updated: 22 Dec 2026 (v1.36.1)
 
 ## Done
 
+- **v1.36.2** (22 Dec 2026, needs David to run the SQL and redeploy the function): every step of the blur function has a time limit and is timed in the logs, a blur that stalls is tried once more, and the edge functions get access to all SPTD tables
 - **v1.36.1** (22 Dec 2026): sending a spot shows upload progress, allows 75 seconds for the blur (was 45 for upload and blur together), and the error says whether the upload or the blur failed
 - **v1.36.0** (22 Dec 2026): spots show the car's stats from its fact sheet: three headline facts on the feed card, and a stats panel with a link to the full sheet on the spot page. Cars typed in by hand have no fact sheet, so they show none
 - **v1.35.1** (22 Dec 2026): blurring a photo stops after 45 seconds with a clear message, and keeps the photos, instead of saying "Blurring" forever

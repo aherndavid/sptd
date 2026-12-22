@@ -3,11 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.42.5)
+Last updated: 22 Dec 2026 (v1.43.0)
 
 ## David to do
 
-- [ ] **Shop prices**: send the price for the men's and ladies hoodies, sweatshirts, acid wash sweater, long sleeve tee, men's and ladies tees and beanie. No prices show until then
+- [ ] **Shop descriptions**: send the fabric details for each item from its Tapstitch page, for the full descriptions
 - [ ] **Shop photos still to come**: a new hoodie back, and backs for the ladies sweatshirt and the acid wash long sleeve tee
 - [ ] **Fix the stuck blur**. Cause found 22 Dec: the function can't find the `PLATE_RECOGNIZER_TOKEN` secret (missing, empty or misspelt), and its answer got lost because it replied before taking in the photo
   1. Supabase, Edge Functions, Secrets: add `PLATE_RECOGNIZER_TOKEN` with the API token from the david@dpaul.studio Plate Recognizer account
@@ -18,7 +18,6 @@ Last updated: 22 Dec 2026 (v1.42.5)
 - [ ] **Switch on the 3-hour delay on posts**: Supabase SQL editor, paste and run `supabase/migrations/20261221e_sptd_post_delay.sql`
 - [ ] **Switch on the Events page** (v1.23.0): Supabase SQL editor, paste and run `supabase/migrations/20261221b_sptd_events.sql`. Until then the Events page says "Events are coming soon" and nobody can add one. After that, new events show at the top of Review (the pink tick in the header counts them too)
 - [ ] **Shop: Stripe links and photos** (v1.15.0): make a Payment Link for each item in Stripe (shipping address on, a Size dropdown for clothes) and send them over, or paste them into `MERCH` in index.html. Photos go in `Assets/merch/` as see-through WebPs. Steps in SETUP.md. Until then everything shows "Coming soon"
-- [ ] **Check the shop prices** (placeholders: hoodie £45, tee £25, cap £20, stickers £5)
 - [ ] **Switch on rarity points and the once-a-month name limit** (one file): Supabase SQL editor, paste and run `supabase/migrations/20261221_sptd_catchup.sql`. It replaces running `20261219b_sptd_rarity.sql` and `20261220_sptd_rename_limit.sql` separately (the rarity file on its own would now clash with the likes update). Until then, approving gives a flat 10 points, the rarity filter doesn't show, and names can be changed any time
 - [ ] **Switch on the number plate lookup with your DVLA key** (v1.24.0). Steps in SETUP.md under "Number plate lookup":
   1. Supabase SQL editor: run `supabase/migrations/20261218d_sptd_plate_lookups.sql` (skip if already run)
@@ -26,6 +25,7 @@ Last updated: 22 Dec 2026 (v1.42.5)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.43.0" "Site" "Shop now shows prices, sizes, how each item fits, and a size guide in inches and centimetres"`
   - `npm run log -- "1.42.5" "Site" "Back photo added for the men's sweatshirt"`
   - `npm run log -- "1.42.4" "Site" "New photo for the men's sweatshirt, showing the crew neck and sleeve logo"`
   - `npm run log -- "1.42.3" "Site" "Acid wash sweater renamed to Men's Acid Wash Long Sleeve Tee"`
@@ -86,6 +86,7 @@ Last updated: 22 Dec 2026 (v1.42.5)
 ## Done
 
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
+- **v1.43.0** (22 Dec 2026): shop shows prices, sizes, a fit note and a size guide (inches or centimetres) for each item, and the 3 week delivery time for the made to order clothes. Still "Coming soon" until the Stripe links are in
 - **v1.42.5** (22 Dec 2026): back photo added for the men's sweatshirt
 - **v1.42.4** (22 Dec 2026): men's sweatshirt photo and description now match the real one (crew neck, SPTD on the sleeve)
 - **v1.42.3** (22 Dec 2026): acid wash sweater renamed Men's Acid Wash Long Sleeve Tee, as it's a T-shirt

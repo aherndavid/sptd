@@ -138,8 +138,8 @@ Profile photos don't go through the blur.
 
 The shop page (`#shop`) needs no server: each item's Buy button opens a Stripe Payment Link.
 
-1. Stripe dashboard → Product catalogue: add each item (hoodie, tee, cap, sticker pack) with its price
-2. Payment Links → New for each one. Under options: collect shipping addresses (UK), and for clothes add a custom field "Size" (dropdown: S, M, L, XL, XXL)
+1. Stripe dashboard → Payment Links → New. Add the item as a product: one-off price in GBP, including VAT (UK delivery is in the price)
+2. Options: collect billing and shipping addresses, United Kingdom only. For clothes, add a custom field "Size" (dropdown). Leave "adjust quantity" off, as one size field can't cover two items
 3. Copy each link (https://buy.stripe.com/...) into `link` for that item in `MERCH` in index.html
 4. Photos: square WebPs on off-white (`#EFEBE3`) in `Assets/merch/`, listed in that item's `images` (first one shows first; swipe for the rest)
 

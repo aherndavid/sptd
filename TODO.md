@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.47.1)
+Last updated: 22 Dec 2026 (v1.47.2)
 
 ## David to do
 
@@ -26,6 +26,7 @@ Last updated: 22 Dec 2026 (v1.47.1)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.47.2" "Site" "Off-white boxes back behind the merch photos"`
   - `npm run log -- "1.47.1" "Site" "Back button on fact sheets"`
   - `npm run log -- "1.47.0" "Feed" "Car pages put the real spots first, with a small library photo, and fact sheets are now dark"`
   - `npm run log -- "1.46.0" "Site" "Shop photos have no background now: the clothes sit straight on the dark page"`
@@ -95,6 +96,7 @@ Last updated: 22 Dec 2026 (v1.47.1)
 ## Done
 
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
+- **v1.47.2** (22 Dec 2026): off-white tiles back behind the merch photos, and the wallpaper back on the shop page. The see-through `cut-*.webp` copies are kept in `Assets/merch/`, unused
 - **v1.47.1** (22 Dec 2026): Back button on fact sheets. It stays in view as you scroll on a phone
 - **v1.47.0** (22 Dec 2026): on a car's page, spotters' photos come first and big, and the library photo is a small thumbnail by the name (still big if nobody has spotted it). Fact sheets and their posters are dark, with the logo's orange
 - **v1.46.0** (22 Dec 2026): merch photos cut out, no off-white tile. The wallpaper is off on the shop page so it doesn't show through

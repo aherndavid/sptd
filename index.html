@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css">
-    <link rel="stylesheet" href="styles.css?v=1.47.1">
+    <link rel="stylesheet" href="styles.css?v=1.47.2">
     <style>
         /* Frosted-glass login card */
         .glass-card {
@@ -38,7 +38,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.47.1" defer></script>
+<script src="analytics.js?v=1.47.2" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-screen h-dvh overflow-hidden antialiased">
 
@@ -65,7 +65,7 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.47.1" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.47.2" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -114,7 +114,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.47.1" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.47.2" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -559,7 +559,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.47.1" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.47.2" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -691,7 +691,7 @@
         }
 
         const SITE = {
-            version: '1.47.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.47.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -792,7 +792,7 @@
         }
 
         // ---------- Shop (#shop) ----------
-        // images: square see-through WebPs in Assets/merch/ (cut-*.webp), shown straight on the dark page.
+        // images: square WebPs in Assets/merch/ on the off-white of the tile (#EFEBE3), as the clothes are black.
         // price: leave it '' and no price shows. sizes and fit show under it; the size guides are in SIZE_GUIDES below.
         // Swipe left and right between them. With no images yet, an outline icon stands in.
         // link: the item's Stripe Payment Link (Stripe dashboard → Payment Links → New). Leave it '' and the
@@ -800,17 +800,17 @@
         // group: which row it sits in (see MERCH_ROWS).
         const MERCH_ROWS = [['mens', "Men's"], ['ladies', 'Ladies'], ['all', 'For everyone']];
         const MERCH = [
-            { id: 'hoodie',   group: 'mens', name: "Men's Zip Hoodie", blurb: 'Small logo on the chest',            price: '£49', sizes: 'S to 2XL', fit: 'Boxy, oversized fit with a shorter body. For a closer fit, go down a size or two.', icon: 'ph-hoodie',   images: ['cut-hoodie-front.webp'], link: '' },
-            { id: 'sweatshirt-mens', group: 'mens', name: "Men's Sweatshirt", blurb: 'Crew neck, SPTD on the sleeve', price: '£42', sizes: 'S to 2XL', fit: 'Oversized fit. Go down a size for a closer fit.', icon: 'ph-hoodie', images: ['cut-sweatshirt-mens-front.webp', 'cut-sweatshirt-mens-back.webp'], link: '' },
-            { id: 'hoodie-womens', group: 'ladies', name: 'Ladies Mineral Wash Hoodie', blurb: 'Zip up, big logo on the back', price: '£49', sizes: 'S to XL', fit: 'Cropped, relaxed fit. True to size.', icon: 'ph-hoodie', images: ['cut-hoodie-womens-front.webp', 'cut-hoodie-womens-back.webp'], link: '' },
-            { id: 'sweatshirt-womens', group: 'ladies', name: 'Ladies Sweatshirt', blurb: 'High neck, SPTD on the sleeve', price: '£42', sizes: 'S to L', fit: 'Oversized fit. Go down a size for a closer fit.', icon: 'ph-hoodie', images: ['cut-sweatshirt-womens-front.webp', 'cut-sweatshirt-womens-back.webp'], link: '' },
-            { id: 'acid-wash-mens', group: 'mens', name: "Men's Acid Wash Long Sleeve Tee", blurb: 'Washed black, SPTD on the sleeve', price: '£35', sizes: 'S to 2XL', fit: 'Oversized fit. Go down a size for a closer fit.', icon: 'ph-hoodie', images: ['cut-acid-wash-mens-front.webp'], link: '' },
-            { id: 'long-sleeve', group: 'mens', name: "Men's Long Sleeve Tee", blurb: 'Black, big logo on the front', price: '£30', sizes: 'S to 2XL', fit: 'Relaxed fit. True to size.', icon: 'ph-t-shirt', images: ['cut-long-sleeve-front.webp', 'cut-long-sleeve-back.webp'], link: '' },
-            { id: 'tee-mens', group: 'mens', name: "Men's Tee", blurb: 'Big logo on the front, SPTD on the sleeve', price: '£28', sizes: 'S to 3XL', fit: 'Regular fit. True to size.', icon: 'ph-t-shirt', images: ['cut-tee-mens-front.webp', 'cut-tee-mens-back.webp'], link: '' },
-            { id: 'jacket-womens', group: 'ladies', name: 'Ladies Sports Jacket', blurb: 'Full zip, big logo on the back', price: '£45', sizes: 'S to XL', fit: 'Fitted sports style, comes up small. Check the size guide before you order.', icon: 'ph-hoodie', images: ['cut-jacket-womens-front.webp', 'cut-jacket-womens-back.webp'], link: '' },
-            { id: 'tee-womens', group: 'ladies', name: 'Ladies Tee', blurb: 'Big logo on the front',        price: '£25', sizes: 'S to 3XL', fit: 'Very slim fit, comes up small. Go up two sizes and check the size guide.', icon: 'ph-t-shirt',  images: ['cut-tee-womens-front.webp', 'cut-tee-womens-back.webp'], link: '' },
-            { id: 'shorts-womens', group: 'ladies', name: 'Ladies Shorts', blurb: 'Drawstring waist, big logo on the leg', price: '£30', sizes: 'S to 2XL', fit: 'Short length, comes up small. Go up two sizes and check the size guide.', icon: 'ph-pants', images: ['cut-shorts-womens-front.webp', 'cut-shorts-womens-back.webp'], link: '' },
-            { id: 'beanie',   group: 'all', name: 'SPTD Beanie',     blurb: 'For cold days at the shows',         price: '£22', sizes: 'One size', fit: 'Unisex. One size fits most.', icon: 'ph-baseball-cap', images: ['cut-beanie-front.webp'], link: '' },
+            { id: 'hoodie',   group: 'mens', name: "Men's Zip Hoodie", blurb: 'Small logo on the chest',            price: '£49', sizes: 'S to 2XL', fit: 'Boxy, oversized fit with a shorter body. For a closer fit, go down a size or two.', icon: 'ph-hoodie',   images: ['hoodie-front.webp'], link: '' },
+            { id: 'sweatshirt-mens', group: 'mens', name: "Men's Sweatshirt", blurb: 'Crew neck, SPTD on the sleeve', price: '£42', sizes: 'S to 2XL', fit: 'Oversized fit. Go down a size for a closer fit.', icon: 'ph-hoodie', images: ['sweatshirt-mens-crew.webp', 'sweatshirt-mens-crew-back.webp'], link: '' },
+            { id: 'hoodie-womens', group: 'ladies', name: 'Ladies Mineral Wash Hoodie', blurb: 'Zip up, big logo on the back', price: '£49', sizes: 'S to XL', fit: 'Cropped, relaxed fit. True to size.', icon: 'ph-hoodie', images: ['hoodie-womens-front.webp', 'hoodie-womens-back.webp'], link: '' },
+            { id: 'sweatshirt-womens', group: 'ladies', name: 'Ladies Sweatshirt', blurb: 'High neck, SPTD on the sleeve', price: '£42', sizes: 'S to L', fit: 'Oversized fit. Go down a size for a closer fit.', icon: 'ph-hoodie', images: ['sweatshirt-womens-flat.webp', 'sweatshirt-womens-back.webp'], link: '' },
+            { id: 'acid-wash-mens', group: 'mens', name: "Men's Acid Wash Long Sleeve Tee", blurb: 'Washed black, SPTD on the sleeve', price: '£35', sizes: 'S to 2XL', fit: 'Oversized fit. Go down a size for a closer fit.', icon: 'ph-hoodie', images: ['acid-wash-mens-front.webp'], link: '' },
+            { id: 'long-sleeve', group: 'mens', name: "Men's Long Sleeve Tee", blurb: 'Black, big logo on the front', price: '£30', sizes: 'S to 2XL', fit: 'Relaxed fit. True to size.', icon: 'ph-t-shirt', images: ['long-sleeve-black-front.webp', 'long-sleeve-black-back.webp'], link: '' },
+            { id: 'tee-mens', group: 'mens', name: "Men's Tee", blurb: 'Big logo on the front, SPTD on the sleeve', price: '£28', sizes: 'S to 3XL', fit: 'Regular fit. True to size.', icon: 'ph-t-shirt', images: ['tee-mens-front.webp', 'tee-mens-sleeve-back.webp'], link: '' },
+            { id: 'jacket-womens', group: 'ladies', name: 'Ladies Sports Jacket', blurb: 'Full zip, big logo on the back', price: '£45', sizes: 'S to XL', fit: 'Fitted sports style, comes up small. Check the size guide before you order.', icon: 'ph-hoodie', images: ['jacket-womens-front.webp', 'jacket-womens-back.webp'], link: '' },
+            { id: 'tee-womens', group: 'ladies', name: 'Ladies Tee', blurb: 'Big logo on the front',        price: '£25', sizes: 'S to 3XL', fit: 'Very slim fit, comes up small. Go up two sizes and check the size guide.', icon: 'ph-t-shirt',  images: ['tee-womens.webp', 'tee-womens-back.webp'], link: '' },
+            { id: 'shorts-womens', group: 'ladies', name: 'Ladies Shorts', blurb: 'Drawstring waist, big logo on the leg', price: '£30', sizes: 'S to 2XL', fit: 'Short length, comes up small. Go up two sizes and check the size guide.', icon: 'ph-pants', images: ['shorts-womens-front.webp', 'shorts-womens-back.webp'], link: '' },
+            { id: 'beanie',   group: 'all', name: 'SPTD Beanie',     blurb: 'For cold days at the shows',         price: '£22', sizes: 'One size', fit: 'Unisex. One size fits most.', icon: 'ph-baseball-cap', images: ['beanie.webp'], link: '' },
         ];
         // Size guides, in inches, laid flat. The page works out the centimetres.
         // Tops: [size, length, chest across, shoulder, sleeve]. Shorts: [size, length, waist across, hips across].
@@ -858,12 +858,12 @@
                     ? m.images.map((f, i) => `<img src="Assets/merch/${esc(f)}" alt="${esc(m.name)}${m.images.length > 1 ? ', ' + (i + 1) + ' of ' + m.images.length : ''}" loading="lazy" draggable="false" class="w-full h-full shrink-0 snap-center object-contain select-none">`).join('')
                     : `<div class="w-full h-full shrink-0 flex items-center justify-center"><i class="ph ${m.icon} text-[140px] text-slate-500"></i></div>`;
                 const dots = m.images.length > 1
-                    ? `<div class="absolute bottom-0 inset-x-0 flex justify-center gap-1.5 pointer-events-none">${m.images.map((_, i) => `<span class="shop-dot w-2 h-2 rounded-full ${i ? 'bg-slate-600' : 'bg-white'}"></span>`).join('')}</div>`
+                    ? `<div class="absolute bottom-3 inset-x-0 flex justify-center gap-1.5 pointer-events-none">${m.images.map((_, i) => `<span class="shop-dot w-2 h-2 rounded-full ${i ? 'bg-slate-400' : 'bg-slate-900'}"></span>`).join('')}</div>`
                     : '';
                 return `
                 <article class="flex flex-col">
-                    <div class="group relative aspect-square overflow-hidden">
-                        <div class="shop-gallery flex w-full h-full pb-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar">${pics}</div>
+                    <div class="group relative aspect-square bg-white rounded-2xl overflow-hidden">
+                        <div class="shop-gallery flex w-full h-full overflow-x-auto snap-x snap-mandatory hide-scrollbar">${pics}</div>
                         ${dots}
                         ${m.images.length > 1 ? `<button type="button" class="strip-arrow hidden lg:flex pointer-events-auto absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-black/60 border border-white/15 text-white text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-dir="-1" aria-label="Previous photo"><i class="ph ph-caret-left"></i></button><button type="button" class="strip-arrow hidden lg:flex pointer-events-auto absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-black/60 border border-white/15 text-white text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-dir="1" aria-label="Next photo"><i class="ph ph-caret-right"></i></button>` : ''}
                     </div>
@@ -897,7 +897,7 @@
                 const dots = g.parentElement.querySelectorAll('.shop-dot');
                 if (dots.length) g.addEventListener('scroll', () => {
                     const i = Math.round(g.scrollLeft / g.clientWidth);
-                    dots.forEach((d, j) => { d.classList.toggle('bg-white', j === i); d.classList.toggle('bg-slate-600', j !== i); });
+                    dots.forEach((d, j) => { d.classList.toggle('bg-slate-900', j === i); d.classList.toggle('bg-slate-400', j !== i); });
                 }, { passive: true });
             });
         }
@@ -1117,7 +1117,6 @@
             const nav = navFor[name] && $('nav-' + navFor[name]);
             if (nav) { nav.classList.add('text-white'); nav.classList.remove('text-slate-500'); nav.setAttribute('aria-current', 'page'); }
             document.querySelectorAll('.dnav-btn').forEach((b) => { const on = b.id === 'dnav-' + navFor[name]; b.classList.toggle('text-white', on); b.classList.toggle('bg-slate-800', on); b.classList.toggle('text-slate-400', !on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
-            $('wallpaper').style.visibility = name === 'shop' ? 'hidden' : '';   // the see-through merch photos need a plain page behind them
             currentView = name;
         }
         window.addEventListener('hashchange', route);

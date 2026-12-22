@@ -141,6 +141,6 @@ The shop page (`#shop`) needs no server: each item's Buy button opens a Stripe P
 1. Stripe dashboard → Payment Links → New. Add the item as a product: one-off price in GBP, including VAT (UK delivery is in the price)
 2. Options: collect billing and shipping addresses, United Kingdom only. For clothes, add a custom field "Size" (dropdown). Leave "adjust quantity" off, as one size field can't cover two items
 3. Copy each link (https://buy.stripe.com/...) into `link` for that item in `MERCH` in index.html
-4. Photos: square see-through WebPs in `Assets/merch/`, listed in that item's `images` (first one shows first; swipe for the rest)
+4. Photos: square WebPs on off-white (`#EFEBE3`) in `Assets/merch/`, listed in that item's `images` (first one shows first; swipe for the rest)
 
 Payment links are public by design, so they're safe to commit. Never commit the Stripe secret key.

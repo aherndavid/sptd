@@ -34,6 +34,7 @@ async function blurPhoto(photo: Uint8Array): Promise<Blurred> {
     form.append('upload', new Blob([photo], { type: 'image/jpeg' }), 'photo.jpg');
     form.append('plates', '10');   // 1 to 10, 10 is the strongest blur
     form.append('faces', '10');
+    form.append('logo', '');       // empty = plain blur. Left out, they cover each plate with their own logo (PL8REC)
     const res = await fetch(BLUR_URL, { method: 'POST', headers: { Authorization: `Token ${token}` }, body: form, signal: AbortSignal.timeout(26_000) });
     return { ok: res.ok, status: res.status, text: await res.text() };
   };

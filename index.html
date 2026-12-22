@@ -14,14 +14,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css">
-    <link rel="stylesheet" href="styles.css?v=1.47.2">
+    <link rel="stylesheet" href="styles.css?v=1.48.0">
     <style>
         /* Frosted-glass login card */
         .glass-card {
             background: rgba(10, 10, 10, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 24px;
-            padding: 28px 24px;
+            border-radius: 20px;
+            padding: 14px 16px 12px;
             -webkit-backdrop-filter: blur(16px) saturate(140%);
             backdrop-filter: blur(16px) saturate(140%);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -31,6 +31,9 @@
             border: 1px solid rgba(255, 255, 255, 0.25);
         }
         .glass-input::placeholder { color: rgba(255, 255, 255, 0.7); }
+        /* The login box sits at the bottom of its screen, so the cookie question moves to the top while it's showing */
+        body:has(#view-login:not(.hidden)) #sptd-consent { top: calc(12px + env(safe-area-inset-top)); bottom: auto !important; }
+        #login-rules summary::-webkit-details-marker { display: none; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -38,7 +41,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.47.2" defer></script>
+<script src="analytics.js?v=1.48.0" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-screen h-dvh overflow-hidden antialiased">
 
@@ -55,7 +58,7 @@
         <!-- Version label -->
         
         <!-- LOGIN VIEW -->
-        <div id="view-login" class="hidden opacity-0 absolute inset-0 z-[60] flex flex-col justify-end items-center bg-slate-950 px-6 pt-16 pb-10 transition-opacity duration-300 overflow-hidden">
+        <div id="view-login" class="hidden opacity-0 absolute inset-0 z-[60] flex flex-col justify-end items-center bg-slate-950 px-4 pt-16 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pb-8 transition-opacity duration-300 overflow-hidden">
             <!-- Full-screen hero photo, form sits on the floor below it -->
             <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
                 <!-- The spotted Lambo: portrait on phones, landscape on desktop. The video plays once over the photo, fades back to the photo for a minute, then plays again.
@@ -65,25 +68,26 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.47.2" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.48.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
             <div class="relative w-full max-w-sm flex flex-col items-center glass-card">
                 <!-- Login Form -->
-                <form id="login-form" class="w-full space-y-4" novalidate>
-                    <div>
-                        <label for="login-email" class="block text-xs font-semibold text-slate-300 mb-1 uppercase tracking-wider">Email address</label>
-                        <input id="login-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.co.uk" class="w-full glass-input rounded-xl px-4 py-3 text-white focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-all">
+                <!-- Kept small so the car shows. The rules open upwards when tapped -->
+                <form id="login-form" class="w-full" novalidate>
+                    <div class="flex gap-2">
+                        <label for="login-email" class="sr-only">Email address</label>
+                        <input id="login-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="Your email" class="flex-1 min-w-0 glass-input rounded-xl px-4 py-3 text-base text-white focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-all">
+                        <button id="login-btn" type="submit" class="shrink-0 bg-neon-blue text-black font-bold rounded-xl px-4 py-3 hover:bg-slate-300 active:scale-95 transition-transform flex justify-center items-center disabled:opacity-60 disabled:pointer-events-none">
+                            <span id="login-btn-label" class="font-display uppercase text-xl leading-6">Send code</span>
+                        </button>
                     </div>
-                    <p id="login-error" class="hidden text-sm text-red-400" role="alert"></p>
-                    <button id="login-btn" type="submit" class="w-full bg-neon-blue text-black font-bold text-lg rounded-xl px-4 py-3 hover:bg-slate-300 active:scale-95 transition-transform flex justify-center items-center gap-2 disabled:opacity-60 disabled:pointer-events-none">
-                        <span id="login-btn-label" class="font-display uppercase text-xl">Send code</span>
-                    </button>
+                    <p id="login-error" class="hidden mt-2 text-sm text-red-400" role="alert"></p>
                 </form>
 
                 <!-- Link Sent State -->
-                <div id="login-sent" class="hidden w-full text-center" role="status">
+                <div id="login-sent" class="hidden w-full text-center pt-3" role="status">
                     <i class="ph ph-envelope-simple-open text-5xl text-neon-blue mb-4"></i>
                     <h2 class="text-xl font-bold mb-2">Check your email</h2>
                     <p class="text-sm text-slate-300 mb-6">We sent a sign-in code to <span id="login-sent-email" class="text-slate-200 font-medium"></span>. Enter it below.</p>
@@ -97,11 +101,23 @@
                     <button id="login-retry" type="button" class="text-sm text-neon-blue font-semibold hover:underline">Use a different email</button>
                 </div>
                 
-                <p class="mt-6 text-xs text-slate-300 text-center">
-                    By joining, you agree to the <a href="#rules" onclick="closeLogin()" class="text-slate-200 underline">spotting rules</a> and our <a href="terms.html" class="text-slate-200 underline">terms</a>. See how we use your details in our <a href="privacy.html" class="text-slate-200 underline">privacy policy</a>.
-                </p>
-                <button id="login-browse" type="button" class="mt-4 text-sm text-white font-semibold underline underline-offset-4">Have a look around first</button>
-                <span id="login-version" class="mt-4 text-[11px] text-slate-400 tabular-nums"></span>
+                <details id="login-rules" class="group w-full mt-2">
+                    <summary class="flex items-center justify-center gap-1.5 py-1.5 cursor-pointer list-none text-[13px] text-slate-200 text-center">By joining, you agree to our rules and terms<span class="font-display text-xl leading-none text-neon-blue transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+                    <div class="max-h-[45vh] overflow-y-auto pt-1 pb-2 text-sm text-slate-200">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Photograph cars in public places, at shows and at meets.</li>
+                            <li>Use your own photos. We blur plates and faces for you.</li>
+                            <li>No cars on driveways or outside someone's home.</li>
+                            <li>No people in the car, and no children, ever.</li>
+                            <li>No following, waiting for, or trespassing to get a shot.</li>
+                        </ul>
+                        <p class="mt-3">Read the full <a href="#rules" onclick="closeLogin()" class="text-white underline">spotting rules</a>, our <a href="terms.html" class="text-white underline">terms</a> and how we use your details in our <a href="privacy.html" class="text-white underline">privacy policy</a>.</p>
+                    </div>
+                </details>
+                <div class="w-full flex items-center justify-center gap-3">
+                    <button id="login-browse" type="button" class="py-1.5 text-sm text-white font-semibold underline underline-offset-4">Have a look around first</button>
+                    <span id="login-version" class="text-[11px] text-slate-400 tabular-nums"></span>
+                </div>
             </div>
             
             <!-- Loading Overlay for Login -->
@@ -114,7 +130,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.47.2" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.48.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -559,7 +575,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.47.2" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.48.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -691,7 +707,7 @@
         }
 
         const SITE = {
-            version: '1.47.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.48.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',

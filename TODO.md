@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.42.1)
+Last updated: 22 Dec 2026 (v1.42.2)
 
 ## David to do
 
@@ -26,6 +26,7 @@ Last updated: 22 Dec 2026 (v1.42.1)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.42.2" "Site" "Men's long sleeve tee now shows as black in the shop, not navy"`
   - `npm run log -- "1.42.1" "Site" "Event form date and time boxes fit on phones, and the version number no longer hides behind the header icons"`
   - `npm run log -- "1.42.0" "Site" "Ladies mineral wash hoodie added to the shop, and a sleeve photo for the ladies sweatshirt"`
   - `npm run log -- "1.41.0" "Site" "Men's acid wash sweater added to the shop"`
@@ -82,6 +83,7 @@ Last updated: 22 Dec 2026 (v1.42.1)
 ## Done
 
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
+- **v1.42.2** (22 Dec 2026): men's long sleeve tee is black, not navy: photos recoloured and description changed
 - **v1.42.1** (22 Dec 2026): on phones, the event form's date and time boxes stay inside the form (iPhones were stretching them), one per line; version number sits under the logo so the header icons don't cover it
 - **v1.42.0** (22 Dec 2026): ladies mineral wash hoodie added to the shop (front and back), and a flat photo showing the sleeve logo on the ladies sweatshirt
 - **v1.41.0** (22 Dec 2026): men's acid wash sweater added to the shop; rows are three across on desktop

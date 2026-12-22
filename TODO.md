@@ -3,10 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.43.2)
+Last updated: 22 Dec 2026 (v1.44.0)
 
 ## David to do
 
+- [ ] **New ladies items**: confirm prices for the sports jacket and the shorts, and send the shorts photos
 - [ ] **Shop descriptions**: send the fabric details for each item from its Tapstitch page, for the full descriptions
 - [ ] **Shop photos still to come**: a new hoodie back, and backs for the ladies sweatshirt and the acid wash long sleeve tee
 - [ ] **Fix the stuck blur**. Cause found 22 Dec: the function can't find the `PLATE_RECOGNIZER_TOKEN` secret (missing, empty or misspelt), and its answer got lost because it replied before taking in the photo
@@ -30,6 +31,7 @@ Last updated: 22 Dec 2026 (v1.43.2)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.44.0" "Site" "Ladies sports jacket added to the shop"`
   - `npm run log -- "1.43.2" "Site" "Men's tee back photo now shows the sleeve logo"`
   - `npm run log -- "1.43.1" "Site" "Ladies sweatshirt photo now shows the sleeve logo, and a draft delivery and returns page is ready to check"`
   - `npm run log -- "1.42.4" "Site" "New photo for the men's sweatshirt, showing the crew neck and sleeve logo"`
@@ -91,6 +93,7 @@ Last updated: 22 Dec 2026 (v1.43.2)
 ## Done
 
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
+- **v1.44.0** (22 Dec 2026): ladies sports jacket added to the shop with front and back photos and a size guide. No price until David confirms it
 - **v1.43.2** (22 Dec 2026): men's tee back photo replaced with one showing the sleeve logo
 - **v1.43.1** (22 Dec 2026): ladies sweatshirt leads with the photo showing the sleeve logo (old photo removed). Draft delivery and returns page at `returns.html`, not linked from anywhere yet
 - **v1.43.0** (22 Dec 2026): shop shows prices, sizes, a fit note and a size guide (inches or centimetres) for each item, and the 3 week delivery time for the made to order clothes. Still "Coming soon" until the Stripe links are in

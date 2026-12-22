@@ -141,6 +141,6 @@ The shop page (`#shop`) needs no server: each item's Buy button opens a Stripe P
 1. Stripe dashboard → Product catalogue: add each item (hoodie, tee, cap, sticker pack) with its price
 2. Payment Links → New for each one. Under options: collect shipping addresses (UK), and for clothes add a custom field "Size" (dropdown: S, M, L, XL, XXL)
 3. Copy each link (https://buy.stripe.com/...) into `link` for that item in `MERCH` in index.html
-4. Photos: see-through cut-outs saved as WebP in `Assets/merch/`, listed in that item's `images` (first one shows first; swipe for the rest)
+4. Photos: square WebPs on off-white (`#EFEBE3`) in `Assets/merch/`, listed in that item's `images` (first one shows first; swipe for the rest)
 
 Payment links are public by design, so they're safe to commit. Never commit the Stripe secret key.

@@ -1,5 +1,5 @@
 # Merch photos
 
-Drop the shop photos here as WebP with see-through backgrounds (PNG cut-outs converted to WebP), e.g.
-`hoodie-front.webp`, `hoodie-back.webp`. Then list them in `MERCH` in index.html under that item's `images`.
-Square-ish images look best; they're shown centred on the plain dark background.
+The shop uses the square `.webp` files on the tile's off-white (`#EFEBE3`): `hoodie-front.webp`, `hoodie-back.webp`,
+`tee-mens.webp`, `beanie.webp`. They're listed in `MERCH` in index.html under each item's `images` (first one shows first).
+The `.jpeg` files and `hat.webp` are the originals they were made from.

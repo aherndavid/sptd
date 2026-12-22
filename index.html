@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css">
-    <link rel="stylesheet" href="styles.css?v=1.46.0">
+    <link rel="stylesheet" href="styles.css?v=1.47.0">
     <style>
         /* Frosted-glass login card */
         .glass-card {
@@ -38,7 +38,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.46.0" defer></script>
+<script src="analytics.js?v=1.47.0" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-screen h-dvh overflow-hidden antialiased">
 
@@ -65,7 +65,7 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.46.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.47.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -114,7 +114,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.46.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.47.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -559,7 +559,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.46.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.47.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -691,7 +691,7 @@
         }
 
         const SITE = {
-            version: '1.46.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.47.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1542,6 +1542,7 @@
         }
 
         // ---------- Car page ----------
+        // Real spots come first and big; the library photo is a small thumbnail beside the name. It's only big when nobody has spotted the car yet.
         async function loadCar(key) {
             const el = $('view-car');
             el.innerHTML = '<div class="p-4">' + skeleton(1) + '</div>';
@@ -1554,13 +1555,16 @@
             const urls = await photoUrls(spots.map((s) => s.photos[0]));
             const areas = [...new Set(spots.map((s) => s.area))].slice(0, 6);
             el.innerHTML = `
-                ${c ? `<div class="relative bg-gradient-to-b from-slate-800 to-slate-900 pt-4">
+                ${c && !spots.length ? `<div class="relative bg-gradient-to-b from-slate-800 to-slate-900 pt-4">
                     <img src="${esc(imageUrl(c))}" alt="${esc(title)}" class="w-full aspect-[16/10] object-contain">
                 </div>` : ''}
                 <div class="p-5 flex flex-col gap-3">
-                    <div>
+                    <div class="flex items-center gap-4">
+                        ${c && spots.length ? `<img src="${esc(thumbUrl(c))}" alt="" class="w-24 lg:w-32 aspect-[4/3] object-cover rounded-xl shrink-0">` : ''}
+                        <div class="min-w-0">
                         <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">${esc(n.make)}${c && c.year ? ' · ' + esc(c.year) : ''}${c && c.kind === 'b' ? ' · Bike' : ''}</p>
-                        <h1 class="text-4xl leading-none">${esc(n.model)}</h1>
+                        <h1 class="text-4xl leading-none break-words">${esc(n.model)}</h1>
+                        </div>
                     </div>
                     <p class="text-slate-300"><b class="text-white">${spots.length}</b> ${spots.length === 1 ? 'spot' : 'spots'}${areas.length ? ' · ' + areas.map(esc).join(', ') : ''}</p>
                     <div class="grid grid-cols-2 gap-2">
@@ -1570,7 +1574,7 @@
                     <a href="#spot" data-car="${esc(key)}" class="spot-this text-center text-neon-blue font-bold py-2">Spotted one? Add yours</a>
                 </div>
                 <div class="grid grid-cols-2 gap-2 px-4 pb-4">
-                    ${spots.map((s, i) => `<a href="#s/${s.id}" class="relative block aspect-square rounded-2xl overflow-hidden bg-slate-800">
+                    ${spots.map((s, i) => `<a href="#s/${s.id}" class="relative block rounded-2xl overflow-hidden bg-slate-800 ${i ? 'aspect-square' : 'col-span-2 aspect-[4/3] lg:aspect-[16/9]'}">
                         <img src="${esc(urls[i])}" alt="" loading="lazy" class="w-full h-full object-cover">
                         <span class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-2 text-xs">${esc(s.area)}<br><span class="text-slate-400">${timeAgo(s.created_at)}</span></span>
                     </a>`).join('') || '<p class="col-span-2 text-center text-slate-400 py-8">No spots yet. Be the first.</p>'}
@@ -1584,7 +1588,7 @@
         // ---------- Fact sheet (#facts/<slug>): the Instagram post look, with the SPTD name on it ----------
         // Data: facts/<slug>.json, made by sync-catalogue.mjs. The poster is drawn like the Collection's Instagram posts
         // (1728 x 2304): cream paper, black lettering, orange lines, the car cut out with its shadow, three key facts.
-        const PAPER = '#F4F5EF', INK = '#000', ORANGE = '#FC5600';
+        const PAPER = '#141413', INK = '#F4F0E8', ORANGE = '#FFB400';   // dark sheet, off-white lettering, the logo's orange
         let posterFont;
         const posterFonts = () => posterFont = posterFont || Promise.all([
             new FontFace('SPTD Post', 'url(fonts/heros-bold.woff2)').load().then((f) => document.fonts.add(f)),
@@ -1644,6 +1648,10 @@
             line([1521, 1145], [1582, 1145], [1582, 1207]); line([146, 1691], [146, 1754], [208, 1754]);
             line([1582, 1547], [1582, 1708], [1304, 1708], [1258, 1754], [947, 1754]); bar([1280, 1757], [1312, 1723], [R, 1723], [R, 1757]);
             x.imageSmoothingQuality = 'high';
+            // A soft light behind the car, so dark cars stand out from the dark sheet
+            x.save(); x.beginPath(); x.rect(152, 1196, 1424, 508); x.clip(); x.translate(W / 2, 1470); x.scale(1, .42);
+            const lit = x.createRadialGradient(0, 0, 60, 0, 0, 760); lit.addColorStop(0, 'rgba(178,174,166,1)'); lit.addColorStop(.45, 'rgba(120,117,111,.8)'); lit.addColorStop(1, 'rgba(20,20,19,0)');
+            x.fillStyle = lit; x.fillRect(-800, -900, 1600, 1800); x.restore();
             if (v && v.clean) {
                 const [a, b, c, d] = v.box, k = Math.min(1470 / (c - a), 700 / (d - b)), left = W / 2 - k * (a + c) / 2, top = 1446 - k * (b + d) / 2;
                 x.drawImage(v.shadow, left, top, v.w * k, v.h * k); x.drawImage(v.car, left, top, v.w * k, v.h * k);
@@ -1674,24 +1682,24 @@
             if (!f) { el.innerHTML = '<p class="p-8 text-center text-slate-400">No fact sheet for this car yet.</p>'; return; }
             const name = [f.make, f.model, f.variant].filter(Boolean).join(' ');
             document.title = name + ' fact sheet | SPTD';
-            const swatch = (label, val, hex) => val ? `<div class="flex items-center gap-3"><span class="w-9 h-9 rounded-full border border-black/20 shrink-0" style="background:${esc(hex || '#ccc')}"></span><span><span class="block text-xs font-bold uppercase tracking-widest text-black/50">${label}</span><span class="block font-bold">${esc(val)}</span></span></div>` : '';
+            const swatch = (label, val, hex) => val ? `<div class="flex items-center gap-3"><span class="w-9 h-9 rounded-full border border-white/30 shrink-0" style="background:${esc(hex || '#ccc')}"></span><span><span class="block text-xs font-bold uppercase tracking-widest text-slate-400">${label}</span><span class="block font-bold">${esc(val)}</span></span></div>` : '';
             const p = f.pricing;
             const value = p && (p.nowGBP || p.newGBP) ? `<div class="grid grid-cols-2 gap-4">
-                    ${p.nowGBP ? `<div><span class="block text-xs font-bold uppercase tracking-widest text-black/50">Worth today</span><span class="block text-2xl post-font">${gbp(p.nowGBP[0])}–${gbp(p.nowGBP[1])}</span></div>` : ''}
-                    ${p.newGBP ? `<div><span class="block text-xs font-bold uppercase tracking-widest text-black/50">Price new${p.newYear ? ' (' + esc(p.newYear) + ')' : ''}</span><span class="block text-2xl post-font">${gbp(p.newGBP)}</span></div>` : ''}
+                    ${p.nowGBP ? `<div><span class="block text-xs font-bold uppercase tracking-widest text-slate-400">Worth today</span><span class="block text-2xl post-font">${gbp(p.nowGBP[0])}–${gbp(p.nowGBP[1])}</span></div>` : ''}
+                    ${p.newGBP ? `<div><span class="block text-xs font-bold uppercase tracking-widest text-slate-400">Price new${p.newYear ? ' (' + esc(p.newYear) + ')' : ''}</span><span class="block text-2xl post-font">${gbp(p.newGBP)}</span></div>` : ''}
                 </div>` : '';
             el.innerHTML = `
                 <div class="p-4 lg:p-0 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-8 lg:items-start">
                     <div class="flex flex-col gap-3 lg:sticky lg:top-4">
-                        <canvas id="poster" class="w-full h-auto rounded-lg shadow-2xl" style="background:${PAPER};aspect-ratio:3/4" aria-label="${esc(name)} fact sheet poster"></canvas>
+                        <canvas id="poster" class="w-full h-auto rounded-lg border border-slate-700 shadow-2xl" style="background:${PAPER};aspect-ratio:3/4" aria-label="${esc(name)} fact sheet poster"></canvas>
                         <div class="grid grid-cols-2 gap-2">
                             <a href="#car/${encodeURIComponent(f.slug)}" class="bg-slate-800 rounded-xl py-3 text-center font-bold"><i class="ph ph-binoculars"></i> Spots of this car</a>
                             <button type="button" id="poster-save" class="hidden bg-neon-blue text-black rounded-xl py-3 font-bold"><i class="ph ph-download-simple"></i> Save poster</button>
                         </div>
                     </div>
-                    <article class="fact-sheet rounded-lg p-6 lg:p-10 flex flex-col gap-7" style="background:${PAPER};color:${INK}">
+                    <article class="fact-sheet rounded-lg border border-slate-700 p-6 lg:p-10 flex flex-col gap-7" style="background:${PAPER};color:${INK}">
                         <header>
-                            <div class="flex items-center gap-3"><span class="post-font text-sm uppercase tracking-widest text-black/50">Fact sheet</span><span class="flex-1 h-[3px]" style="background:${ORANGE}"></span></div>
+                            <div class="flex items-center gap-3"><span class="post-font text-sm uppercase tracking-widest text-slate-400">Fact sheet</span><span class="flex-1 h-[3px]" style="background:${ORANGE}"></span></div>
                             <h1 class="post-font !font-normal !normal-case text-4xl lg:text-5xl leading-none mt-3">${esc(f.make.toUpperCase())}<br>${esc([f.model, f.variant].filter(Boolean).join(' ').toUpperCase())}</h1>
                             <p class="post-font text-xl mt-2">${esc(f.year)}</p>
                         </header>
@@ -1700,10 +1708,10 @@
                         ${value}
                         ${f.sections.map((sec) => `<section>
                             <div class="flex items-center gap-3 mb-2"><span class="w-24 h-3 shrink-0" style="background:${ORANGE};clip-path:polygon(0 0,100% 0,92% 100%,0 100%)"></span><h2 class="post-font !font-normal text-xl tracking-wide">${esc(sec.heading.toUpperCase())}</h2></div>
-                            <dl>${sec.rows.map(([k, val]) => `<div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-2 border-b border-black/10"><dt class="text-black/60">${esc(k)}</dt><dd class="font-semibold">${esc(val)}</dd></div>`).join('')}</dl>
+                            <dl>${sec.rows.map(([k, val]) => `<div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-2 border-b border-white/10"><dt class="text-slate-400">${esc(k)}</dt><dd class="font-semibold">${esc(val)}</dd></div>`).join('')}</dl>
                         </section>`).join('')}
-                        ${f.note && f.note !== f.intro && !f.intro.includes(f.note) ? `<p class="text-sm text-black/60 border-l-4 pl-3" style="border-color:${ORANGE}">${esc(f.note)}</p>` : ''}
-                        ${p && p.asOf ? `<p class="text-xs text-black/40">Values as of ${new Date(p.asOf).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}.</p>` : ''}
+                        ${f.note && f.note !== f.intro && !f.intro.includes(f.note) ? `<p class="text-sm text-slate-400 border-l-4 pl-3" style="border-color:${ORANGE}">${esc(f.note)}</p>` : ''}
+                        ${p && p.asOf ? `<p class="text-xs text-slate-500">Values as of ${new Date(p.asOf).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}.</p>` : ''}
                     </article>
                 </div>`;
             await posterFonts();

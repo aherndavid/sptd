@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.46.0)
+Last updated: 22 Dec 2026 (v1.47.0)
 
 ## David to do
 
@@ -26,6 +26,7 @@ Last updated: 22 Dec 2026 (v1.46.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.47.0" "Feed" "Car pages put the real spots first, with a small library photo, and fact sheets are now dark"`
   - `npm run log -- "1.46.0" "Site" "Shop photos have no background now: the clothes sit straight on the dark page"`
   - `npm run log -- "1.45.3" "Spotting" "Automatic photo blurring is working again"`
   - `npm run log -- "1.45.2" "Spotting" "Number plates get a plain blur instead of the blur company's logo"`
@@ -93,6 +94,7 @@ Last updated: 22 Dec 2026 (v1.46.0)
 ## Done
 
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
+- **v1.47.0** (22 Dec 2026): on a car's page, spotters' photos come first and big, and the library photo is a small thumbnail by the name (still big if nobody has spotted it). Fact sheets and their posters are dark, with the logo's orange
 - **v1.46.0** (22 Dec 2026): merch photos cut out, no off-white tile. The wallpaper is off on the shop page so it doesn't show through
 - **v1.45.3** (22 Dec 2026): photo blurring working again, confirmed by David with a real photo. The cause was a missing `PLATE_RECOGNIZER_TOKEN` secret. Temporary upload check page removed
 - **v1.45.2** (22 Dec 2026): number plates get a plain blur, not Plate Recognizer's PL8REC logo

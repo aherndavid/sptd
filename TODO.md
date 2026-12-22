@@ -3,14 +3,15 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.37.2)
+Last updated: 22 Dec 2026 (v1.37.3)
 
 ## David to do
 
 - [ ] **Shop prices**: send the price for the hoodie, men's tee, women's tee and beanie. No prices show until then
-- [ ] **Fix the stuck blur** (22 Dec: two test spots never got past "Blurring"; the upload is fast, so it's the function or the blur service)
-  - Done 22 Dec: the grants SQL was run, and the new `sptd-blur` was deployed. Still stuck after that: the log only showed "booted" and "shutdown"
-  - Now: v1.36.3 sends files of about 1 MB instead of up to 2.9 MB. Try one photo from the desktop, and the same one from the phone
+- [ ] **Fix the stuck blur**. Cause found 22 Dec: the function can't find the `PLATE_RECOGNIZER_TOKEN` secret (missing, empty or misspelt), and its answer got lost because it replied before taking in the photo
+  1. Supabase, Edge Functions, Secrets: add `PLATE_RECOGNIZER_TOKEN` with the API token from the david@dpaul.studio Plate Recognizer account
+  2. Edge Functions, `sptd-blur`, Code: replace it all with `supabase/functions/sptd-blur/index.ts` and deploy, so errors like this show on the page
+  3. Send one photo. Then Claude deletes the temporary `upload-check.html`
 - [ ] **Make david@sptd.uk the only admin**: sign in to the site as david@sptd.uk first, then in the Supabase SQL editor paste and run `supabase/migrations/20261221f_sptd_one_admin.sql`. It should list david@sptd.uk only
   - Afterwards: `npm run log -- "1.26.1" "Admin" "david@sptd.uk is the only admin"`
 - [ ] **Switch on the 3-hour delay on posts**: Supabase SQL editor, paste and run `supabase/migrations/20261221e_sptd_post_delay.sql`
@@ -76,6 +77,7 @@ Last updated: 22 Dec 2026 (v1.37.2)
 
 ## Done
 
+- **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
 - **v1.37.2** (22 Dec 2026): women's tee added to the shop, back to four in a row on desktop
 - **v1.37.1** (22 Dec 2026): sticker pack taken out of the shop; three items to a row on desktop
 - **v1.37.0** (22 Dec 2026): real merch photos in the shop: zip hoodie (front and back), men's tee and beanie, on off-white tiles. Placeholder prices taken off. The site uses the square `.webp` copies in `Assets/merch/`, made from David's originals beside them

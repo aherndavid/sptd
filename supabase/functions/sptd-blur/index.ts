@@ -71,14 +71,21 @@ Deno.serve(async (req) => {
   const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
 
   try {
-    if (!Deno.env.get('PLATE_RECOGNIZER_TOKEN')) return reply({ error: 'Photo blurring isn\'t set up yet, so spots can\'t be sent.' }, 503);
+    // Take in the whole request before replying to anything. If we reply first, a photo-sized upload is left half read,
+    // Supabase never passes the reply on, and the page hangs instead of showing the error.
+    const body = await step('receiving photo', 60, req.arrayBuffer());
+
+    if (!Deno.env.get('PLATE_RECOGNIZER_TOKEN')) {
+      console.error('sptd-blur failed: the PLATE_RECOGNIZER_TOKEN secret is missing or empty');
+      return reply({ error: 'Photo blurring isn\'t set up yet, so spots can\'t be sent.' }, 503);
+    }
 
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const jwt = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     const { data: { user } } = await step('sign-in check', 10, admin.auth.getUser(jwt));
     if (!user) return reply({ error: 'Sign in first' }, 401);
 
-    const form = await step('receiving photo', 60, req.formData()).catch(() => null);
+    const form = await new Response(body, { headers: { 'Content-Type': req.headers.get('content-type') || '' } }).formData().catch(() => null);
     const spot = String(form?.get('spot') || '');
     const n = String(form?.get('n') || '');
     const file = form?.get('photo');

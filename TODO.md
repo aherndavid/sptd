@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 22 Dec 2026 (v1.48.0)
+Last updated: 23 Dec 2026 (v1.48.1)
 
 ## David to do
 
@@ -26,6 +26,8 @@ Last updated: 22 Dec 2026 (v1.48.0)
   3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
   4. Try a plate on your phone
 - [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
+  - `npm run log -- "1.48.1" "Site" "Sign-in box moved up so the bottom is not cut off on phones"`
+  - `npm run log -- "1.48.1" "Site" "Browser and phone icons now show the slanted SPTD logo on black"`
   - `npm run log -- "1.48.0" "Site" "Smaller sign-in box so the car shows, with the spotting rules opening out of it"`
   - `npm run log -- "1.47.2" "Site" "Off-white boxes back behind the merch photos"`
   - `npm run log -- "1.47.1" "Site" "Back button on fact sheets"`
@@ -97,6 +99,7 @@ Last updated: 22 Dec 2026 (v1.48.0)
 ## Done
 
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
+- **v1.48.1** (23 Dec 2026): sign-in box moved up, and the page now fits the visible screen on phones so the bottom isn't cut off. Browser tab and home screen icons are the slanted SPTD logo on black
 - **v1.48.0** (22 Dec 2026): smaller sign-in box at the bottom of the opening screen, so more of the car shows. The spotting rules open out of it when tapped, and the cookie question moves to the top of that screen
 - **v1.47.2** (22 Dec 2026): off-white tiles back behind the merch photos, and the wallpaper back on the shop page. The see-through `cut-*.webp` copies are kept in `Assets/merch/`, unused
 - **v1.47.1** (22 Dec 2026): Back button on fact sheets. It stays in view as you scroll on a phone

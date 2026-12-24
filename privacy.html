@@ -6,23 +6,23 @@
 <meta name="theme-color" content="#0A0A0A">
 <title>Privacy policy | SPTD</title>
 <meta name="description" content="What SPTD collects, why, and how we keep spotters, owners and passers-by private.">
-<link rel="icon" href="android-chrome-192x192.png?v=1.49.0">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.49.0">
+<link rel="icon" href="android-chrome-192x192.png?v=1.50.0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.50.0">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="legal.css?v=1.49.0">
-    <link rel="icon" href="/favicon.ico?v=1.49.0" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.49.0">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.49.0">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.49.0">
+<link rel="stylesheet" href="legal.css?v=1.50.0">
+    <link rel="icon" href="/favicon.ico?v=1.50.0" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.50.0">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.50.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.50.0">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.49.0" defer></script>
+<script src="analytics.js?v=1.50.0" defer></script>
 </head>
 <body>
-<header><div class="in"><a class="logo" href="/"><img src="Assets/sptd-logo.webp?v=1.49.0" alt="SPTD" width="117" height="30"></a><a class="back" href="/#feed">Back to SPTD</a></div></header>
+<header><div class="in"><a class="logo" href="/"><img src="Assets/sptd-logo.webp?v=1.50.0" alt="SPTD" width="117" height="30"></a><a class="back" href="/#feed">Back to SPTD</a></div></header>
 <main>
   <p class="eyebrow">Legal</p>
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated: 21 December 2026</p>
+  <p class="updated">Last updated: 24 December 2026</p>
   <p class="intro">SPTD is about the cars, not the people. We collect as little as we can, and we keep locations vague on purpose.</p>
 
   <h2 id="who">1. Who we are</h2>
@@ -43,18 +43,21 @@
   </table></div>
 
   <h2 id="location">3. Locations are kept vague</h2>
-  <p>When you tap "Use my location", your phone rounds your position to the middle of a square about a mile across <b>before</b> anything is sent. Your exact position never leaves your phone and is never stored. You need to share your location to send a spot, because the area comes only from your device.</p>
+  <p>When you tap "Use my location", or take a photo with the camera on the Spot a car page, your phone rounds your position to the middle of a square about a mile across <b>before</b> anything is sent. Your exact position never leaves your phone and is never stored. You need to share your location to send a spot, because the area comes only from your device.</p>
   <p>To turn that square into an area name, your phone sends the rounded position to OpenStreetMap's look-up service (Nominatim), which also sees your IP address. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap Foundation's privacy policy</a>.</p>
   <p>Photos are redrawn on your phone before they're uploaded, which removes the hidden data cameras add (including GPS position).</p>
+  <p id="saved">Spots you're working on, and spots you save to finish later, are kept on your phone (in your browser's storage), with their photos, car, area and caption, until you send or remove them. They aren't sent to us until you press Send. Clearing your browser's data deletes them.</p>
 
   <h2 id="people">4. Car owners and people in photos</h2>
-  <p>When you send a photo, software automatically looks for number plates and faces and blurs them. We save only the blurred copy, never the original. Every spot is then checked by us, and anything missed is blurred, before it goes live. If your car or you are on SPTD and you'd like it taken down, email <a href="mailto:support@sptd.uk">support@sptd.uk</a> with the link and we'll remove it.</p>
+  <p>When you send a photo, software automatically looks for number plates and faces and blurs them. We save only the blurred copy, never the original. Every spot is then checked by us, and anything missed is blurred, before it goes live.</p>
+  <p id="plates">To find the car, the first photo of each spot is sent to Plate Recognizer, which reads the number plate. We then ask the DVLA for the car's make, colour and year. If you type a plate, it goes straight to the DVLA. The plate is used only for that look-up: it isn't stored, logged or shown to anyone, and the photo isn't kept. We note only that a look-up happened, to limit how many each spotter can do in a day. If your car or you are on SPTD and you'd like it taken down, email <a href="mailto:support@sptd.uk">support@sptd.uk</a> with the link and we'll remove it.</p>
 
   <h2 id="sharing">5. Who we share it with</h2>
   <p>We don't sell your information or use it for advertising. These companies process it for us, only to run SPTD:</p>
   <ul>
     <li><b>Supabase</b>: stores accounts, spots and photos, and sends sign-in codes.</li>
-    <li><b>Plate Recognizer</b> (ParkPow): receives each spot photo to blur the number plates and faces, on servers in the United States. It isn't told who sent the photo.</li>
+    <li><b>Plate Recognizer</b> (ParkPow): receives each spot photo to blur the number plates and faces, and the first photo of each spot to read its number plate, on servers in the United States. It isn't told who sent the photo.</li>
+    <li><b>DVLA</b> (Vehicle Enquiry Service): receives the number plate, and replies with the car's make, colour and year. It isn't told who asked.</li>
     <li><b>Resend</b>: sends us an email when a new spot is waiting (with the photos, car, area and spotter name, but not your email address).</li>
     <li><b>GitHub</b>: hosts the website.</li>
     <li><b>Google Analytics</b>: counts visits and how the site is used, only if you agree. Google keeps this data for 14 months. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>

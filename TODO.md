@@ -3,9 +3,20 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 23 Dec 2026 (v1.48.1)
+Last updated: 24 Dec 2026 (v1.50.0 built, not live yet)
 
 ## David to do
+
+- [ ] **v1.50.0, faster spotting (built on this computer, NOT live yet)**:
+  1. Check the Plate Recognizer account can use Snapshot (plate reading) as well as Blur. Same token
+  2. Supabase → Edge Functions → `sptd-plate`: paste in the new `supabase/functions/sptd-plate/index.ts` and deploy (needs `DVLA_API_KEY` and `PLATE_RECOGNIZER_TOKEN` in Secrets). Optional: `PLATE_MMC=1` if you pay for Plate Recognizer's make and model add-on, so the model fills in too
+  3. Read the privacy page changes (sections 3, 4 and 5)
+  4. Say yes to pushing it live
+  5. Test on a real phone: take photos, plate fills in, save a few, close the app, come back, send
+  6. Once live, run:
+     - `npm run log -- "1.50.0" "Spotting" "Photos come first: one big camera button, the plate is read from the first photo and the car filled in"`
+     - `npm run log -- "1.50.0" "Spotting" "Taking a photo with the camera also notes roughly where you are"`
+     - `npm run log -- "1.50.0" "Spotting" "Save a spot and spot the next car: saved spots wait on the phone under Waiting to send, even if the app is closed"`
 
 - [ ] **Shop descriptions**: send the fabric details for each item from its Tapstitch page, for the full descriptions
 - [ ] **Shop photos still to come**: a new hoodie back, and backs for the acid wash long sleeve tee

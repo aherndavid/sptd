@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css">
-    <link rel="stylesheet" href="styles.css?v=1.49.0">
+    <link rel="stylesheet" href="styles.css?v=1.50.0">
     <style>
         /* Frosted-glass login card */
         .glass-card {
@@ -36,12 +36,12 @@
         #login-rules summary::-webkit-details-marker { display: none; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-    <link rel="icon" href="/favicon.ico?v=1.49.0" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.49.0">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.49.0">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.49.0">
+    <link rel="icon" href="/favicon.ico?v=1.50.0" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.50.0">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.50.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.50.0">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.49.0" defer></script>
+<script src="analytics.js?v=1.50.0" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-dvh overflow-hidden antialiased">
 
@@ -68,7 +68,7 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.49.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.50.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -130,7 +130,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.49.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.50.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -204,19 +204,45 @@
             <section id="view-spot" class="view hidden flex-col gap-5 p-4 lg:w-full lg:max-w-2xl lg:mx-auto lg:pt-10">
                 <div>
                     <h1 class="font-display uppercase text-5xl leading-none tracking-wide">Spot a car</h1>
-                    <p class="text-base text-slate-300 mt-2">The car, your photos, roughly where. That's it.</p>
+                    <p class="text-base text-slate-300 mt-2">Snap the car. We read the plate and note roughly where. Send it now or save it and keep spotting.</p>
                 </div>
 
-                <!-- 1. Car -->
+                <!-- Spots saved on this phone, waiting to be finished and sent -->
+                <div id="drafts-box" class="hidden bg-slate-800 rounded-2xl p-4 border-2 border-neon-blue">
+                    <h2 class="font-display uppercase text-2xl tracking-wide mb-1">Waiting to send <span id="drafts-count" class="text-neon-blue"></span></h2>
+                    <p class="text-sm text-slate-300 mb-3">Saved on this phone. Tap one to finish it and send.</p>
+                    <div id="drafts-list" class="flex gap-2 overflow-x-auto pb-1"></div>
+                </div>
+
+                <!-- 1. Photos -->
                 <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
-                    <h2 class="font-display uppercase text-2xl tracking-wide flex items-center mb-4"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">1</span>Which car?</h2>
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-display uppercase text-2xl tracking-wide flex items-center"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">1</span>Photos</h2>
+                        <span class="text-base font-bold text-slate-300"><span id="photo-count">0</span> of 4</span>
+                    </div>
+                    <div id="photo-grid" class="grid grid-cols-4 gap-2 mb-3"></div>
+                    <label class="cursor-pointer flex items-center justify-center gap-3 bg-neon-blue text-slate-900 font-display uppercase text-3xl tracking-wide rounded-2xl py-8 mb-2 active:scale-95 transition-transform">
+                        <i class="ph-fill ph-camera text-4xl"></i> <span id="camera-label">Take photo</span>
+                        <input id="in-camera" type="file" accept="image/*" capture="environment" class="sr-only">
+                    </label>
+                    <label class="cursor-pointer flex items-center justify-center gap-2 bg-slate-700 text-white font-bold text-base rounded-xl py-3 active:scale-95 transition-transform">
+                        <i class="ph ph-images text-lg"></i> Choose from your photos
+                        <input id="in-library" type="file" accept="image/*" multiple class="sr-only">
+                    </label>
+                    <p class="text-sm text-slate-300 mt-4 leading-snug"><i class="ph-fill ph-shield-check text-neon-green"></i> Number plates and faces are blurred for you when you send. Tap a photo if you want to blur anything else. Hidden location data in the photo is removed before it leaves your phone.</p>
+                </div>
+
+                <!-- 2. Car -->
+                <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
+                    <h2 class="font-display uppercase text-2xl tracking-wide flex items-center mb-4"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">2</span>Which car?</h2>
+                    <p id="plate-auto" class="hidden text-base font-semibold text-neon-blue mb-3" role="status"></p>
                     <div id="car-picked" class="hidden items-center gap-3 bg-slate-900 rounded-xl p-2 mb-2"></div>
                     <div id="car-search-wrap">
                         <form id="plate-form" class="flex gap-2 mb-2" novalidate>
                             <input id="plate-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="AB12 CDE" aria-label="Number plate" class="flex-1 min-w-0 bg-white text-black placeholder-black/40 border-2 border-black rounded-xl px-4 py-4 text-2xl font-black uppercase tracking-widest text-center focus:outline-none focus:ring-4 focus:ring-neon-blue">
                             <button id="plate-btn" type="submit" class="bg-neon-blue text-black font-display uppercase text-xl rounded-xl px-5 active:scale-95 transition-transform disabled:opacity-60">Find</button>
                         </form>
-                        <p id="plate-msg" class="text-sm text-slate-300 mb-4">Type the plate and we'll find the car. The plate is only used to look it up. It's never saved or shown.</p>
+                        <p id="plate-msg" class="text-sm text-slate-300 mb-4">Your first photo's plate is read for you. Or type it and we'll find the car. The plate is only used to look it up. It's never saved or shown.</p>
                         <p class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Or search the list</p>
                         <div class="relative">
                             <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 text-xl"></i>
@@ -232,26 +258,6 @@
                     </div>
                 </div>
 
-                <!-- 2. Photos -->
-                <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="font-display uppercase text-2xl tracking-wide flex items-center"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">2</span>Photos</h2>
-                        <span class="text-base font-bold text-slate-300"><span id="photo-count">0</span> of 4</span>
-                    </div>
-                    <div id="photo-grid" class="grid grid-cols-4 gap-2 mb-3"></div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-neon-blue text-slate-900 font-bold text-lg rounded-xl py-4 active:scale-95 transition-transform">
-                            <i class="ph-fill ph-camera text-lg"></i> Take photo
-                            <input id="in-camera" type="file" accept="image/*" capture="environment" class="sr-only">
-                        </label>
-                        <label class="cursor-pointer flex items-center justify-center gap-2 bg-slate-700 text-white font-bold text-lg rounded-xl py-4 active:scale-95 transition-transform">
-                            <i class="ph ph-images text-lg"></i> Choose
-                            <input id="in-library" type="file" accept="image/*" multiple class="sr-only">
-                        </label>
-                    </div>
-                    <p class="text-sm text-slate-300 mt-4 leading-snug"><i class="ph-fill ph-shield-check text-neon-green"></i> Number plates and faces are blurred for you when you send. Tap a photo if you want to blur anything else. Hidden location data in the photo is removed before it leaves your phone.</p>
-                </div>
-
                 <!-- 3. Where -->
                 <div class="bg-slate-800 rounded-2xl p-5 border-2 border-slate-600">
                     <h2 class="font-display uppercase text-2xl tracking-wide flex items-center mb-4"><span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-neon-blue text-black text-xl mr-2 align-middle">3</span>Roughly where?</h2>
@@ -259,7 +265,7 @@
                         <i class="ph-fill ph-map-pin text-neon-blue"></i> <span id="btn-locate-label">Use my location</span>
                     </button>
                     <input id="spot-area" type="text" maxlength="80" readonly aria-label="Area" placeholder="Your area shows here" class="w-full bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
-                    <p class="text-sm text-slate-300 mt-3">Tap the button while you're with the car. Your phone rounds it to an area about a mile across, so we never get your exact spot, a street or a house.</p>
+                    <p class="text-sm text-slate-300 mt-3">Taking a photo with the camera fills this in. Otherwise tap the button while you're with the car. Your phone rounds it to an area about a mile across, so we never get your exact spot, a street or a house.</p>
                 </div>
 
                 <!-- 4. Caption + rules -->
@@ -275,6 +281,9 @@
                 <p id="spot-error" class="hidden text-base font-semibold text-red-400" role="alert"></p>
                 <button id="btn-submit" type="button" class="font-display uppercase text-2xl tracking-wide w-full bg-gradient-to-tr from-neon-blue to-neon-green text-slate-900 rounded-2xl py-5 active:scale-95 transition-transform disabled:opacity-50 disabled:pointer-events-none">
                     Send for approval
+                </button>
+                <button id="btn-later" type="button" class="w-full flex items-center justify-center gap-2 bg-slate-800 border-2 border-slate-600 text-white font-bold text-lg rounded-2xl py-4 active:scale-95 transition-transform">
+                    <i class="ph ph-clock-countdown text-xl text-neon-blue"></i> Save it and spot the next car
                 </button>
             </section>
 
@@ -477,6 +486,10 @@
                 <div id="faq" class="bg-slate-800 rounded-2xl border-2 border-slate-600 p-5 lg:p-8 flex flex-col gap-3 scroll-mt-4">
                     <h2 class="font-display uppercase text-3xl lg:text-5xl tracking-wide">FAQs</h2>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
+                        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">Can I finish a spot later?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Yes. Take your photos, then tap "Save it and spot the next car". We read the plate and note roughly where while you carry on. Your saved spots wait on your phone under "Waiting to send", even if you close SPTD. Tap one to finish it and send.</p>
+                    </details>
+                    <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">How do I sign in?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
                         <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Type your email and we'll send you a code. Enter it and you're in. There's no password to remember.</p>
                     </details>
@@ -575,7 +588,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.49.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.50.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -707,7 +720,7 @@
         }
 
         const SITE = {
-            version: '1.49.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.50.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1125,6 +1138,7 @@
             else if (name === 'shop') loadShop();
             else if (name === 'events') loadEvents();
             else if (name === 'facts') loadFacts(arg);
+            else if (name === 'spot') restoreOpenDraft();
         }
         let currentView = null;
         function showView(name) {
@@ -1257,6 +1271,7 @@
         async function onUserChanged(first = false) {
             hide(loginLoader, 'flex');
             profile = null; isAdmin = false;
+            if (!first) resetSpotForm();   // a different spotter: their spots stay saved on the phone, but out of view
             if (user) {
                 closeLogin();
                 hide(loginSent); show(loginForm); loginEmail.value = ''; otpInput.value = '';
@@ -2105,7 +2120,8 @@
             }
         }
 
-        async function addFiles(files) {
+        async function addFiles(files, fromCamera = false) {
+            const before = shots.length;
             for (const f of files) {
                 if (shots.length >= SITE.maxPhotos) { toast('Up to 4 photos', true); break; }
                 if (!f.type.startsWith('image/')) continue;
@@ -2115,12 +2131,17 @@
                 } catch (e) { toast('That photo couldn\'t be read', true); }
             }
             renderShots();
+            if (shots.length && !draftId) { draftId = crypto.randomUUID(); draftCreated = Date.now(); }
+            if (fromCamera && !spotCell) locate(true);
+            if (before === 0 && shots.length && !plateTried && !pickedCar && !$('car-make').value.trim()) readPlateFromPhoto(draftId, shots[0].blob);
+            saveDraftSoon();
         }
-        $('in-camera').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
+        $('in-camera').addEventListener('change', (e) => { addFiles([...e.target.files], true); e.target.value = ''; });
         $('in-library').addEventListener('change', (e) => { addFiles([...e.target.files]); e.target.value = ''; });
 
         function renderShots() {
             $('photo-count').textContent = shots.length;
+            $('camera-label').textContent = shots.length ? 'Take another' : 'Take photo';
             $('photo-grid').innerHTML = shots.map((s, i) => `
                 <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-900">
                     <button type="button" class="shot-edit w-full h-full" data-i="${i}" aria-label="Blur parts of photo ${i + 1}"><img src="${s.url}" alt="" class="w-full h-full object-cover"></button>
@@ -2130,7 +2151,7 @@
         }
         $('photo-grid').addEventListener('click', (e) => {
             const del = e.target.closest('.shot-del');
-            if (del) { const [s] = shots.splice(+del.dataset.i, 1); URL.revokeObjectURL(s.url); renderShots(); return; }
+            if (del) { const [s] = shots.splice(+del.dataset.i, 1); URL.revokeObjectURL(s.url); renderShots(); saveDraftSoon(); return; }
             const ed = e.target.closest('.shot-edit');
             if (ed) openEditor(+ed.dataset.i, 'spot');
         });
@@ -2289,7 +2310,7 @@
                 const s = shots[t.index];
                 URL.revokeObjectURL(s.url);
                 Object.assign(s, { blob, url: URL.createObjectURL(blob), edited: true });
-                renderShots();
+                renderShots(); saveDraftSoon();
                 hide($('editor'), 'flex');
             } else {
                 $('ed-done').disabled = true;
@@ -2336,6 +2357,7 @@
             show(box, 'flex'); hide($('car-search-wrap')); hide($('car-custom'), 'grid');
             $('car-results').innerHTML = ''; $('car-search').value = '';
             $('car-change').addEventListener('click', () => { pickCar(null); $('car-search').focus(); });
+            saveDraftSoon();
         }
         $('car-custom-toggle').addEventListener('click', () => {
             const q = $('car-search').value.trim();
@@ -2349,6 +2371,10 @@
 
         // ---------- Spot a car: number plate lookup (sptd-plate edge function) ----------
         const titleCase = (t) => String(t || '').toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+        async function plateReply(data, error) {
+            if (!error) return data;
+            try { return await error.context.json(); } catch (_) { return { error: 'Plate lookup didn\'t work. Search the list instead.' }; }
+        }
         $('plate-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const plate = $('plate-in').value.trim();
@@ -2357,11 +2383,31 @@
             btn.disabled = true; msg.textContent = 'Looking it up…';
             const { data, error } = await sb.functions.invoke('sptd-plate', { body: { plate } });
             btn.disabled = false;
-            let info = data;
-            if (error) {
-                try { info = await error.context.json(); } catch (_) { info = { error: 'Plate lookup didn\'t work. Search the list instead.' }; }
+            applyPlateInfo(await plateReply(data, error));
+        });
+        // The first photo of each spot goes to sptd-plate, which reads the plate and looks the car up. The plate never comes back.
+        // If they've moved on to the next car by the time it answers, the answer is saved with that spot instead.
+        async function readPlateFromPhoto(id, blob) {
+            plateTried = true;
+            const box = $('plate-auto');
+            box.textContent = 'Reading the plate…'; show(box);
+            const form = new FormData(); form.append('photo', blob, 'photo.jpg');
+            let info;
+            try { const { data, error } = await sb.functions.invoke('sptd-plate', { body: form }); info = await plateReply(data, error); }
+            catch (e) { info = { error: 'Couldn\'t read the plate', noPlate: true }; }
+            if (id === draftId) {
+                if (pickedCar || $('car-make').value.trim()) { hide(box); return; }   // they picked it themselves meanwhile
+                plateInfo = info; applyPlateInfo(info, true); saveDraftSoon();
+            } else {
+                const d = await drafts.get(id).catch(() => null);
+                if (d && !d.car) { d.plateInfo = info; await drafts.put(d).catch(() => {}); renderDrafts(); }
             }
+        }
+        function applyPlateInfo(info, auto = false) {
+            const msg = $('plate-msg'), box = $('plate-auto');
+            const note = (t) => { if (auto) { box.textContent = t; show(box); } else hide(box); };
             if (!info || info.error) {   // don't leave them stuck: open the make and model boxes too
+                if (auto) { note(`${(info?.error || 'Couldn\'t read the plate').replace(/[.]?$/, '.')} Type the plate, or pick the car below.`); return; }
                 msg.textContent = `${(info?.error || 'No car found for that plate').replace(/ ?Search the list instead\.?$/, '').replace(/[.]?$/, '.')} Search the list, or type the make and model below.`;
                 show($('car-custom'), 'grid');
                 return;
@@ -2376,12 +2422,13 @@
                 .map((q) => q.replace(/\s+/g, ' ').trim()).filter(Boolean))];
             let hits = [], hitQ = '';
             for (const q of tries) { hits = searchCars(q); if (hits.length) { hitQ = q; break; } }
-            if (model && hits.length === 1) { pickCar(hits[0]); toast('Found it: ' + hits[0].full); return; }
+            if (model && hits.length === 1) { pickCar(hits[0]); note('Plate read: ' + said); if (!auto) toast('Found it: ' + hits[0].full); return; }
             if (hits.length) {
                 $('car-search').value = titleCase(hitQ);
                 $('car-results').innerHTML = hits.map(carRow).join('');
                 msg.textContent = `${said} Pick the right one below${model ? '' : ', or type the model to narrow it down'}.`;
-                if (!model) $('car-search').focus();
+                note(`Plate read: ${said} Pick the model below.`);
+                if (!model && !auto) $('car-search').focus();
                 return;
             }
             // Not in the list yet: fill in the "type it in" boxes for them
@@ -2389,8 +2436,9 @@
             $('car-make').value = titleCase(info.make);
             $('car-model').value = titleCase(model);
             msg.textContent = `${said} It's not in our list yet, so we've filled in ${model ? 'it' : 'the make'} below${model ? '' : '. Add the model'}.`;
-            if (!model) $('car-model').focus();
-        });
+            note(`Plate read: ${said}${model ? '' : ' Add the model below.'}`);
+            if (!model && !auto) $('car-model').focus();
+        }
 
         // ---------- Spot a car: where (rounded to ~1 mile, exact never sent) ----------
         let spotCell = null;
@@ -2398,8 +2446,10 @@
             const dLat = SITE.mileDeg, dLng = SITE.mileDeg / Math.cos(lat * Math.PI / 180);
             return { lat: +((Math.floor(lat / dLat) + 0.5) * dLat).toFixed(4), lng: +((Math.floor(lng / dLng) + 0.5) * dLng).toFixed(4) };
         }
-        $('btn-locate').addEventListener('click', () => {
-            if (!navigator.geolocation) { toast('This device can\'t share its location.', true); return; }
+        $('btn-locate').addEventListener('click', () => locate(false));
+        function locate(quiet) {
+            if (!navigator.geolocation) { if (!quiet) toast('This device can\'t share its location.', true); return; }
+            const forDraft = draftId;
             $('btn-locate-label').textContent = 'Finding you...';
             navigator.geolocation.getCurrentPosition(async (pos) => {
                 const c = snapToMile(pos.coords.latitude, pos.coords.longitude);
@@ -2411,15 +2461,21 @@
                     const city = a.city || a.town || a.county || a.state_district || '';
                     area = [local, city !== local ? city : ''].filter(Boolean).join(', ');
                 } catch (e) {}
+                if (forDraft && forDraft !== draftId) {   // they saved that spot and moved on: the area goes with it
+                    const d = await drafts.get(forDraft).catch(() => null);
+                    if (d && area && !d.cell) { d.area = area; d.cell = c; await drafts.put(d).catch(() => {}); }
+                    return;
+                }
                 spotCell = area ? c : null;
                 $('spot-area').value = area;
                 $('btn-locate-label').textContent = area ? 'Got it. Tap to update' : 'Use my location';
-                if (!area) toast('Couldn\'t get the area name. Check your signal and tap again.', true);
+                if (!area && !quiet) toast('Couldn\'t get the area name. Check your signal and tap again.', true);
+                saveDraftSoon();
             }, (err) => {
                 $('btn-locate-label').textContent = 'Use my location';
-                toast(err.code === 1 ? 'Location is blocked. Allow it for SPTD in your browser settings, then tap again.' : 'Couldn\'t find you. Try again.', true);
-            }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
-        });
+                if (!quiet || err.code === 1) toast(err.code === 1 ? 'Location is blocked. Allow it for SPTD in your browser settings, then tap again.' : 'Couldn\'t find you. Try again.', true);
+            }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 });
+        }
 
         $('spot-area').addEventListener('input', () => { spotCell = null; });   // an admin typed over it: the old square no longer applies
 
@@ -2477,7 +2533,9 @@
 
             const btn = $('btn-submit');
             btn.disabled = true; btn.textContent = 'Uploading...';
-            const id = crypto.randomUUID();
+            if (!draftId) draftId = crypto.randomUUID();
+            await saveDraftNow();   // kept on the phone until it's safely sent
+            const id = draftId;
             const paths = [];
             try {
                 for (let i = 0; i < shots.length; i++) {
@@ -2494,10 +2552,14 @@
                 });
                 if (error) throw error;
                 sb.functions.invoke('sptd-notify', { body: { id } }).catch(() => {});
-                resetSpotForm();
+                await drafts.del(id).catch(() => {});
+                resetSpotForm(); renderDrafts();
                 location.hash = '#sent';
             } catch (err) {
                 if (paths.length) sb.storage.from(SITE.bucket).remove(paths).catch(() => {});
+                // Try again under a fresh id, so photos left over from this go can't block the next one
+                const old = draftId; draftId = crypto.randomUUID();
+                await saveDraftNow(); drafts.del(old).catch(() => {});
                 const dup = String(err?.message || '').includes('SPTD_DUPLICATE');
                 spotFormError(dup ? 'You\'ve already posted this car recently. Spot it somewhere else, another day.' : err?.friendly || 'Couldn\'t send that. Check your signal and try again.');
             } finally {
@@ -2505,13 +2567,128 @@
             }
         });
         function resetSpotForm() {
+            clearTimeout(saveTimer); draftId = null; plateTried = false; plateInfo = null;
             shots.splice(0).forEach((s) => URL.revokeObjectURL(s.url));
             renderShots(); pickCar(null); spotCell = null;
+            hide($('plate-auto')); hide($('spot-error'));
+            $('plate-msg').textContent = 'Your first photo\'s plate is read for you. Or type it and we\'ll find the car. The plate is only used to look it up. It\'s never saved or shown.';
             ['car-make', 'car-model', 'spot-area', 'spot-caption', 'car-search'].forEach((id) => ($(id).value = ''));
             $('chk-rules').checked = false;
             hide($('car-custom'), 'grid');
             $('btn-locate-label').textContent = 'Use my location';
         }
+
+        // ---------- Spot a car: saved on the phone (IndexedDB), so nothing is lost and they can keep spotting ----------
+        // The spot being filled in is saved as they go. "Save it and spot the next car" leaves it under Waiting to send.
+        // Each saved spot keeps its photos, car, area and caption, and stays even if the app is closed. Only this spotter's show.
+        let draftId = null, draftCreated = 0, plateTried = false, plateInfo = null, saveTimer = 0;
+        const OPEN_DRAFT_KEY = 'sptd-open-draft';
+        const drafts = (() => {
+            let dbp;
+            const open = () => dbp || (dbp = new Promise((ok, no) => {
+                const r = indexedDB.open('sptd', 1);
+                r.onupgradeneeded = () => r.result.createObjectStore('drafts', { keyPath: 'id' });
+                r.onsuccess = () => ok(r.result); r.onerror = () => { dbp = null; no(r.error); };
+            }));
+            const run = async (mode, fn) => {
+                const db = await open();
+                return new Promise((ok, no) => {
+                    const t = db.transaction('drafts', mode), r = fn(t.objectStore('drafts'));
+                    t.oncomplete = () => ok(r?.result); t.onerror = () => no(t.error);
+                });
+            };
+            return {
+                all: async () => ((await run('readonly', (st) => st.getAll())) || []).filter((d) => d.uid === user?.id).sort((a, b) => a.created - b.created),
+                get: (id) => run('readonly', (st) => st.get(id)),
+                put: (d) => run('readwrite', (st) => st.put(d)),
+                del: (id) => run('readwrite', (st) => st.delete(id)),
+            };
+        })();
+        function saveDraftSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraftNow, 400); }
+        async function saveDraftNow() {
+            clearTimeout(saveTimer);
+            if (!draftId || !user) return;
+            if (!shots.length) {   // every photo taken out: nothing left to keep
+                await drafts.del(draftId).catch(() => {});
+                try { localStorage.removeItem(OPEN_DRAFT_KEY); } catch (e) {}
+                return;
+            }
+            const make = $('car-make').value.trim(), model = $('car-model').value.trim();
+            try {
+                await drafts.put({
+                    id: draftId, uid: user.id, created: draftCreated || Date.now(),
+                    shots: shots.map((x) => ({ blob: x.blob, edited: !!x.edited })),
+                    car: pickedCar ? { slug: pickedCar.slug } : (make || model) ? { make, model } : null,
+                    area: $('spot-area').value.trim(), cell: spotCell, caption: $('spot-caption').value.trim(),
+                    plateTried, plateInfo,
+                });
+                localStorage.setItem(OPEN_DRAFT_KEY, draftId);
+                navigator.storage?.persist?.().catch(() => {});   // ask the phone not to clear them when space is short
+            } catch (e) { console.warn('Couldn\'t save the spot on this phone', e); }
+        }
+        ['car-make', 'car-model', 'spot-caption'].forEach((id) => $(id).addEventListener('input', saveDraftSoon));
+
+        function draftName(d) {
+            const c = d.car?.slug && catBySlug.get(d.car.slug);
+            if (c) return c.full;
+            if (d.car) return [d.car.make, d.car.model].filter(Boolean).join(' ');
+            if (d.plateInfo?.make) return titleCase(d.plateInfo.make) + ' (add the model)';
+            return 'Car to add';
+        }
+        async function renderDrafts() {
+            if (!user) { hide($('drafts-box')); return; }
+            const list = (await drafts.all().catch(() => [])).filter((d) => d.id !== draftId);
+            $('drafts-box').classList.toggle('hidden', !list.length);
+            $('drafts-count').textContent = list.length ? `(${list.length})` : '';
+            document.querySelectorAll('#drafts-list img').forEach((i) => URL.revokeObjectURL(i.src));
+            $('drafts-list').innerHTML = list.map((d) => {
+                const ready = (d.car?.slug || (d.car?.make && d.car?.model)) && d.cell;
+                return `<button type="button" class="draft-open shrink-0 w-32 text-left bg-slate-900 rounded-xl overflow-hidden active:scale-95 transition-transform" data-id="${esc(d.id)}">
+                    <img src="${URL.createObjectURL(d.shots[0].blob)}" alt="" class="w-32 h-24 object-cover">
+                    <span class="block px-2 pt-1 text-sm font-bold leading-tight line-clamp-2">${esc(draftName(d))}</span>
+                    <span class="block px-2 pb-2 text-xs ${ready ? 'text-neon-green' : 'text-slate-400'}">${ready ? 'Ready to send' : 'Needs finishing'} · ${d.shots.length} photo${d.shots.length > 1 ? 's' : ''}</span>
+                </button>`;
+            }).join('');
+        }
+        async function openDraft(id) {
+            await saveDraftNow();   // whatever is in the form now goes into the waiting list
+            const d = await drafts.get(id).catch(() => null);
+            if (!d) { renderDrafts(); return; }
+            resetSpotForm();
+            draftId = d.id; draftCreated = d.created; plateTried = !!d.plateTried; plateInfo = d.plateInfo || null;
+            d.shots.forEach((x) => shots.push({ blob: x.blob, url: URL.createObjectURL(x.blob), edited: x.edited }));
+            renderShots();
+            const c = d.car?.slug && catBySlug.get(d.car.slug);
+            if (c) pickCar(c);
+            else if (d.car) { show($('car-custom'), 'grid'); $('car-make').value = d.car.make || ''; $('car-model').value = d.car.model || ''; }
+            else if (plateInfo) applyPlateInfo(plateInfo, true);
+            else if (!plateTried) readPlateFromPhoto(d.id, d.shots[0].blob);
+            $('spot-area').value = d.area || ''; spotCell = d.cell || null;
+            $('btn-locate-label').textContent = spotCell ? 'Got it. Tap to update' : 'Use my location';
+            $('spot-caption').value = d.caption || '';
+            try { localStorage.setItem(OPEN_DRAFT_KEY, d.id); } catch (e) {}
+            renderDrafts();
+            $('main-content').scrollTop = 0;
+        }
+        $('drafts-list').addEventListener('click', (e) => { const b = e.target.closest('.draft-open'); if (b) openDraft(b.dataset.id); });
+        $('btn-later').addEventListener('click', async () => {
+            if (!shots.length) return spotFormError('Take a photo first.');
+            await saveDraftNow();
+            resetSpotForm();
+            try { localStorage.removeItem(OPEN_DRAFT_KEY); } catch (e) {}
+            await renderDrafts();
+            $('main-content').scrollTop = 0;
+            toast('Saved. Spot the next one');
+        });
+        // Back on the spot page (or the app was closed mid-spot): carry on where they left off
+        async function restoreOpenDraft() {
+            if (!user || draftId) return renderDrafts();
+            let id = null; try { id = localStorage.getItem(OPEN_DRAFT_KEY); } catch (e) {}
+            if (id && (await drafts.get(id).catch(() => null))?.uid === user.id) return openDraft(id);
+            renderDrafts();
+        }
+        window.addEventListener('hashchange', () => { if (location.hash !== '#spot') saveDraftNow(); });
+        document.addEventListener('visibilitychange', () => { if (document.hidden) saveDraftNow(); });
         window.addEventListener('hashchange', () => {
             if (location.hash === '#spot' && pendingCar) { pickCar(pendingCar); pendingCar = null; }
         });

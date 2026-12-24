@@ -3,20 +3,22 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 24 Dec 2026 (v1.50.0 built, not live yet)
+Last updated: 24 Dec 2026 (v1.50.0 live, v1.51.0 waiting)
 
 ## David to do
 
-- [ ] **v1.50.0, faster spotting (built on this computer, NOT live yet)**:
+- [ ] **v1.50.0, faster spotting (live 24 Dec, plate reading needs steps 1 and 2)**:
   1. Check the Plate Recognizer account can use Snapshot (plate reading) as well as Blur. Same token
   2. Supabase → Edge Functions → `sptd-plate`: paste in the new `supabase/functions/sptd-plate/index.ts` and deploy (needs `DVLA_API_KEY` and `PLATE_RECOGNIZER_TOKEN` in Secrets). Optional: `PLATE_MMC=1` if you pay for Plate Recognizer's make and model add-on, so the model fills in too
   3. Read the privacy page changes (sections 3, 4 and 5)
-  4. Say yes to pushing it live
-  5. Test on a real phone: take photos, plate fills in, save a few, close the app, come back, send
-  6. Once live, run:
-     - `npm run log -- "1.50.0" "Spotting" "Photos come first: one big camera button, the plate is read from the first photo and the car filled in"`
-     - `npm run log -- "1.50.0" "Spotting" "Taking a photo with the camera also notes roughly where you are"`
-     - `npm run log -- "1.50.0" "Spotting" "Save a spot and spot the next car: saved spots wait on the phone under Waiting to send, even if the app is closed"`
+  4. Test on a real phone: take photos, plate fills in, save a few, close the app, come back, send
+- [ ] **v1.51.0 Face ID unlock and v1.52.0 car check in Review (built, NOT live yet)**: say yes to pushing them. Then:
+  - Face ID: on your phone, Me → Unlock with Face ID. Test by coming back after 30 minutes
+  - Car check: get an API key at console.anthropic.com (API keys), add it in Supabase → Edge Functions → Secrets as `ANTHROPIC_API_KEY`, then deploy `sptd-identify` from `supabase/functions/sptd-identify/index.ts` (Verify JWT on). Each check costs a few pence
+  - Build log, once live:
+    - `npm run log -- "1.51.0" "Site" "Face ID (or fingerprint) unlock: after 30 minutes away SPTD locks instead of signing you out"`
+    - `npm run log -- "1.52.0" "Spotting" "Spots can be sent without naming the car; they're named in Review before going live"`
+    - `npm run log -- "1.52.0" "Review" "Check what car it is from the photos, then pick it from the list or use the name, before approving"`
 
 - [ ] **Shop descriptions**: send the fabric details for each item from its Tapstitch page, for the full descriptions
 - [ ] **Shop photos still to come**: a new hoodie back, and backs for the acid wash long sleeve tee

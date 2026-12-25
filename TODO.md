@@ -3,14 +3,13 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.62.0 live)
+Last updated: 25 Dec 2026 (v1.62.1 live)
 
 ## David to do
 
 - [ ] **Check v1.55.0 on your phone**: the feed should load faster; open a spot, tap a photo, swipe, close it with the X
 - [ ] **Test spotting on a real phone**: take photos, plate fills in make, colour and year, try "Not sure what car it is?", save a few, close the app, come back, send. `sptd-plate`, `sptd-identify` and the car check database step were deployed 25 Dec
 - [ ] **Test editing a live spot (v1.54.0)**: open a live spot → Edit this spot (admin), then try changing the car and adding blur
-- [ ] **v1.62.0, dream cars**: run `supabase/migrations/20261225c_sptd_dream_cars.sql` in the Supabase SQL editor. The section stays hidden until then
 
 ## Waiting for
 
@@ -35,6 +34,7 @@ Last updated: 25 Dec 2026 (v1.62.0 live)
 
 ## Done
 
+- **v1.62.1** (25 Dec 2026): dream cars are much bigger: full width on a phone, large photos in the picker, three across on a computer
 - **v1.62.0** (25 Dec 2026): top three dream cars. Pick them from the car list under Me, and they show on your spotter page with a link to each fact sheet
 - **v1.61.3** (25 Dec 2026): new front and back photos for the men's tee. All the clothes photos are in
 - **v1.61.2** (25 Dec 2026): acid wash tee has a back photo and a sharper front, and the ladies sweatshirt has a sharper back

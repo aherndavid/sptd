@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"></noscript>
-    <link rel="stylesheet" href="styles.css?v=1.62.0">
+    <link rel="stylesheet" href="styles.css?v=1.62.1">
     <style>
         /* Frosted-glass login card */
         .glass-card {
@@ -57,12 +57,12 @@
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-    <link rel="icon" href="/favicon.ico?v=1.62.0" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.62.0">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.62.0">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.62.0">
+    <link rel="icon" href="/favicon.ico?v=1.62.1" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.62.1">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.62.1">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.62.1">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.62.0" defer></script>
+<script src="analytics.js?v=1.62.1" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-dvh overflow-hidden antialiased">
 
@@ -89,7 +89,7 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.62.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.62.1" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -153,7 +153,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.62.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.62.1" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -426,7 +426,7 @@
                 <div id="dream-box" class="hidden bg-slate-800 lg:bg-slate-800/75 rounded-2xl border-2 border-slate-600 p-5 lg:p-8">
                     <h3 class="font-display uppercase text-2xl lg:text-4xl tracking-wide">My top 3 dream cars</h3>
                     <p class="text-sm lg:text-lg text-slate-300 mt-1 mb-4 lg:mt-2 lg:mb-6">Tap a space to pick a car. They show on your spotter page.</p>
-                    <div id="dream-slots" class="grid grid-cols-3 gap-2 lg:gap-4"></div>
+                    <div id="dream-slots" class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4"></div>
                 </div>
                 <dialog id="dream-pick" aria-labelledby="dream-title" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl border-2 border-slate-600 bg-slate-800 text-white p-5 lg:p-7 backdrop:bg-black/70">
                     <div class="flex items-center justify-between gap-3">
@@ -434,7 +434,7 @@
                         <button type="button" id="dream-close" class="shrink-0 w-10 h-10 rounded-full bg-slate-700 text-white text-xl flex items-center justify-center" aria-label="Close"><i class="ph ph-x"></i></button>
                     </div>
                     <input id="dream-search" type="search" autocomplete="off" placeholder="e.g. Ferrari F40" aria-label="Search for a car" class="w-full mt-4 bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
-                    <div id="dream-results" class="mt-2 flex flex-col gap-1"></div>
+                    <div id="dream-results" class="mt-3 flex flex-col gap-3"></div>
                     <button type="button" id="dream-remove" class="hidden w-full mt-3 text-base font-bold text-slate-300 underline py-2">Take this one off</button>
                 </dialog>
 
@@ -635,7 +635,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.62.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.62.1" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -736,7 +736,7 @@
                 <img src="Assets/spotted-lambo-portrait.webp" alt="" class="w-full h-full object-cover">
             </picture>
             <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, rgba(10,10,10,.8) 0%, rgba(10,10,10,.15) 32%, rgba(10,10,10,.35) 52%, rgba(10,10,10,.95) 82%)"></div>
-            <img src="Assets/sptd-logo.webp?v=1.62.0" alt="SPTD" class="relative w-56 lg:w-80 h-auto" width="620" height="160">
+            <img src="Assets/sptd-logo.webp?v=1.62.1" alt="SPTD" class="relative w-56 lg:w-80 h-auto" width="620" height="160">
             <div class="relative w-full flex flex-col items-center gap-4">
             <h1 id="lock-title" class="font-display uppercase text-5xl tracking-wide leading-none">Welcome back</h1>
             <p class="text-base text-slate-200 max-w-xs">SPTD locked itself after 30 minutes. Your saved spots are still here.</p>
@@ -791,7 +791,7 @@
         }
 
         const SITE = {
-            version: '1.62.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.62.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -2189,9 +2189,14 @@
         // ---------- Top three dream cars (Me and spotter pages) ----------
         // Saved as Collection slugs in sptd_profiles.dream_cars, in order. A car that's left the list is skipped.
         const dreamCars = (p) => (p?.dream_cars || []).map((k) => catBySlug.get(k)).filter(Boolean).slice(0, 3);
-        const dreamTile = (c, i) => `<img src="${esc(thumbUrl(c))}" alt="" loading="lazy" class="w-full aspect-[4/3] object-cover bg-slate-900">
-            <span class="absolute top-1.5 left-1.5 w-7 h-7 rounded-full bg-neon-blue text-black font-display text-lg leading-none flex items-center justify-center">${i + 1}</span>
-            <span class="block p-2 lg:p-3 text-sm lg:text-base font-bold leading-tight line-clamp-3">${esc(c.name)}</span>`;
+        const dreamTile = (c, i) => `<img src="${esc(imageUrl(c))}" alt="" loading="lazy" class="w-full h-full object-cover">
+            <span class="absolute top-2 left-2 w-9 h-9 rounded-full bg-neon-blue text-black font-display text-xl leading-none flex items-center justify-center">${i + 1}</span>
+            <span class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent px-3 pt-10 pb-2 font-display uppercase text-2xl lg:text-xl xl:text-2xl leading-tight tracking-wide">${esc(c.name)}</span>`;
+        // One big photo per car to choose from
+        const dreamRow = (c) => `<button type="button" class="car-opt block w-full text-left bg-slate-900 border-2 border-slate-600 hover:border-neon-blue rounded-xl overflow-hidden active:scale-[.98] transition-transform" data-slug="${esc(c.slug)}">
+            <img src="${esc(imageUrl(c))}" alt="" loading="lazy" class="w-full aspect-[16/9] object-cover bg-slate-900">
+            <span class="flex items-baseline justify-between gap-3 px-3 py-2"><span class="font-bold leading-tight">${esc(c.full)}</span><span class="text-sm text-slate-400 shrink-0">${esc(c.year)}</span></span>
+        </button>`;
         let dreamSlot = 0, dreamSaving = false;
         function paintDreams() {
             const on = !!profile && 'dream_cars' in profile;
@@ -2199,8 +2204,8 @@
             if (!on) return;
             const cars = dreamCars(profile);
             $('dream-slots').innerHTML = [0, 1, 2].map((i) => cars[i]
-                ? `<button type="button" data-slot="${i}" aria-label="Dream car ${i + 1}: ${esc(cars[i].full)}. Change it" class="relative flex flex-col text-left bg-slate-900 border-2 border-slate-600 rounded-xl overflow-hidden active:scale-95 transition-transform">${dreamTile(cars[i], i)}</button>`
-                : `<button type="button" data-slot="${i}" aria-label="Pick dream car ${i + 1}" class="min-h-[7.5rem] flex flex-col items-center justify-center gap-1 bg-slate-900 border-2 border-dashed border-slate-600 rounded-xl text-slate-300 active:scale-95 transition-transform"><i class="ph ph-plus text-3xl"></i><span class="text-sm font-bold">Pick a car</span></button>`).join('');
+                ? `<button type="button" data-slot="${i}" aria-label="Dream car ${i + 1}: ${esc(cars[i].full)}. Change it" class="relative block w-full aspect-[16/9] sm:aspect-[4/3] text-left bg-slate-900 border-2 border-slate-600 rounded-xl overflow-hidden active:scale-[.98] transition-transform">${dreamTile(cars[i], i)}</button>`
+                : `<button type="button" data-slot="${i}" aria-label="Pick dream car ${i + 1}" class="min-h-[6rem] sm:aspect-[4/3] flex flex-col items-center justify-center gap-1 bg-slate-900 border-2 border-dashed border-slate-600 rounded-xl text-slate-300 active:scale-95 transition-transform"><i class="ph ph-plus text-3xl"></i><span class="text-sm font-bold">Pick a car</span></button>`).join('');
         }
         async function saveDreams(cars) {
             if (dreamSaving) return;
@@ -2227,7 +2232,7 @@
         });
         $('dream-search').addEventListener('input', (e) => {
             const q = e.target.value.trim();
-            $('dream-results').innerHTML = searchCars(q).map(carRow).join('') || (q.length >= 2 ? '<p class="text-sm text-slate-400 px-1 py-2">Not in our list yet. Try another.</p>' : '');
+            $('dream-results').innerHTML = searchCars(q).map(dreamRow).join('') || (q.length >= 2 ? '<p class="text-sm text-slate-400 px-1 py-2">Not in our list yet. Try another.</p>' : '');
         });
         $('dream-results').addEventListener('click', (e) => {
             const c = catBySlug.get(e.target.closest('.car-opt')?.dataset.slug);
@@ -3562,7 +3567,7 @@
                 </div>
                 ${dreams.length ? `<section class="px-4 pb-5">
                     <h2 class="font-display uppercase text-2xl tracking-wide mb-3">Top 3 dream cars</h2>
-                    <div class="grid grid-cols-3 gap-2 lg:gap-3">${dreams.map((c, i) => `<a href="#facts/${esc(c.slug)}" class="relative block bg-slate-800 border-2 border-slate-600 rounded-xl overflow-hidden">${dreamTile(c, i)}</a>`).join('')}</div>
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">${dreams.map((c, i) => `<a href="#facts/${esc(c.slug)}" class="relative block aspect-[16/9] sm:aspect-[4/3] bg-slate-800 border-2 border-slate-600 rounded-xl overflow-hidden">${dreamTile(c, i)}</a>`).join('')}</div>
                 </section>
                 <h2 class="font-display uppercase text-2xl tracking-wide px-4 mb-3">Spots</h2>` : ''}
                 <div class="grid grid-cols-2 items-start gap-3 px-4 pb-4">

@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 24 Dec 2026 (v1.50.0 live, v1.51.0 waiting)
+Last updated: 25 Dec 2026 (v1.52.0 live, v1.53.0 waiting)
 
 ## David to do
 
@@ -12,87 +12,11 @@ Last updated: 24 Dec 2026 (v1.50.0 live, v1.51.0 waiting)
   2. Supabase → Edge Functions → `sptd-plate`: paste in the new `supabase/functions/sptd-plate/index.ts` and deploy (needs `DVLA_API_KEY` and `PLATE_RECOGNIZER_TOKEN` in Secrets). Optional: `PLATE_MMC=1` if you pay for Plate Recognizer's make and model add-on, so the model fills in too
   3. Read the privacy page changes (sections 3, 4 and 5)
   4. Test on a real phone: take photos, plate fills in, save a few, close the app, come back, send
-- [ ] **v1.51.0 Face ID unlock and v1.52.0 car check in Review (built, NOT live yet)**: say yes to pushing them. Then:
-  - Face ID: on your phone, Me → Unlock with Face ID. Test by coming back after 30 minutes
-  - Car check: get an API key at console.anthropic.com (API keys), add it in Supabase → Edge Functions → Secrets as `ANTHROPIC_API_KEY`, then deploy `sptd-identify` from `supabase/functions/sptd-identify/index.ts` (Verify JWT on). Each check costs a few pence
-  - Build log, once live:
-    - `npm run log -- "1.51.0" "Site" "Face ID (or fingerprint) unlock: after 30 minutes away SPTD locks instead of signing you out"`
-    - `npm run log -- "1.52.0" "Spotting" "Spots can be sent without naming the car; they're named in Review before going live"`
-    - `npm run log -- "1.52.0" "Review" "Check what car it is from the photos, then pick it from the list or use the name, before approving"`
-
-- [ ] **Shop descriptions**: send the fabric details for each item from its Tapstitch page, for the full descriptions
-- [ ] **Shop photos still to come**: a new hoodie back, and backs for the acid wash long sleeve tee
-- [ ] **Make david@sptd.uk the only admin**: sign in to the site as david@sptd.uk first, then in the Supabase SQL editor paste and run `supabase/migrations/20261221f_sptd_one_admin.sql`. It should list david@sptd.uk only
-  - Afterwards: `npm run log -- "1.26.1" "Admin" "david@sptd.uk is the only admin"`
-- [ ] **Switch on the 3-hour delay on posts**: Supabase SQL editor, paste and run `supabase/migrations/20261221e_sptd_post_delay.sql`
-- [ ] **Switch on the Events page** (v1.23.0): Supabase SQL editor, paste and run `supabase/migrations/20261221b_sptd_events.sql`. Until then the Events page says "Events are coming soon" and nobody can add one. After that, new events show at the top of Review (the pink tick in the header counts them too)
-- [ ] **Before the shop opens**:
-  - Check the draft delivery and returns page (`returns.html`), and say where returns should go. Then Claude takes off "Draft", links it from the shop and footer, and lets search engines find it
-  - Make a Stripe Payment Link for each item and paste them into the Stripe tab of the merch spreadsheet. Steps in SETUP.md
-  - Hear back from Tapstitch: is VAT or duty included, and could a customer be charged on delivery?
-  - Order samples and check the print and sizes
-  - Claude: add shop orders to the privacy policy (who gets names and addresses: Stripe and the clothing supplier, including outside the UK)
-- [ ] **Switch on rarity points and the once-a-month name limit** (one file): Supabase SQL editor, paste and run `supabase/migrations/20261221_sptd_catchup.sql`. It replaces running `20261219b_sptd_rarity.sql` and `20261220_sptd_rename_limit.sql` separately (the rarity file on its own would now clash with the likes update). Until then, approving gives a flat 10 points, the rarity filter doesn't show, and names can be changed any time
-- [ ] **Switch on the number plate lookup with your DVLA key** (v1.24.0). Steps in SETUP.md under "Number plate lookup":
-  1. Supabase SQL editor: run `supabase/migrations/20261218d_sptd_plate_lookups.sql` (skip if already run)
-  2. Supabase → Edge Functions → Secrets: add `DVLA_API_KEY` (and `DVLA_API_URL` for the test address if it's a test key)
-  3. Supabase → Edge Functions: deploy `sptd-plate` from `supabase/functions/sptd-plate/index.ts` (Verify JWT on)
-  4. Try a plate on your phone
-- [ ] **Add the build log entries** for v1.4.0 and v1.5.0 (needs your Supabase login, so run it on your computer from the SPTD folder):
-  - `npm run log -- "1.49.0" "Feed" "Car photos open in a rounded box, and close with the X or a tap on the photo"`
-  - `npm run log -- "1.49.0" "Site" "The Lamborghini opening screen now shows on every visit unless you are signed in"`
-  - `npm run log -- "1.48.1" "Site" "Sign-in box moved up so the bottom is not cut off on phones"`
-  - `npm run log -- "1.48.1" "Site" "Browser and phone icons now show the slanted SPTD logo on black"`
-  - `npm run log -- "1.48.0" "Site" "Smaller sign-in box so the car shows, with the spotting rules opening out of it"`
-  - `npm run log -- "1.47.2" "Site" "Off-white boxes back behind the merch photos"`
-  - `npm run log -- "1.47.1" "Site" "Back button on fact sheets"`
-  - `npm run log -- "1.47.0" "Feed" "Car pages put the real spots first, with a small library photo, and fact sheets are now dark"`
-  - `npm run log -- "1.46.0" "Site" "Shop photos have no background now: the clothes sit straight on the dark page"`
-  - `npm run log -- "1.45.3" "Spotting" "Automatic photo blurring is working again"`
-  - `npm run log -- "1.45.2" "Spotting" "Number plates get a plain blur instead of the blur company's logo"`
-  - `npm run log -- "1.45.0" "Site" "Ladies shorts added to the shop, with a waist and hips size guide"`
-  - `npm run log -- "1.44.1" "Site" "Price added for the ladies sports jacket"`
-  - `npm run log -- "1.44.0" "Site" "Ladies sports jacket added to the shop"`
-  - `npm run log -- "1.43.2" "Site" "Men's tee back photo now shows the sleeve logo"`
-  - `npm run log -- "1.43.1" "Site" "Ladies sweatshirt photo now shows the sleeve logo, and a draft delivery and returns page is ready to check"`
-  - `npm run log -- "1.42.4" "Site" "New photo for the men's sweatshirt, showing the crew neck and sleeve logo"`
-  - `npm run log -- "1.42.3" "Site" "Acid wash sweater renamed to Men's Acid Wash Long Sleeve Tee"`
-  - `npm run log -- "1.42.2" "Site" "Men's long sleeve tee now shows as black in the shop, not navy"`
-  - `npm run log -- "1.42.1" "Site" "Event form date and time boxes fit on phones, and the version number no longer hides behind the header icons"`
-  - `npm run log -- "1.42.0" "Site" "Ladies mineral wash hoodie added to the shop, and a sleeve photo for the ladies sweatshirt"`
-  - `npm run log -- "1.41.0" "Site" "Men's acid wash sweater added to the shop"`
-  - `npm run log -- "1.37.2" "Site" "Women's tee added to the shop"`
-  - `npm run log -- "1.37.1" "Site" "Sticker pack taken out of the shop"`
-  - `npm run log -- "1.37.0" "Site" "Real merch photos in the shop: zip hoodie, men's tee and beanie"`
-  - `npm run log -- "1.36.1" "Spotting" "Sending a spot shows upload progress, waits longer for the blur, and says which part went wrong"`
-  - `npm run log -- "1.36.0" "Feed" "Spots now show the car's stats from its fact sheet: headline facts in the feed, and power, speed, weight and more on the spot page"`
-  - `npm run log -- "1.35.1" "Spotting" "If blurring a photo gets no answer, it stops after 45 seconds and lets you try again"`
-  - `npm run log -- "1.35.0" "Site" "New spotted Lamborghini video and photo on the login page, portrait on phones and landscape on desktop"`
-  - `npm run log -- "1.34.1" "Site" "Yellow Lamborghini video taken off the mobile login page"`
-  - `npm run log -- "1.34.0" "Site" "New colours: black, greys and off-white, with only the logo in colour"`
-  - `npm run log -- "1.33.1" "Site" "Updates now show properly straight away, instead of mixing with old saved styling"`
-  - `npm run log -- "1.33.0" "Site" "Cleaner upright font across the site, with only the SPTD logo slanted"`
-  - `npm run log -- "1.32.0" "Site" "Four more car wallpapers, and the wallpaper only changes when you press Select"`
-  - `npm run log -- "1.31.3" "Site" "Both BMW M2s taken out of the wallpapers"`
-  - `npm run log -- "1.26.0" "Spotting" "Location comes only from the phone, rounded to a square mile; type the car in if the plate is not found; report link on every spot"`
-  - `npm run log -- "1.24.4" "Spotting" "Find the car by its plate first, then add and blur the photos"`
-  - `npm run log -- "1.24.2" "Spotting" "Rules now say to blur every plate when a photo shows more than one car"`
-  - `npm run log -- "1.24.1" "Spotting" "Blur boxes can be tilted to fit number plates at an angle"`
-  - `npm run log -- "1.24.0" "Spotting" "Number plate lookup now uses the free DVLA service: type a plate and it finds the make, colour and year, then you pick the model"`
-  - `npm run log -- "1.23.0" "Site" "New Events page: car meets, shows and cruises. Anyone signed in can add one free, and it goes live once David approves it"`
-  - `npm run log -- "1.4.0" "Spotting" "Chunkier spot screen, slanted logo, drag-to-blur boxes and profile photos"`
-  - `npm run log -- "1.5.0" "Spotting" "Type a number plate and the app finds the car"`
-  - `npm run log -- "1.10.2" "Site" "Top bar no longer gets cut off after typing on the spot form"`
-  - `npm run log -- "1.14.0" "Site" "Spotter names can be changed once a month"`
-  - `npm run log -- "1.15.0" "Site" "New shop page: swipe through SPTD merch and buy with Stripe"`
-  - `npm run log -- "1.19.0" "Legal" "Footer on every page: links, dpaul.studio, and the company, VAT and ICO details"`
-  - `npm run log -- "1.18.0" "Car list" "Fact sheets now open inside SPTD, in the Instagram poster style, with a Save poster button"`
-  - `npm run log -- "1.17.0" "Feed" "On a computer, filter the feed by rarity, make and area"`
-  - `npm run log -- "1.16.0" "Site" "Proper desktop layout: menu across the top, spots in a grid, arrows to flick through photos. Phones unchanged"`
-  - `npm run log -- "1.13.1" "Feed" "Swipe through a spot's photos right in the feed, no need to tap in first"`
-  - `npm run log -- "1.11.0" "Points" "Rarer cars earn more points: 10 everyday, 25 special, 50 rare, 100 hypercar, plus 10 for the first spot in an area"`
-- [ ] **Test profile photos** on your phone (the SQL was run on 18 Dec)
-- [ ] **Re-send the two screenshots** of the screens you wanted restyled. They never arrived on 18 Dec, so only the Spot a car screen got the chunkier text and boxes.
+- [ ] **Test Face ID on your phone**: Me → Unlock with Face ID, then come back after 30 minutes
+- [ ] **v1.53.0, car check for every spotter (built, NOT live yet)**: say yes to pushing it. Then:
+  1. Supabase SQL editor: paste and run `supabase/migrations/20261225_sptd_car_checks.sql` (the daily limit: 30 checks per spotter)
+  2. Supabase → Edge Functions → `sptd-identify`: paste in the new `supabase/functions/sptd-identify/index.ts` and deploy
+  3. Once live: `npm run log -- "1.53.0" "Spotting" "Not sure what car it is? SPTD checks it from your photos, and an admin double-checks before it goes live"`
 
 ## Waiting for
 

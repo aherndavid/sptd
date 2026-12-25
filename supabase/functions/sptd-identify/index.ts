@@ -1,13 +1,19 @@
-// sptd-identify: looks at a waiting spot's photos and says what car it is, for admins in Review. Verify JWT: ON.
-// Uses Claude (Anthropic API) to recognise the car from the photos, which are already blurred.
-// Secret: ANTHROPIC_API_KEY (from console.anthropic.com → API keys). Admins only.
-// Nothing is stored: the answer goes back to Review, and the admin decides.
+// sptd-identify: looks at photos and says what car it is. Verify JWT: ON.
+// Uses Claude (Anthropic API) to recognise the car from the photos.
+// Two ways in:
+//   JSON { spot }: admins in Review. Uses the spot's saved (already blurred) photos. No limit.
+//   multipart "photo" (1 or 2): any signed-in spotter, from the spot form, before sending. The photos come
+//     straight from their phone. Limited per spotter per day (CAR_CHECK_DAILY_LIMIT, default 30), counted in
+//     sptd_car_checks (migration 20261225_sptd_car_checks.sql). If that table isn't there, spotter checks are refused.
+// Secret: ANTHROPIC_API_KEY (from console.anthropic.com → API keys).
+// Nothing is stored: the answer goes back to the page, and an admin checks every spot before it goes live.
 import Anthropic from 'npm:@anthropic-ai/sdk';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { encodeBase64 } from 'jsr:@std/encoding@1/base64';
 
 const ORIGINS = (Deno.env.get('SPTD_ORIGINS') || 'https://www.sptd.uk,https://sptd.uk,http://localhost:8001').split(',');
 const BUCKET = 'sptd-spots';
+const LIMIT = Number(Deno.env.get('CAR_CHECK_DAILY_LIMIT') || 30);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function cors(req: Request) {
@@ -21,7 +27,7 @@ function cors(req: Request) {
 }
 
 const SYSTEM = `You identify cars and motorbikes from photos for SPTD, a UK car-spotting site.
-Number plates and faces in the photos are blurred on purpose; work from the car's shape, badges, lights, wheels and details.
+Number plates and faces in the photos may be blurred on purpose; work from the car's shape, badges, lights, wheels and details. Never read out or mention a number plate.
 Give the manufacturer as "make" (e.g. "Ferrari", "Mercedes-Benz", "Land Rover") and the model as people would name it (e.g. "360 Modena", "G-Class", "Defender 110").
 Put a trim or special version in "variant" only if the photos show it (e.g. "Challenge Stradale", "GT3 RS"), otherwise leave it empty.
 Confidence: "high" if badges or unmistakable details show it, "medium" if the shape is clear but the exact model or version could differ, "low" if it is a guess.
@@ -55,23 +61,40 @@ Deno.serve(async (req) => {
     const url = Deno.env.get('SUPABASE_URL')!;
     const jwt = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     const asUser = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: `Bearer ${jwt}` } } });
-    const { data: isAdmin } = await asUser.rpc('sptd_is_admin');
-    if (!isAdmin) return reply({ error: 'Admins only' }, 403);
-
-    const { spot } = await req.json().catch(() => ({}));
-    if (!UUID.test(String(spot || ''))) return reply({ error: 'Which spot?' }, 400);
-
     const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-    const { data: row, error } = await admin.from('sptd_spots').select('photos').eq('id', spot).maybeSingle();
-    if (error || !row) return reply({ error: 'Spot not found' }, 404);
-
     const images: Anthropic.Beta.BetaImageBlockParam[] = [];
-    for (const path of (row.photos as string[]).slice(0, 4)) {
-      const { data: file } = await admin.storage.from(BUCKET).download(path);
-      if (!file) continue;
-      images.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: encodeBase64(new Uint8Array(await file.arrayBuffer())) } });
+    const jpeg = async (b: Blob): Promise<Anthropic.Beta.BetaImageBlockParam> =>
+      ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: encodeBase64(new Uint8Array(await b.arrayBuffer())) } });
+
+    if ((req.headers.get('content-type') || '').startsWith('multipart/')) {
+      // A spotter checking their own photos before sending
+      const { data: { user } } = await admin.auth.getUser(jwt);
+      if (!user) return reply({ error: 'Sign in first' }, 401);
+      const form = await req.formData().catch(() => null);
+      const files = (form?.getAll('photo') || []).filter((f): f is File => f instanceof Blob).slice(0, 2);
+      if (!files.length || files.some((f) => f.size > 1_500_000)) return reply({ error: 'Those photos couldn\'t be read' }, 400);
+      const since = new Date(Date.now() - 864e5).toISOString();
+      const { count, error: countErr } = await admin.from('sptd_car_checks').select('id', { count: 'exact' })
+        .eq('user_id', user.id).gte('checked_at', since).limit(1);
+      if (countErr) { console.error('sptd-identify limit check:', countErr.message); return reply({ error: 'Car checking isn\'t switched on yet' }, 503); }
+      if ((count || 0) >= LIMIT) return reply({ error: 'That\'s enough car checks for today' }, 429);
+      const { error: logErr } = await admin.from('sptd_car_checks').insert({ user_id: user.id });
+      if (logErr) { console.error('sptd-identify log:', logErr.message); return reply({ error: 'Car checking isn\'t switched on yet' }, 503); }
+      for (const f of files) images.push(await jpeg(f));
+    } else {
+      // An admin in Review
+      const { data: isAdmin } = await asUser.rpc('sptd_is_admin');
+      if (!isAdmin) return reply({ error: 'Admins only' }, 403);
+      const { spot } = await req.json().catch(() => ({}));
+      if (!UUID.test(String(spot || ''))) return reply({ error: 'Which spot?' }, 400);
+      const { data: row, error } = await admin.from('sptd_spots').select('photos').eq('id', spot).maybeSingle();
+      if (error || !row) return reply({ error: 'Spot not found' }, 404);
+      for (const path of (row.photos as string[]).slice(0, 4)) {
+        const { data: file } = await admin.storage.from(BUCKET).download(path);
+        if (file) images.push(await jpeg(file));
+      }
+      if (!images.length) return reply({ error: 'Couldn\'t open the photos' }, 404);
     }
-    if (!images.length) return reply({ error: 'Couldn\'t open the photos' }, 404);
 
     const client = new Anthropic();
     const msg = await client.beta.messages.create({

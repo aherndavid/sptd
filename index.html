@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css">
-    <link rel="stylesheet" href="styles.css?v=1.52.0">
+    <link rel="stylesheet" href="styles.css?v=1.53.0">
     <style>
         /* Frosted-glass login card */
         .glass-card {
@@ -36,12 +36,12 @@
         #login-rules summary::-webkit-details-marker { display: none; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-    <link rel="icon" href="/favicon.ico?v=1.52.0" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.52.0">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.52.0">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.52.0">
+    <link rel="icon" href="/favicon.ico?v=1.53.0" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.53.0">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.53.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.53.0">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.52.0" defer></script>
+<script src="analytics.js?v=1.53.0" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-dvh overflow-hidden antialiased">
 
@@ -68,7 +68,7 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.52.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.53.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -130,7 +130,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.52.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.53.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -256,7 +256,8 @@
                         <input id="car-model" type="text" placeholder="Model (e.g. T.50)" maxlength="80" class="bg-slate-900 border-2 border-slate-600 rounded-xl px-4 py-4 text-lg focus:outline-none focus:border-neon-blue">
                         <p class="col-span-2 text-sm text-slate-300">New cars get added to the list when your spot is approved.</p>
                     </div>
-                    <p class="text-sm text-slate-400 mt-3">Not sure what it is? Send it anyway and we'll name it before it goes live.</p>
+                    <button id="car-check" type="button" class="mt-3 w-full flex items-center justify-center gap-2 bg-slate-700 text-white font-bold text-base rounded-xl py-3 active:scale-95 transition-transform"><i class="ph ph-magic-wand text-neon-blue text-lg"></i> Not sure? Check it from the photos</button>
+                    <p class="text-sm text-slate-400 mt-2">Or send it anyway and we'll name it before it goes live.</p>
                 </div>
 
                 <!-- 3. Where -->
@@ -594,7 +595,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.52.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.53.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -735,7 +736,7 @@
         }
 
         const SITE = {
-            version: '1.52.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.53.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -2485,18 +2486,62 @@
             try { const { data, error } = await sb.functions.invoke('sptd-plate', { body: form }); info = await plateReply(data, error); }
             catch (e) { info = { error: 'Couldn\'t read the plate', noPlate: true }; }
             if (id === draftId) {
-                if (pickedCar || $('car-make').value.trim()) { hide(box); return; }   // they picked it themselves meanwhile
+                if (carByUser) { hide(box); return; }   // they picked it themselves meanwhile
                 plateInfo = info; applyPlateInfo(info, true); saveDraftSoon();
             } else {
                 const d = await drafts.get(id).catch(() => null);
                 if (d && !d.car) { d.plateInfo = info; await drafts.put(d).catch(() => {}); renderDrafts(); }
             }
+            if (!info || info.error || !(info.range || info.model)) checkFromPhotos(id, info && !info.error ? info : null);
         }
-        function applyPlateInfo(info, auto = false) {
+
+        // ---------- Spot a car: what car is it? (sptd-identify looks at the first two photos) ----------
+        // Runs by itself when the plate doesn't give the model, or when they tap "Check it from the photos".
+        // The DVLA make wins if the two disagree. Whatever it says, an admin checks the car before the spot goes live.
+        async function shrinkForCheck(blob) {
+            const bmp = await createImageBitmap(blob);
+            const k = Math.min(1, 1024 / Math.max(bmp.width, bmp.height));
+            const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+            c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+            return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.82));
+        }
+        async function checkFromPhotos(id, plate = null, blobs = null) {
+            const box = $('plate-auto');
+            if (id === draftId) { checkTried = true; box.textContent = 'Checking what car it is…'; show(box); }
+            let car;
+            try {
+                const src = blobs || (id === draftId ? shots.map((x) => x.blob) : ((await drafts.get(id))?.shots || []).map((x) => x.blob));
+                const form = new FormData();
+                for (const b of src.slice(0, 2)) form.append('photo', await shrinkForCheck(b), 'photo.jpg');
+                const { data, error } = await sb.functions.invoke('sptd-identify', { body: form });
+                car = await plateReply(data, error);
+            } catch (e) { car = { error: 'Couldn\'t check the car' }; }
+            let info = plate;   // what to show: the photo answer, unless the plate's make says otherwise
+            if (car && !car.error) {
+                const same = !plate?.make || plain(plate.make).includes(plain(car.make)) || plain(car.make).includes(plain(plate.make));
+                if (same) info = { from: 'Looks like', make: plate?.make || car.make, model: [car.model, car.variant].filter(Boolean).join(' '), range: '', variant: '', colour: plate?.colour || car.colour, year: plate?.year || car.years };
+            }
+            if (id === draftId) {
+                if (carByUser) { hide(box); return; }
+                if (info?.make) { plateInfo = info; applyPlateInfo(info, true, info === plate ? 'Plate read' : 'Looks like'); }
+                else box.textContent = `${(car?.error || 'Couldn\'t tell what car it is').replace(/[.]?$/, '.')} Pick it below, or just send it and we'll name it.`;
+                saveDraftSoon();
+            } else {
+                const d = await drafts.get(id).catch(() => null);
+                if (d && !d.car) { d.checkTried = true; if (info?.make) d.plateInfo = info; await drafts.put(d).catch(() => {}); renderDrafts(); }
+            }
+        }
+        $('car-check').addEventListener('click', () => {
+            if (!shots.length) { toast('Take a photo first', true); return; }
+            if (!draftId) { draftId = crypto.randomUUID(); draftCreated = Date.now(); }
+            pickCar(null); show($('car-search-wrap')); carByUser = false;
+            checkFromPhotos(draftId, plateInfo && !plateInfo.error && !plateInfo.model ? plateInfo : null);
+        });
+        function applyPlateInfo(info, auto = false, from = info?.from || 'Plate read') {
             const msg = $('plate-msg'), box = $('plate-auto');
             const note = (t) => { if (auto) { box.textContent = t; show(box); } else hide(box); };
             if (!info || info.error) {   // don't leave them stuck: open the make and model boxes too
-                if (auto) { note(`${(info?.error || 'Couldn\'t read the plate').replace(/[.]?$/, '.')} Type the plate, or pick the car below.`); return; }
+                if (auto) { note(`${(info?.error || 'Couldn\'t read the plate').replace(/[.]?$/, '.')} Type the plate, pick the car below, or just send it and we'll name it.`); return; }
                 msg.textContent = `${(info?.error || 'No car found for that plate').replace(/ ?Search the list instead\.?$/, '').replace(/[.]?$/, '.')} Search the list, or type the make and model below.`;
                 show($('car-custom'), 'grid');
                 return;
@@ -2507,16 +2552,16 @@
             const said = `It's a ${label}${info.year ? ' from ' + info.year : ''}.`;
             // Best match in the list: make + range ("Porsche 911"), then make + first word of the model, then just the make
             const first = (t) => String(t || '').split(/\s+/)[0];
-            const tries = [...new Set([`${info.make} ${info.range} ${first(info.variant)}`, `${info.make} ${info.range}`, `${info.make} ${first(info.model)}`, info.make]
+            const tries = [...new Set([`${info.make} ${info.model}`, `${info.make} ${info.range} ${first(info.variant)}`, `${info.make} ${info.range}`, `${info.make} ${first(info.model)}`, info.make]
                 .map((q) => q.replace(/\s+/g, ' ').trim()).filter(Boolean))];
             let hits = [], hitQ = '';
             for (const q of tries) { hits = searchCars(q); if (hits.length) { hitQ = q; break; } }
-            if (model && hits.length === 1) { pickCar(hits[0]); note('Plate read: ' + said); if (!auto) toast('Found it: ' + hits[0].full); return; }
+            if (model && hits.length === 1) { pickCar(hits[0]); note(`${from}: ${said}`); if (!auto) toast('Found it: ' + hits[0].full); return; }
             if (hits.length) {
                 $('car-search').value = titleCase(hitQ);
                 $('car-results').innerHTML = hits.map(carRow).join('');
                 msg.textContent = `${said} Pick the right one below${model ? '' : ', or type the model to narrow it down'}.`;
-                note(`Plate read: ${said} Pick the model below.`);
+                note(`${from}: ${said} Pick ${model ? 'the right one' : 'the model'} below.`);
                 if (!model && !auto) $('car-search').focus();
                 return;
             }
@@ -2525,7 +2570,7 @@
             $('car-make').value = titleCase(info.make);
             $('car-model').value = titleCase(model);
             msg.textContent = `${said} It's not in our list yet, so we've filled in ${model ? 'it' : 'the make'} below${model ? '' : '. Add the model'}.`;
-            note(`Plate read: ${said}${model ? '' : ' Add the model below.'}`);
+            note(`${from}: ${said}${model ? '' : ' Add the model below.'}`);
             if (!model && !auto) $('car-model').focus();
         }
 
@@ -2661,7 +2706,7 @@
             }
         });
         function resetSpotForm() {
-            clearTimeout(saveTimer); draftId = null; plateTried = false; plateInfo = null;
+            clearTimeout(saveTimer); draftId = null; plateTried = false; plateInfo = null; checkTried = false; carByUser = false;
             shots.splice(0).forEach((s) => URL.revokeObjectURL(s.url));
             renderShots(); pickCar(null); spotCell = null;
             hide($('plate-auto')); hide($('spot-error'));
@@ -2675,7 +2720,10 @@
         // ---------- Spot a car: saved on the phone (IndexedDB), so nothing is lost and they can keep spotting ----------
         // The spot being filled in is saved as they go. "Save it and spot the next car" leaves it under Waiting to send.
         // Each saved spot keeps its photos, car, area and caption, and stays even if the app is closed. Only this spotter's show.
-        let draftId = null, draftCreated = 0, plateTried = false, plateInfo = null, saveTimer = 0;
+        let draftId = null, draftCreated = 0, plateTried = false, plateInfo = null, checkTried = false, saveTimer = 0;
+        let carByUser = false;   // they chose or typed the car themselves: answers that arrive later don't overwrite it
+        $('car-results').addEventListener('click', (e) => { if (e.target.closest('.car-opt')) carByUser = true; }, true);
+        ['car-make', 'car-model', 'plate-in'].forEach((id) => $(id).addEventListener('input', () => { carByUser = true; }));
         const OPEN_DRAFT_KEY = 'sptd-open-draft';
         const drafts = (() => {
             let dbp;
@@ -2714,7 +2762,7 @@
                     shots: shots.map((x) => ({ blob: x.blob, edited: !!x.edited })),
                     car: pickedCar ? { slug: pickedCar.slug } : (make || model) ? { make, model } : null,
                     area: $('spot-area').value.trim(), cell: spotCell, caption: $('spot-caption').value.trim(),
-                    plateTried, plateInfo,
+                    plateTried, plateInfo, checkTried,
                 });
                 localStorage.setItem(OPEN_DRAFT_KEY, draftId);
                 navigator.storage?.persist?.().catch(() => {});   // ask the phone not to clear them when space is short
@@ -2749,10 +2797,11 @@
             const d = await drafts.get(id).catch(() => null);
             if (!d) { renderDrafts(); return; }
             resetSpotForm();
-            draftId = d.id; draftCreated = d.created; plateTried = !!d.plateTried; plateInfo = d.plateInfo || null;
+            draftId = d.id; draftCreated = d.created; plateTried = !!d.plateTried; plateInfo = d.plateInfo || null; checkTried = !!d.checkTried;
             d.shots.forEach((x) => shots.push({ blob: x.blob, url: URL.createObjectURL(x.blob), edited: x.edited }));
             renderShots();
             const c = d.car?.slug && catBySlug.get(d.car.slug);
+            carByUser = !!d.car;
             if (c) pickCar(c);
             else if (d.car) { show($('car-custom'), 'grid'); $('car-make').value = d.car.make || ''; $('car-model').value = d.car.model || ''; }
             else if (plateInfo) applyPlateInfo(plateInfo, true);

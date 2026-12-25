@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.61.2 live)
+Last updated: 25 Dec 2026 (v1.61.3 live)
 
 ## David to do
 
@@ -24,7 +24,6 @@ Last updated: 25 Dec 2026 (v1.61.2 live)
 - **Beanie**: stays on "Coming soon" until the supplier replies about cost and terms
 
 ## Shop
-- [ ] **Photo**: men's tee front, if the supplier has a normal (not flat) one without the old car design
 - [ ] **Place a real test order** and check it arrives, the print and the size
 - [ ] **When an order comes in**: Check Stripe daily (and turn on email alerts for payments). Place it with the supplier the same day
 
@@ -43,6 +42,7 @@ Last updated: 25 Dec 2026 (v1.61.2 live)
 
 ## Done
 
+- **v1.61.3** (25 Dec 2026): new front and back photos for the men's tee. All the clothes photos are in
 - **v1.61.2** (25 Dec 2026): acid wash tee has a back photo and a sharper front, and the ladies sweatshirt has a sharper back
 - **v1.61.1** (25 Dec 2026): new, sharper front and back photos for the men's sweatshirt
 - **v1.61.0** (25 Dec 2026): the Face ID lock screen now looks like SPTD, with the logo and David's Lamborghini photo behind it

@@ -3,15 +3,11 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.55.0 live)
+Last updated: 25 Dec 2026 (v1.55.1 live)
 
 ## David to do
 
-- [ ] **v1.55.0, faster photos (page live 25 Dec, needs steps 1 to 3; until then everything still works, just at the old speed)**:
-  1. Supabase SQL editor: paste and run `supabase/migrations/20261225b_sptd_small_photos.sql` (lets visitors see the small copies)
-  2. Supabase → Edge Functions → `sptd-blur`: paste in the new `supabase/functions/sptd-blur/index.ts` and deploy (new spots get small copies)
-  3. Small copies for older spots: in Terminal in this folder, `SUPABASE_SERVICE_ROLE_KEY=<service_role key> npm run small-photos` (key from Project Settings → API keys; paste it into the command only, never a file). Add `-- --dry` first to just count
-  4. Check on your phone: open a spot, tap a photo, swipe, close it with the X
+- [ ] **Check v1.55.0 on your phone**: the feed should load faster; open a spot, tap a photo, swipe, close it with the X
 - [ ] **v1.50.0, faster spotting (live 24 Dec, plate reading needs steps 1 and 2)**:
   1. Check the Plate Recognizer account can use Snapshot (plate reading) as well as Blur. Same token
   2. Supabase → Edge Functions → `sptd-plate`: paste in the new `supabase/functions/sptd-plate/index.ts` and deploy (needs `DVLA_API_KEY` and `PLATE_RECOGNIZER_TOKEN` in Secrets). Optional: `PLATE_MMC=1` if you pay for Plate Recognizer's make and model add-on, so the model fills in too
@@ -43,6 +39,7 @@ Last updated: 25 Dec 2026 (v1.55.0 live)
 
 ## Done
 
+- **v1.55.1** (25 Dec 2026): small copies switched on: database rule run, `sptd-blur` deployed, and the 21 older photos given copies. `npm run small-photos` now asks for the key instead of needing it typed into the command
 - **v1.55.0** (25 Dec 2026): the feed and grids load small copies of photos instead of the full ones (once the steps above are done). Icons no longer hold up the page loading. On a spot's page, tapping a photo opens it full screen with swiping, arrows and an X; arrows and a photo count on a computer too
 - **v1.54.2** (25 Dec 2026): feed cards are all the same size whatever the car: make and model on one line, one row of facts, room for two lines of caption, and cards side by side on a computer line up. Tiles in Me match too
 - **v1.54.1** (25 Dec 2026): portrait photos sit in a tall (3:4) box instead of a square or landscape one: in the feed, on car and profile pages, in Me, and in the photos you're about to send

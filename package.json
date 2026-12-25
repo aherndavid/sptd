@@ -1,14 +1,16 @@
 {
   "name": "sptd",
-  "version": "1.54.2",
+  "version": "1.55.0",
   "description": "SPTD car spotting app - www.sptd.uk",
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./styles.css --minify && node scripts/stamp-version.mjs",
     "dev": "tailwindcss -i ./src/input.css -o ./styles.css --watch",
-    "log": "node scripts/changelog-add.mjs"
+    "log": "node scripts/changelog-add.mjs",
+    "small-photos": "node scripts/make-small-photos.mjs"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.19"
+    "tailwindcss": "^3.4.19",
+    "imagescript": "1.3.0"
   },
   "private": true
 }

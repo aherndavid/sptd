@@ -12,9 +12,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
-    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css">
-    <link rel="stylesheet" href="styles.css?v=1.54.2">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://ucnqhcxsomfelpgmruhb.supabase.co" crossorigin>
+    <!-- Icons load without holding up the page (media="print" until they arrive), from the same server as supabase.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"></noscript>
+    <link rel="stylesheet" href="styles.css?v=1.55.0">
     <style>
         /* Frosted-glass login card */
         .glass-card {
@@ -36,12 +40,12 @@
         #login-rules summary::-webkit-details-marker { display: none; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-    <link rel="icon" href="/favicon.ico?v=1.54.2" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.54.2">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.54.2">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.54.2">
+    <link rel="icon" href="/favicon.ico?v=1.55.0" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.55.0">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.55.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.55.0">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.54.2" defer></script>
+<script src="analytics.js?v=1.55.0" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-dvh overflow-hidden antialiased">
 
@@ -68,7 +72,7 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.54.2" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.55.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -130,7 +134,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.54.2" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.55.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -595,7 +599,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.54.2" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.55.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -742,7 +746,7 @@
         }
 
         const SITE = {
-            version: '1.54.2',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.55.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -855,13 +859,36 @@
 
         // ---------- Photos from storage (signed links, cached) ----------
         const urlCache = new Map();
-        async function photoUrls(paths) {
-            const need = paths.filter((p) => !urlCache.has(p));
+        // Each photo is kept at three sizes: the full photo (1.jpg), a feed-sized copy (1.m.jpg, about 1080px) and a
+        // thumbnail (1.s.jpg, about 480px). sptd-blur makes the copies from the blurred photo, and so does "Blur more".
+        // size: '' full, 'm' feed and car pages, 's' grids and small tiles. A photo with no copy (older spots) loads full size.
+        const sized = (path, size) => size ? path.replace(/\.jpg$/, `.${size}.jpg`) : path;
+        async function signUrls(paths) {
+            const need = [...new Set(paths.filter((p) => !urlCache.has(p)))];
             if (need.length) {
                 const { data } = await sb.storage.from(SITE.bucket).createSignedUrls(need, 3600);
-                (data || []).forEach((d) => d.signedUrl && urlCache.set(d.path, d.signedUrl));
+                (data || []).forEach((d) => urlCache.set(d.path, d.signedUrl || ''));
             }
-            return paths.map((p) => urlCache.get(p) || '');
+        }
+        async function photoUrls(paths, size = '') {
+            const want = paths.map((p) => sized(p, size));
+            await signUrls(want);
+            const missing = paths.filter((p, i) => !urlCache.get(want[i]));
+            if (missing.length) await signUrls(missing);
+            return paths.map((p, i) => urlCache.get(want[i]) || urlCache.get(p) || '');
+        }
+        // Small copies made in the browser, for "Blur more" (admins only: spotters can't write to storage)
+        async function saveSmallCopies(path, blob) {
+            const bmp = await createImageBitmap(blob);
+            await Promise.all([['m', 1080, 0.78], ['s', 480, 0.72]].map(async ([size, px, q]) => {
+                const k = Math.min(1, px / Math.max(bmp.width, bmp.height));
+                const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                const small = await new Promise((res) => c.toBlob(res, 'image/jpeg', q));
+                const to = sized(path, size);
+                await sb.storage.from(SITE.bucket).upload(to, small, { upsert: true, contentType: 'image/jpeg' });
+                urlCache.delete(to);
+            }));
         }
 
         // ---------- Shop (#shop) ----------
@@ -1494,6 +1521,51 @@
             </article>`;
         }
 
+        // ---------- Full-screen photo viewer (tap a photo on a spot's page) ----------
+        // Swipe or use the arrows (or the arrow keys) to move between photos; the X, Escape or the phone's Back button closes it.
+        function openViewer(urls, start) {
+            closeViewer();
+            const v = document.createElement('div');
+            v.id = 'photo-viewer';
+            v.className = 'fixed inset-0 z-[90] bg-black flex flex-col';
+            v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Photos');
+            v.innerHTML = `
+                <div class="feed-photos flex-1 flex overflow-x-auto snap-x snap-mandatory hide-scrollbar" data-n="${urls.length}">
+                    ${urls.map((u) => `<div class="w-full h-full shrink-0 snap-center flex items-center justify-center"><img src="${esc(u)}" alt="" class="max-w-full max-h-full object-contain"></div>`).join('')}
+                </div>
+                ${urls.length > 1 ? `<button type="button" class="pv-step absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/70 border border-white/30 text-white text-2xl" data-dir="-1" aria-label="Previous photo"><i class="ph ph-caret-left"></i></button>
+                <button type="button" class="pv-step absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/70 border border-white/30 text-white text-2xl" data-dir="1" aria-label="Next photo"><i class="ph ph-caret-right"></i></button>
+                <div class="absolute left-1/2 -translate-x-1/2 bottom-[calc(1rem+env(safe-area-inset-bottom))] bg-black/70 px-3 py-1 rounded-full text-sm tabular-nums"><span class="photo-at">${start + 1}</span>/${urls.length}</div>` : ''}
+                <button type="button" class="pv-close absolute right-3 top-[calc(0.75rem+env(safe-area-inset-top))] w-12 h-12 flex items-center justify-center rounded-full bg-black/70 border border-white/30 text-white" aria-label="Close photo"><i class="ph ph-x text-2xl"></i></button>`;
+            document.body.appendChild(v);
+            const strip = v.querySelector('.feed-photos');
+            strip.scrollLeft = start * strip.clientWidth;
+            history.pushState({ viewer: true }, '');   // so the phone's Back button closes the viewer, not the spot
+            v.querySelector('.pv-close').focus();
+        }
+        function closeViewer(fromHistory) {
+            const v = $('photo-viewer');
+            if (!v) return false;
+            v.remove();
+            if (!fromHistory && history.state?.viewer) history.back();
+            return true;
+        }
+        window.addEventListener('popstate', () => closeViewer(true));
+        window.addEventListener('hashchange', () => closeViewer(true));
+        document.addEventListener('click', (e) => {
+            const img = e.target.closest('.open-photo');
+            if (img) { const all = [...img.parentElement.querySelectorAll('.open-photo')]; openViewer(all.map((x) => x.src), +img.dataset.i); return; }
+            if (e.target.closest('.pv-close')) { closeViewer(); return; }
+            const step = e.target.closest('.pv-step');
+            if (step) { const strip = $('photo-viewer').querySelector('.feed-photos'); strip.scrollBy({ left: +step.dataset.dir * strip.clientWidth, behavior: 'smooth' }); }
+        });
+        document.addEventListener('keydown', (e) => {
+            const v = $('photo-viewer');
+            if (!v) return;
+            if (e.key === 'Escape') { e.stopImmediatePropagation(); closeViewer(); }
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const strip = v.querySelector('.feed-photos'); strip.scrollBy({ left: (e.key === 'ArrowLeft' ? -1 : 1) * strip.clientWidth, behavior: 'smooth' }); }
+        }, true);
+
         // desktop: arrow buttons step through a card's photos (feed and shop)
         document.addEventListener('click', (e) => {
             const b = e.target.closest('.strip-arrow');
@@ -1584,7 +1656,7 @@
             const { data, error } = await q.order('reviewed_at', { ascending: false }).range(from, from + SITE.pageSize - 1);
             if (reset) $('feed-list').innerHTML = '';
             if (error) { $('feed-list').innerHTML = '<p class="text-red-400 text-sm">Couldn\'t load spots. Pull down to try again.</p>'; return; }
-            const all = await photoUrls(data.flatMap((s) => s.photos));
+            const all = await photoUrls(data.flatMap((s) => s.photos), 'm');
             let at = 0;
             $('feed-list').insertAdjacentHTML('beforeend', data.map((s) => spotCard(s, all.slice(at, at += s.photos.length))).join(''));
             fillCardFacts();
@@ -1658,14 +1730,17 @@
             const title = `${n.make} ${n.model} spotted in ${s.area}`;
             document.title = title + ' | SPTD';
             el.innerHTML = `
-                <!-- The photo in a rounded box. The X or a tap on the photo closes it (.back-btn) -->
-                <div class="relative mx-3 mt-3 lg:mx-0 lg:mt-0 rounded-2xl border-2 border-slate-600 bg-black overflow-hidden">
-                    <div class="flex items-center overflow-x-auto snap-x snap-mandatory hide-scrollbar">
-                        ${urls.map((u) => `<img src="${esc(u)}" alt="${esc(title)}" class="back-btn cursor-pointer w-full shrink-0 snap-center object-contain max-h-[70vh]" data-to="#feed">`).join('')}
+                <!-- The photos in a rounded box: swipe (or the arrows on a computer) to move between them, tap one to open it
+                     full screen (openViewer), the X closes the spot (.back-btn) -->
+                <div class="group relative mx-3 mt-3 lg:mx-0 lg:mt-0 rounded-2xl border-2 border-slate-600 bg-black overflow-hidden">
+                    <div class="feed-photos flex items-center overflow-x-auto snap-x snap-mandatory hide-scrollbar" data-n="${urls.length}">
+                        ${urls.map((u, i) => `<img src="${esc(u)}" alt="${esc(title)}${urls.length > 1 ? ` (photo ${i + 1} of ${urls.length})` : ''}" class="open-photo cursor-zoom-in w-full shrink-0 snap-center object-contain max-h-[70vh]" data-i="${i}">`).join('')}
                     </div>
-                    <button type="button" class="back-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-black/70 border border-white/30 text-white flex items-center justify-center active:scale-95 transition-transform" data-to="#feed" aria-label="Close photo"><i class="ph ph-x text-2xl"></i></button>
+                    ${urls.length > 1 ? `<button type="button" class="strip-arrow hidden lg:flex absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center rounded-full bg-black/70 border border-white/30 text-white text-2xl" data-dir="-1" aria-label="Previous photo"><i class="ph ph-caret-left"></i></button><button type="button" class="strip-arrow hidden lg:flex absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center rounded-full bg-black/70 border border-white/30 text-white text-2xl" data-dir="1" aria-label="Next photo"><i class="ph ph-caret-right"></i></button>
+                    <div class="absolute bottom-3 right-3 bg-black/70 px-2.5 py-1 rounded-full text-sm tabular-nums pointer-events-none"><i class="ph ph-images"></i> <span class="photo-at">1</span>/${urls.length}</div>` : ''}
+                    <button type="button" class="back-btn absolute top-3 right-3 w-11 h-11 rounded-full bg-black/70 border border-white/30 text-white flex items-center justify-center active:scale-95 transition-transform" data-to="#feed" aria-label="Close"><i class="ph ph-x text-2xl"></i></button>
                 </div>
-                ${urls.length > 1 ? `<p class="text-center text-xs text-slate-500 mt-2">Swipe for ${urls.length} photos</p>` : ''}
+                ${urls.length > 1 ? `<p class="text-center text-xs text-slate-500 mt-2">Swipe for ${urls.length} photos. Tap one to see it full screen</p>` : '<p class="text-center text-xs text-slate-500 mt-2">Tap the photo to see it full screen</p>'}
                 <div class="p-5 flex flex-col gap-3">
                     <div>
                         <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider">${esc(n.make)}</p>
@@ -1794,7 +1869,7 @@
             const n = c ? { make: c.make, model: [c.model, c.variant].filter(Boolean).join(' ') } : spots[0] ? carName(spots[0]) : { make: '', model: 'Unknown car' };
             const title = `${n.make} ${n.model}`.trim();
             document.title = title + ' spotted | SPTD';
-            const urls = await photoUrls(spots.map((s) => s.photos[0]));
+            const urls = await photoUrls(spots.map((s) => s.photos[0]), 'm');
             const areas = [...new Set(spots.map((s) => s.area))].slice(0, 6);
             el.innerHTML = `
                 ${c && !spots.length ? `<div class="relative bg-gradient-to-b from-slate-800 to-slate-900 pt-4">
@@ -2015,7 +2090,7 @@
             paintRename();
             const { data } = await sb.from('sptd_spots').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(60);
             const mine = data || [];
-            const urls = await photoUrls(mine.map((s) => s.photos[0]));
+            const urls = await photoUrls(mine.map((s) => s.photos[0]), 's');
             const badge = { pending: ['Waiting', 'bg-slate-600 text-white'], approved: ['Live', 'bg-neon-green text-black'], declined: ['Not approved', 'bg-red-500 text-white'] };
             $('my-spots').innerHTML = mine.map((s, i) => {
                 const n = carName(s);
@@ -2523,6 +2598,7 @@
                 $('ed-done').disabled = false;
                 if (error) { toast('Couldn\'t save the blur', true); return; }
                 urlCache.delete(t.reviewPath);
+                await saveSmallCopies(t.reviewPath, blob).catch((e) => console.error('small copies', e));   // so the feed and grids show the new blur too
                 hide($('editor'), 'flex');
                 toast('Blur saved');
                 if (t.mode === 'posted') { if (editing && currentView === 'detail') loadDetail(editing.id); }
@@ -2811,7 +2887,7 @@
                 resetSpotForm(); renderDrafts();
                 location.hash = '#sent';
             } catch (err) {
-                if (paths.length) sb.storage.from(SITE.bucket).remove(paths).catch(() => {});
+                if (paths.length) sb.storage.from(SITE.bucket).remove(paths.flatMap((p) => [p, sized(p, 'm'), sized(p, 's')])).catch(() => {});
                 // Try again under a fresh id, so photos left over from this go can't block the next one
                 const old = draftId; draftId = crypto.randomUUID();
                 await saveDraftNow(); drafts.del(old).catch(() => {});
@@ -3138,7 +3214,7 @@
             box.innerHTML = skeleton(1);
             const { data } = await sb.from('sptd_feed').select('*').order('reviewed_at', { ascending: false }).limit(40);
             const spots = data || [];
-            const urls = await photoUrls(spots.map((s) => s.photos[0]));
+            const urls = await photoUrls(spots.map((s) => s.photos[0]), 's');
             box.innerHTML = spots.map((s, i) => {
                 const n = carName(s);
                 return `<div class="flex items-center gap-3 bg-slate-900 rounded-xl p-2" data-id="${s.id}">
@@ -3294,7 +3370,7 @@
                 sb.from('sptd_feed').select('*').eq('user_id', p.user_id).order('reviewed_at', { ascending: false }).limit(60),
             ]);
             const spots = data || [];
-            const urls = await photoUrls(spots.map((s) => s.photos[0]));
+            const urls = await photoUrls(spots.map((s) => s.photos[0]), 's');
             const me = user && user.id === p.user_id;
             const stat = (n, label, id, cls = '') => `<div class="bg-slate-800 rounded-2xl border-2 border-slate-600 py-3"><div ${id ? `id="${id}" data-uid="${esc(p.user_id)}"` : ''} class="font-display text-4xl leading-none ${cls}">${(n || 0).toLocaleString('en-GB')}</div><div class="text-xs text-slate-300 uppercase tracking-wider font-bold mt-1">${label}</div></div>`;
             const face = p.avatar_url
@@ -3347,7 +3423,7 @@
             try { seen = localStorage.getItem(LATEST_KEY); } catch (e) {}
             if (seen === s.id) return;
             try { localStorage.setItem(LATEST_KEY, s.id); } catch (e) {}
-            const [url] = await photoUrls([s.photos[0]]);
+            const [url] = await photoUrls([s.photos[0]], 's');
             const n = carName(s);
             $('latest-img').src = url;
             $('latest-name').textContent = `${n.make} ${n.model}`;

@@ -1,8 +1,12 @@
 // sptd-blur: the only way a spotter's photo gets into storage. Verify JWT: ON.
 // The photo arrives here, number plates and faces are blurred, and only the blurred copy is saved.
 // If the blur fails for any reason, nothing is saved and the spotter is asked to try again.
+// It also saves two smaller copies of the blurred photo for the feed and grids (1.m.jpg and 1.s.jpg beside 1.jpg), so pages
+// load quickly. If those fail, the spot still goes through and the page shows the full photo instead.
 // The logs show how long each step took. Secret: PLATE_RECOGNIZER_TOKEN. Optional: BLUR_DAILY_LIMIT (photos per spotter per day, default 40).
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { Image } from 'https://deno.land/x/imagescript@1.3.0/mod.ts';
+import Frame from 'https://deno.land/x/imagescript@1.3.0/v2/framebuffer.mjs';
 
 const ORIGINS = (Deno.env.get('SPTD_ORIGINS') || 'https://www.sptd.uk,https://sptd.uk,http://localhost:8001').split(',');
 const LIMIT = Number(Deno.env.get('BLUR_DAILY_LIMIT') || 40);
@@ -51,6 +55,30 @@ async function blurPhoto(photo: Uint8Array): Promise<Blurred> {
   if (!Array.isArray(data?.plates) || !Array.isArray(data?.faces) || !data?.blur?.base64) throw new Error('provider sent no blurred photo');
   const image = Uint8Array.from(atob(data.blur.base64), (c) => c.charCodeAt(0));
   return { image, plates: data.plates.length, faces: data.faces.length };
+}
+
+// The smaller copies: longest side in pixels, JPEG quality (1 to 100). Keep in step with saveSmallCopies in index.html.
+const SIZES: [string, number, number][] = [['m', 1080, 78], ['s', 480, 72]];
+async function smallCopies(blurred: Uint8Array): Promise<[string, Uint8Array][]> {
+  const img = await Image.decode(blurred);
+  if (!(img instanceof Image)) throw new Error('not a still photo');
+  // Image.resize only does nearest neighbour, which looks jagged when shrinking. So: halve smoothly until close, then a cubic step.
+  const shrink = (w: number, h: number) => {
+    // deno-lint-ignore no-explicit-any
+    let f: any = new Frame(img.width, img.height, img.bitmap.slice());
+    while (f.width >= w * 2) f = f.resize('linear', Math.round(f.width / 2), Math.round(f.height / 2));
+    f = f.resize('cubic', w, h);
+    const copy = new Image(w, h);
+    copy.bitmap.set(f.u8);
+    return copy;
+  };
+  const out: [string, Uint8Array][] = [];
+  for (const [size, px, q] of SIZES) {
+    const k = Math.min(1, px / Math.max(img.width, img.height));
+    const copy = k < 1 ? shrink(Math.round(img.width * k), Math.round(img.height * k)) : img;
+    out.push([size, await copy.encodeJPEG(q)]);
+  }
+  return out;
 }
 
 const isJpeg = (b: Uint8Array) => b.length > 1000 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
@@ -116,6 +144,14 @@ Deno.serve(async (req) => {
 
     const { error: upErr } = await step('saving', 20, admin.storage.from(BUCKET).upload(path, out.image, { contentType: 'image/jpeg', upsert: false }));
     if (upErr) throw new Error('save: ' + upErr.message);
+    // The smaller copies, from the blurred photo only. Not fatal: without them the page loads the full photo.
+    try {
+      const copies = await step('small copies', 10, smallCopies(out.image));
+      await step('saving small copies', 15, Promise.all(copies.map(async ([size, bytes]) => {
+        const { error } = await admin.storage.from(BUCKET).upload(path.replace(/\.jpg$/, `.${size}.jpg`), bytes, { contentType: 'image/jpeg', upsert: true });
+        if (error) throw new Error(error.message);
+      })));
+    } catch (e) { console.error('sptd-blur small copies failed (spot still saved):', (e as Error).message); }
     // If this fails the counts stay empty, and Review shows "Check the plate".
     await step('counts', 5, admin.from('sptd_photo_blurs').update({ plates: out.plates, faces: out.faces }).eq('id', row.id)).catch(() => null);
     return reply({ path, plates: out.plates, faces: out.faces });

@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.59.0 live)
+Last updated: 25 Dec 2026 (v1.60.0 live)
 
 ## David to do
 
@@ -21,7 +21,12 @@ Last updated: 25 Dec 2026 (v1.59.0 live)
 
 ## Waiting for
 
-- Nothing right now
+- **Beanie**: stays on "Coming soon" until the supplier replies about cost and terms
+
+## Shop
+- [ ] **Normal (not flat) photos needed**: men's tee front, men's sweatshirt front and back (crew neck), acid wash tee front and back, ladies sweatshirt back. The flat ones then move to third
+- [ ] **Place a real test order** and check it arrives, the print and the size
+- [ ] **When an order comes in**: Check Stripe daily (and turn on email alerts for payments). Place it with the supplier the same day
 
 ## Ideas / later
 
@@ -38,6 +43,7 @@ Last updated: 25 Dec 2026 (v1.59.0 live)
 
 ## Done
 
+- **v1.60.0** (25 Dec 2026): clothes are on sale. Buy buttons on all ten items go to Stripe. Delivery and returns page is live and linked from the shop and footer, and the privacy page covers shop orders. Beanie still "Coming soon". Ladies sweatshirt leads with its normal photo, with the flat arm-logo photos after it
 - **v1.59.0** (25 Dec 2026): on a computer every feed card is the same size (a wide box): portrait photos are enlarged to fill it, mixes show side by side. 2 cards a row on most laptops, 3 on big screens
 - **v1.58.0** (25 Dec 2026): feed on a computer uses more of the screen (up to 1800px) and fits as many columns as there's room for: 3 on most laptops, 4 from about 1600px wide, so two wide cards sit side by side
 - **v1.57.0** (25 Dec 2026): feed on a computer shapes each card to its photos: portrait cards a touch wider, landscape cards twice as wide at the same height, and a mix of both shows every photo side by side with portraits at the ends. Phones unchanged

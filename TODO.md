@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.58.0 live)
+Last updated: 25 Dec 2026 (v1.59.0 live)
 
 ## David to do
 
@@ -38,6 +38,7 @@ Last updated: 25 Dec 2026 (v1.58.0 live)
 
 ## Done
 
+- **v1.59.0** (25 Dec 2026): on a computer every feed card is the same size (a wide box): portrait photos are enlarged to fill it, mixes show side by side. 2 cards a row on most laptops, 3 on big screens
 - **v1.58.0** (25 Dec 2026): feed on a computer uses more of the screen (up to 1800px) and fits as many columns as there's room for: 3 on most laptops, 4 from about 1600px wide, so two wide cards sit side by side
 - **v1.57.0** (25 Dec 2026): feed on a computer shapes each card to its photos: portrait cards a touch wider, landscape cards twice as wide at the same height, and a mix of both shows every photo side by side with portraits at the ends. Phones unchanged
 - **v1.56.1** (25 Dec 2026): privacy page Face ID paragraph read and approved by David, with one wording fix (passkeys can sync to your other devices)

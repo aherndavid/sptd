@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.54.0 live)
+Last updated: 25 Dec 2026 (v1.54.2 live)
 
 ## David to do
 
@@ -38,6 +38,8 @@ Last updated: 25 Dec 2026 (v1.54.0 live)
 
 ## Done
 
+- **v1.54.2** (25 Dec 2026): feed cards are all the same size whatever the car: make and model on one line, one row of facts, room for two lines of caption, and cards side by side on a computer line up. Tiles in Me match too
+- **v1.54.1** (25 Dec 2026): portrait photos sit in a tall (3:4) box instead of a square or landscape one: in the feed, on car and profile pages, in Me, and in the photos you're about to send
 - **v1.54.0** (25 Dec 2026): admins can change a live spot's car (points are worked out again) and add more blur to its photos, from the spot's page
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
 - **v1.49.0** (23 Dec 2026): the Lamborghini opening screen shows on every visit for anyone not signed in, not just the first. Links straight to a spot or page still open it. An opened car photo sits in a rounded box nearly the width of the phone, and closes with an X or a tap on the photo

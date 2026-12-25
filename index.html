@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"></noscript>
-    <link rel="stylesheet" href="styles.css?v=1.56.1">
+    <link rel="stylesheet" href="styles.css?v=1.57.0">
     <style>
         /* Frosted-glass login card */
         .glass-card {
@@ -38,14 +38,32 @@
         /* The login box sits at the bottom of its screen, so the cookie question moves to the top while it's showing */
         body:has(#view-login:not(.hidden)) #sptd-consent { top: calc(12px + env(safe-area-inset-top)); bottom: auto !important; }
         #login-rules summary::-webkit-details-marker { display: none; }
+
+        /* Feed cards take their shape from their photos (layoutCard sets data-kind once they load).
+           Phone: portrait 3:4, landscape 4:3, a mix takes the first photo's shape and swipes.
+           Computer: portrait 4:5 (a touch wider), landscape twice as wide (two columns) at the same height,
+           a mix the same wide box with every photo side by side, portraits at the left and right ends. */
+        .card-box { aspect-ratio: 4 / 3; overflow: hidden; }
+        [data-kind="portrait"] .card-box, [data-kind="mixed"][data-first="tall"] .card-box { aspect-ratio: 3 / 4; max-height: 80vh; }
+        .feed-photos img.odd { object-fit: contain; }
+        @media (min-width: 1024px) {
+            #feed-list { grid-auto-flow: dense; }
+            [data-kind="portrait"] .card-box { aspect-ratio: 4 / 5; max-height: none; }
+            #feed-list > [data-kind="landscape"], #feed-list > [data-kind="mixed"] { grid-column: span 2; }
+            [data-kind="landscape"] .card-box, [data-kind="mixed"][data-first] .card-box { aspect-ratio: 16 / 10; max-height: none; }
+            [data-kind="mixed"] .feed-photos { overflow: hidden; gap: 4px; scroll-snap-type: none; }
+            [data-kind="mixed"] .feed-photos > a { flex: var(--ar, 1) 1 0%; width: auto; min-width: 0; order: var(--ord, 0); }
+            [data-kind="mixed"] .feed-photos img, [data-kind="mixed"] .feed-photos img.odd { object-fit: cover; }
+            [data-kind="mixed"] .strip-arrow, [data-kind="mixed"] .photo-count { display: none !important; }
+        }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-    <link rel="icon" href="/favicon.ico?v=1.56.1" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.56.1">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.56.1">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.56.1">
+    <link rel="icon" href="/favicon.ico?v=1.57.0" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.57.0">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.57.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.57.0">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.56.1" defer></script>
+<script src="analytics.js?v=1.57.0" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-dvh overflow-hidden antialiased">
 
@@ -72,7 +90,7 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.56.1" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.57.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -136,7 +154,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.56.1" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.57.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -601,7 +619,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.56.1" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.57.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -749,7 +767,7 @@
         }
 
         const SITE = {
-            version: '1.56.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.57.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -856,9 +874,38 @@
             imgs.slice(1).forEach((img) => { if (img.naturalWidth) img.style.objectFit = isTall(img) !== tall ? 'contain' : ''; });
         }
         document.addEventListener('load', (e) => {
-            const box = e.target.tagName === 'IMG' && e.target.closest('[data-box]');
+            if (e.target.tagName !== 'IMG') return;
+            const card = e.target.closest('[data-card]');
+            if (card) { layoutCard(card); return; }
+            const box = e.target.closest('[data-box]');
             if (box) fitBox(box);
         }, true);
+        document.addEventListener('error', (e) => { const card = e.target.tagName === 'IMG' && e.target.closest('[data-card]'); if (card) layoutCard(card); }, true);
+
+        // Feed cards: shape the card from its photos (see the .card-box styles at the top). On a computer every photo of a
+        // card loads straight away, so a mix of portrait and landscape is spotted before you scroll to it.
+        const feedEager = () => matchMedia('(min-width: 1024px)').matches;
+        function layoutCard(card) {
+            const links = [...card.querySelectorAll('.feed-photos > a')];
+            const imgs = links.map((a) => a.querySelector('img'));
+            if (!imgs[0]?.naturalWidth) return;                       // the first photo sets the shape: wait for it
+            const loaded = imgs.filter((i) => i.naturalWidth);
+            const tall = loaded.map(isTall);
+            const kind = tall.every(Boolean) ? 'portrait' : tall.some(Boolean) ? 'mixed' : 'landscape';
+            const firstTall = isTall(imgs[0]);
+            card.dataset.kind = kind;
+            card.dataset.first = firstTall ? 'tall' : 'wide';
+            // Swiping on a phone: a photo the other way round from the box shows whole instead of cropped
+            imgs.forEach((i) => i.naturalWidth && i.classList.toggle('odd', isTall(i) !== firstTall));
+            // Side by side on a computer: each photo as wide as its shape needs, portraits at the two ends
+            let side = 0;
+            links.forEach((a, n) => {
+                const i = imgs[n];
+                if (!i.naturalWidth) return;
+                a.style.setProperty('--ar', (i.naturalWidth / i.naturalHeight).toFixed(3));
+                a.style.setProperty('--ord', kind === 'mixed' && isTall(i) ? (side++ % 2 ? 99 : -1) : 0);
+            });
+        }
 
         // ---------- Photos from storage (signed links, cached) ----------
         const urlCache = new Map();
@@ -1533,10 +1580,10 @@
             const by = userLink(s.username);
             const alt = esc(n.make + ' ' + n.model) + ' spotted in ' + esc(s.area);
             return `
-            <article class="flex flex-col bg-slate-800 rounded-2xl border-2 border-slate-600 overflow-hidden shadow-lg">
-                <div class="group relative aspect-[4/3] w-full bg-slate-700" data-box>
+            <article class="flex flex-col bg-slate-800 rounded-2xl border-2 border-slate-600 overflow-hidden shadow-lg" data-card>
+                <div class="card-box group relative w-full bg-slate-700">
                     <div class="feed-photos flex w-full h-full overflow-x-auto snap-x snap-mandatory hide-scrollbar" data-n="${urls.length}">
-                        ${urls.map((u, i) => `<a href="#s/${s.id}" class="block w-full h-full shrink-0 snap-center"><img src="${esc(u)}" alt="${alt}${urls.length > 1 ? ` (photo ${i + 1} of ${urls.length})` : ''}" loading="lazy" draggable="false" class="w-full h-full object-cover"></a>`).join('')}
+                        ${urls.map((u, i) => `<a href="#s/${s.id}" class="block w-full h-full shrink-0 snap-center"><img src="${esc(u)}" alt="${alt}${urls.length > 1 ? ` (photo ${i + 1} of ${urls.length})` : ''}" loading="${feedEager() ? 'eager' : 'lazy'}" draggable="false" class="w-full h-full object-cover"></a>`).join('')}
                     </div>
                     <div class="absolute inset-0 pointer-events-none">
                     <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/10">
@@ -1545,7 +1592,7 @@
                     ${s.first_spot ? '<div class="absolute top-3 right-3 bg-neon-green text-black px-3 py-1 rounded-lg font-display text-base uppercase tracking-wide">First spot</div>' : ''}
                     ${rarityBadge(s)}
                     ${urls.length > 1 ? `<button type="button" class="strip-arrow hidden lg:flex pointer-events-auto absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-black/60 border border-white/15 text-white text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-dir="-1" aria-label="Previous photo"><i class="ph ph-caret-left"></i></button><button type="button" class="strip-arrow hidden lg:flex pointer-events-auto absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full bg-black/60 border border-white/15 text-white text-xl opacity-0 group-hover:opacity-100 transition-opacity" data-dir="1" aria-label="Next photo"><i class="ph ph-caret-right"></i></button>` : ''}
-                    ${urls.length > 1 ? `<div class="absolute bottom-3 right-3 bg-black/60 px-2 py-0.5 rounded-full text-xs tabular-nums"><i class="ph ph-images"></i> <span class="photo-at">1</span>/${urls.length}</div>` : ''}
+                    ${urls.length > 1 ? `<div class="photo-count absolute bottom-3 right-3 bg-black/60 px-2 py-0.5 rounded-full text-xs tabular-nums"><i class="ph ph-images"></i> <span class="photo-at">1</span>/${urls.length}</div>` : ''}
                     </div>
                 </div>
                 <!-- Same size details on every card: one line for make and model, one row of facts, two lines kept for the caption (empty or not) -->
@@ -1702,6 +1749,7 @@
             const all = await photoUrls(data.flatMap((s) => s.photos), 'm');
             let at = 0;
             $('feed-list').insertAdjacentHTML('beforeend', data.map((s) => spotCard(s, all.slice(at, at += s.photos.length))).join(''));
+            $('feed-list').querySelectorAll('[data-card]:not([data-kind])').forEach(layoutCard);   // photos already saved by the browser may have loaded before this
             fillCardFacts();
             markLiked(data.map((s) => s.id));
             if (reset && !data.length && hasFilter()) { $('feed-empty-title').textContent = 'Nothing matches'; $('feed-empty-text').textContent = 'No spots with those filters yet. Try clearing one.'; }

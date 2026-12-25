@@ -3,10 +3,14 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.55.1 live)
+Last updated: 25 Dec 2026 (v1.56.0 live)
 
 ## David to do
 
+- [ ] **v1.56.0, Face ID sign-in with no email code (needs step 1)**:
+  1. Supabase → Authentication → Passkeys (supabase.com/dashboard/project/ucnqhcxsomfelpgmruhb/auth/passkeys): turn on **Enable Passkey authentication**. Display name `SPTD`, Relying Party ID `sptd.uk`, Origins `https://www.sptd.uk,https://sptd.uk`. Don't change the ID later: it would stop every saved Face ID working
+  2. Test on your phone: sign in by email, Me → Turn on Face ID, sign out, then tap Sign in with Face ID on the opening screen
+  3. Read the privacy page change (the Face ID paragraph)
 - [ ] **Check v1.55.0 on your phone**: the feed should load faster; open a spot, tap a photo, swipe, close it with the X
 - [ ] **v1.50.0, faster spotting (live 24 Dec, plate reading needs steps 1 and 2)**:
   1. Check the Plate Recognizer account can use Snapshot (plate reading) as well as Blur. Same token
@@ -39,6 +43,7 @@ Last updated: 25 Dec 2026 (v1.55.1 live)
 
 ## Done
 
+- **v1.56.0** (25 Dec 2026): Face ID (or fingerprint) signs spotters in with no email code once they've turned it on under Me, using Supabase's passkeys. Also unlocks the 30 minute lock. Privacy page updated
 - **v1.55.1** (25 Dec 2026): small copies switched on: database rule run, `sptd-blur` deployed, and the 21 older photos given copies. `npm run small-photos` now asks for the key instead of needing it typed into the command
 - **v1.55.0** (25 Dec 2026): the feed and grids load small copies of photos instead of the full ones (once the steps above are done). Icons no longer hold up the page loading. On a spot's page, tapping a photo opens it full screen with swiping, arrows and an X; arrows and a photo count on a computer too
 - **v1.54.2** (25 Dec 2026): feed cards are all the same size whatever the car: make and model on one line, one row of facts, room for two lines of caption, and cards side by side on a computer line up. Tiles in Me match too

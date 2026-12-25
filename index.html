@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"></noscript>
-    <link rel="stylesheet" href="styles.css?v=1.55.1">
+    <link rel="stylesheet" href="styles.css?v=1.56.0">
     <style>
         /* Frosted-glass login card */
         .glass-card {
@@ -40,12 +40,12 @@
         #login-rules summary::-webkit-details-marker { display: none; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-    <link rel="icon" href="/favicon.ico?v=1.55.1" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.55.1">
-    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.55.1">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.55.1">
+    <link rel="icon" href="/favicon.ico?v=1.56.0" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=1.56.0">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=1.56.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.56.0">
     <link rel="manifest" href="/site.webmanifest">
-<script src="analytics.js?v=1.55.1" defer></script>
+<script src="analytics.js?v=1.56.0" defer></script>
 </head>
 <body class="text-slate-100 flex justify-center h-dvh overflow-hidden antialiased">
 
@@ -72,7 +72,7 @@
                     <img src="Assets/spotted-lambo-portrait.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy">
                 </picture>
                 <video id="login-video" data-portrait="Assets/spotted-lambo-portrait-web.mp4" data-landscape="Assets/spotted-lambo-landscape-web.mp4" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000" muted playsinline preload="none"></video>
-                <img src="Assets/sptd-logo.webp?v=1.55.1" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
+                <img src="Assets/sptd-logo.webp?v=1.56.0" alt="" class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] max-w-5xl h-auto opacity-60" loading="lazy">
                 <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-slate-950/90"></div>
             </div>
 
@@ -88,6 +88,8 @@
                         </button>
                     </div>
                     <p id="login-error" class="hidden mt-2 text-sm text-red-400" role="alert"></p>
+                    <!-- Shown on phones and computers that can do it: signs in with Face ID (or fingerprint), no email code -->
+                    <button id="login-face" type="button" class="hidden w-full mt-2 items-center justify-center gap-2 glass-input rounded-xl px-4 py-3 text-white font-bold active:scale-95 transition-transform disabled:opacity-60"><i class="ph-fill ph-scan-smiley text-2xl text-neon-blue"></i><span class="face-signin">Sign in with Face ID</span></button>
                 </form>
 
                 <!-- Link Sent State -->
@@ -134,7 +136,7 @@
 
         <!-- MAIN APP HEADER -->
         <header id="main-header" class="safe-top pb-3 px-4 lg:py-4 lg:px-8 xl:px-10 gap-3 lg:gap-4 xl:gap-8 bg-slate-900/90 backdrop-blur-md z-30 sticky top-0 flex justify-between items-center border-b border-slate-800">
-            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.55.1" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
+            <a href="#feed" class="flex flex-col items-start gap-0.5 min-w-0 lg:flex-row lg:items-end lg:gap-2 lg:shrink-0" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.56.0" alt="SPTD" class="object-contain object-left lg:shrink-0 h-7 lg:h-9 xl:h-11 w-auto" width="109" height="28"><span id="app-version" class="leading-none lg:leading-normal text-[11px] lg:text-xs font-semibold text-slate-500 tabular-nums" title="Site version"></span></a>
             <!-- Desktop menu (laptop size and up; phones keep the bottom bar) -->
             <nav class="hidden lg:flex items-center gap-1 2xl:gap-2 flex-1" aria-label="Main">
                 <a href="#feed" id="dnav-feed" class="dnav-btn flex items-center gap-1.5 2xl:gap-2 px-2 xl:px-2.5 2xl:px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-colors font-display uppercase text-xl xl:text-2xl"><i class="hidden xl:inline ph-fill ph-house"></i>Feed</a>
@@ -435,7 +437,7 @@
                     <a href="#events" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white">Events</a>
                     <a href="#shop" class="w-full flex items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white">Shop</a>
                     <button type="button" id="btn-rename" class="w-full flex flex-col items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white disabled:opacity-60">Change spotter name<span id="rename-when" class="hidden font-sans normal-case tracking-normal text-sm text-slate-400 mt-1"></span></button>
-                    <button type="button" id="btn-faceid" class="hidden w-full flex-col items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white"><span id="faceid-title" class="face-label">Unlock with Face ID</span><span id="faceid-note" class="font-sans normal-case tracking-normal text-sm text-slate-400 mt-1">Come back in with a glance, instead of signing in again</span></button>
+                    <button type="button" id="btn-faceid" class="hidden w-full flex-col items-center justify-center bg-slate-800 border-2 border-slate-600 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide text-white"><span id="faceid-title">Turn on Face ID</span><span id="faceid-note" class="font-sans normal-case tracking-normal text-sm text-slate-400 mt-1">Sign in with a glance next time, no email code</span></button>
                     <button type="button" onclick="logout()" class="w-full flex items-center justify-center lg:bg-slate-800 border-2 border-slate-600 text-slate-300 rounded-xl py-4 lg:py-3 font-display uppercase text-2xl lg:text-xl tracking-wide">Log out</button>
                     <p class="text-center text-xs text-slate-500 pt-2"><a href="terms.html" class="underline">Terms</a> · <a href="privacy.html" class="underline">Privacy</a> · <a href="cookies.html" class="underline">Cookies</a></p>
                 </div>
@@ -494,7 +496,7 @@
                     <h2 class="font-display uppercase text-3xl lg:text-5xl tracking-wide">FAQs</h2>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">Can I use Face ID?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
-                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Yes, once you're signed in. Go to <b>Me</b> and tap "Unlock with Face ID" (or fingerprint on Android). After 30 minutes away, SPTD locks instead of signing you out, and a glance opens it again. Your face never leaves your phone.</p>
+                        <p class="px-4 pb-4 lg:px-6 lg:pb-6 -mt-1 text-base lg:text-xl lg:leading-relaxed text-slate-300 leading-relaxed">Yes. Sign in with your email the first time, then go to <b>Me</b> and tap "Turn on Face ID" (or fingerprint on Android). From then on, tap <b>Sign in with Face ID</b> on the opening screen: no email code. After 30 minutes away, SPTD locks instead of signing you out, and a glance opens it again. Your face never leaves your phone.</p>
                     </details>
                     <details class="group bg-slate-900 border-2 border-slate-600 rounded-xl open:border-neon-blue">
                         <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-4 py-4 lg:px-6 lg:py-5 text-lg lg:text-2xl font-bold">Can I finish a spot later?<span class="font-display text-3xl leading-none text-neon-blue transition-transform group-open:rotate-45">+</span></summary>
@@ -599,7 +601,7 @@
                 <div class="lg:max-w-7xl lg:mx-auto lg:px-10 flex flex-col gap-6 lg:gap-2">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div class="lg:flex lg:items-center lg:gap-4">
-                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.55.1" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
+                            <a href="#feed" class="inline-block" aria-label="SPTD home"><img src="Assets/sptd-logo.webp?v=1.56.0" alt="SPTD" class="h-8 lg:h-6 w-auto" width="124" height="32"></a>
                             <p class="text-sm text-slate-400 mt-2 lg:hidden">The best cars on UK streets, spotted by you.</p>
                             <a href="https://dpaul.studio" target="_blank" rel="noopener" class="hidden lg:inline text-sm text-slate-300 hover:text-white">A <b class="text-white">dPaul</b> site · see more at <span class="text-neon-blue font-bold">dpaul.studio</span> <i class="ph ph-arrow-up-right align-middle"></i></a>
                         </div>
@@ -713,7 +715,8 @@
         // The anon key is safe in the browser; data is protected by Row Level Security.
         const SUPABASE_URL = 'https://ucnqhcxsomfelpgmruhb.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjbnFoY3hzb21mZWxwZ21ydWhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTY0MjEsImV4cCI6MjEwMDQ3MjQyMX0.GLjovp90NfWhl9tHgqF4B1nc4xAekLbOBGudrU9OIK0';
-        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // passkey: Supabase's own Face ID sign-in (beta, needs supabase-js 2.105+). Switched on in Supabase → Authentication → Passkeys
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { experimental: { passkey: true } } });
 
         // Rarity tiers: the rarer the car, the more points (database: 20261219b_sptd_rarity.sql)
         const RARITY = {
@@ -746,7 +749,7 @@
         }
 
         const SITE = {
-            version: '1.55.1',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
+            version: '1.56.0',   // bump on every change: patch for fixes, minor for new features (see CLAUDE.md)
             url: 'https://www.sptd.uk/',
             collection: 'https://carbonography.co.uk/gallery/',
             bucket: 'sptd-spots',
@@ -1286,6 +1289,23 @@
 
         async function logout() { await sb.auth.signOut(); }
 
+        // "Sign in with Face ID" on the opening screen: no email, the phone picks the account
+        const loginFace = $('login-face');
+        (async () => { try { if (window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()) show(loginFace, 'flex'); } catch (e) {} })();
+        loginFace.addEventListener('click', async () => {
+            hide(loginError);
+            loginFace.disabled = true;
+            try { await faceSignIn(); }
+            catch (e) {
+                if (!faceCancelled(e)) {
+                    loginError.textContent = e?.code === 'passkey_disabled' ? 'Face ID sign-in isn\'t switched on yet. Use your email for now.'
+                        : 'Face ID isn\'t set up for SPTD on this phone yet. Sign in with your email, then turn it on under Me.';
+                    show(loginError);
+                }
+            }
+            loginFace.disabled = false;
+        });
+
         if (window.location.hash.includes('access_token') || window.location.search.includes('code=')) {
             openLogin(); show(loginLoader, 'flex');
         }
@@ -1313,14 +1333,18 @@
         }
         function checkIdle() { if (user && idleTooLong() && !locked) faceCred() ? lockApp() : idleSignOut(); }
 
-        // ---------- Face ID unlock (passkey on this phone) ----------
-        // Signing in is still by emailed code. Once signed in, a spotter can turn this on under Me: then, after 30 minutes
-        // away, SPTD locks instead of signing them out, and Face ID (or a fingerprint) opens it again.
-        // The face scan never leaves the phone: the phone only says yes or no. Nothing about it is sent to us.
+        // ---------- Face ID (a passkey, kept by Supabase Auth) ----------
+        // The first sign-in is by emailed code. Then a spotter turns this on under Me, and from then on "Sign in with Face ID"
+        // on the opening screen signs them in with no code, on this phone (and their other Apple devices, through iCloud Keychain).
+        // After 30 minutes away SPTD locks instead of signing them out, and Face ID opens it again.
+        // The face scan never leaves the phone: the phone only signs a one-off challenge. Nothing about the face is sent anywhere.
+        // Older phones set up before v1.56.0 have a local-only key ({ uid, id } with no server: true): it still unlocks the
+        // lock screen, and the Me button offers to upgrade it.
         const FACE_KEY = 'sptd-faceid', FACE_ASKED = 'sptd-faceid-asked';
         const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
         const faceWord = isApple ? 'Face ID' : 'fingerprint or face';
         document.querySelectorAll('.face-label').forEach((e) => (e.textContent = `Unlock with ${faceWord}`));
+        document.querySelectorAll('.face-signin').forEach((e) => (e.textContent = `Sign in with ${faceWord}`));
         let locked = false;
         const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
         const unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
@@ -1329,17 +1353,29 @@
         async function faceAvailable() {
             try { return !!window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) { return false; }
         }
+        const faceServer = () => !!faceCred()?.server;
+        // Turn on: register a passkey with Supabase for this account
         async function faceTurnOn() {
-            const cred = await navigator.credentials.create({ publicKey: {
-                challenge: randomBytes(32),
-                rp: { name: 'SPTD', id: location.hostname },
-                user: { id: new TextEncoder().encode(user.id), name: user.email || 'spotter', displayName: profile?.username || user.email || 'Spotter' },
-                pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-                authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
-                timeout: 60000,
-            } });
-            localStorage.setItem(FACE_KEY, JSON.stringify({ uid: user.id, id: b64(cred.rawId) }));
+            const { error } = await sb.auth.registerPasskey();
+            if (error) throw error;
+            localStorage.setItem(FACE_KEY, JSON.stringify({ uid: user.id, server: true }));
         }
+        // Turn off: remove this account's passkeys from Supabase, so Face ID can't sign in to it any more
+        async function faceTurnOff() {
+            if (faceServer()) {
+                const { data } = await sb.auth.passkey.list();
+                for (const k of data || []) await sb.auth.passkey.delete({ passkeyId: k.id });
+            }
+            localStorage.removeItem(FACE_KEY);
+        }
+        // Sign in (or unlock) with Face ID. Supabase checks it and starts a session; returns true if it worked
+        async function faceSignIn() {
+            const { data, error } = await sb.auth.signInWithPasskey();
+            if (error) throw error;
+            if (data?.user) localStorage.setItem(FACE_KEY, JSON.stringify({ uid: data.user.id, server: true }));
+            return !!data?.session;
+        }
+        const faceCancelled = (e) => e?.name === 'NotAllowedError' || e?.name === 'AbortError' || /cancel|not allowed|abort/i.test(e?.message || '');
         async function faceCheck() {
             const f = faceCred();
             if (!f) return false;
@@ -1352,31 +1388,38 @@
         async function renderFaceBtn() {
             const btn = $('btn-faceid');
             if (!user || !(await faceAvailable())) { hide(btn, 'flex'); return; }
-            const on = !!faceCred();
-            $('faceid-title').textContent = on ? `${faceWord} unlock is on` : `Unlock with ${faceWord}`;
-            $('faceid-note').textContent = on ? 'Tap to turn it off' : 'Come back in with a glance, instead of signing in again';
+            const on = faceServer(), old = !!faceCred() && !on;
+            $('faceid-title').textContent = on ? `${faceWord} is on` : old ? `Update ${faceWord}` : `Turn on ${faceWord}`;
+            $('faceid-note').textContent = on ? 'Signs you in with no email code. Tap to turn it off'
+                : old ? 'So it signs you in too, with no email code' : 'Sign in with a glance next time, no email code';
             show(btn, 'flex');
         }
         $('btn-faceid').addEventListener('click', async () => {
-            if (faceCred()) {
-                if (!confirm(`Turn off ${faceWord} unlock? You'll be signed out after 30 minutes away again.`)) return;
-                localStorage.removeItem(FACE_KEY); renderFaceBtn(); toast(`${faceWord} unlock is off`); return;
+            if (faceServer()) {
+                if (!confirm(`Turn off ${faceWord}? You'll sign in with an email code again, and be signed out after 30 minutes away.`)) return;
+                try { await faceTurnOff(); toast(`${faceWord} is off`); } catch (e) { toast(`Couldn't turn off ${faceWord}. Try again`, true); }
+                renderFaceBtn(); return;
             }
-            try { await faceTurnOn(); toast(`${faceWord} unlock is on`); }
-            catch (e) { if (e?.name !== 'NotAllowedError' && e?.name !== 'AbortError') toast(`Couldn't turn on ${faceWord} on this phone`, true); }
+            try { await faceTurnOn(); toast(`${faceWord} is on: use it to sign in next time`); }
+            catch (e) {
+                if (faceCancelled(e)) {}
+                else if (e?.code === 'webauthn_credential_exists') { localStorage.setItem(FACE_KEY, JSON.stringify({ uid: user.id, server: true })); toast(`${faceWord} is already set up on this phone`); }
+                else if (e?.code === 'passkey_disabled') toast(`${faceWord} sign-in isn't switched on yet`, true);
+                else toast(`Couldn't turn on ${faceWord} on this phone`, true);
+            }
             renderFaceBtn();
         });
         function lockApp() { locked = true; show($('view-lock'), 'flex'); }
         function unlockApp() { locked = false; hide($('view-lock'), 'flex'); markActive(true); }
         $('lock-unlock').addEventListener('click', async () => {
-            try { if (await faceCheck()) unlockApp(); }
-            catch (e) { if (e?.name !== 'NotAllowedError' && e?.name !== 'AbortError') toast('That didn\'t work. Try again, or sign out.', true); }
+            try { if (faceServer() ? await faceSignIn() : await faceCheck()) unlockApp(); }
+            catch (e) { if (!faceCancelled(e)) toast('That didn\'t work. Try again, or sign out.', true); }
         });
         $('lock-signout').addEventListener('click', async () => { locked = false; hide($('view-lock'), 'flex'); await idleSignOut(); });
         // Once, after signing in on a phone that can do it, point them at the setting
         async function maybeOfferFace() {
             try { if (localStorage.getItem(FACE_ASKED) || faceCred() || !matchMedia('(pointer: coarse)').matches || !(await faceAvailable())) return; localStorage.setItem(FACE_ASKED, '1'); } catch (e) { return; }
-            setTimeout(() => toast(`Tip: turn on ${faceWord} unlock under Me`), 2500);
+            setTimeout(() => toast(`Tip: turn on ${faceWord} under Me, and skip the email code next time`), 2500);
         }
         ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => addEventListener(ev, () => markActive(), { passive: true, capture: true }));
         setInterval(checkIdle, 60000);

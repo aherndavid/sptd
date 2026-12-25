@@ -3,7 +3,7 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.52.0 live, v1.53.0 waiting)
+Last updated: 25 Dec 2026 (v1.54.0 live)
 
 ## David to do
 
@@ -13,7 +13,8 @@ Last updated: 25 Dec 2026 (v1.52.0 live, v1.53.0 waiting)
   3. Read the privacy page changes (sections 3, 4 and 5)
   4. Test on a real phone: take photos, plate fills in, save a few, close the app, come back, send
 - [ ] **Test Face ID on your phone**: Me → Unlock with Face ID, then come back after 30 minutes
-- [ ] **v1.53.0, car check for every spotter (built, NOT live yet)**: say yes to pushing it. Then:
+- [ ] **Test editing a live spot (v1.54.0)**: open a live spot → Edit this spot (admin), then try changing the car and adding blur
+- [ ] **v1.53.0, car check for every spotter (page live 25 Dec, needs steps 1 and 2)**:
   1. Supabase SQL editor: paste and run `supabase/migrations/20261225_sptd_car_checks.sql` (the daily limit: 30 checks per spotter)
   2. Supabase → Edge Functions → `sptd-identify`: paste in the new `supabase/functions/sptd-identify/index.ts` and deploy
   3. Once live: `npm run log -- "1.53.0" "Spotting" "Not sure what car it is? SPTD checks it from your photos, and an admin double-checks before it goes live"`
@@ -37,6 +38,7 @@ Last updated: 25 Dec 2026 (v1.52.0 live, v1.53.0 waiting)
 
 ## Done
 
+- **v1.54.0** (25 Dec 2026): admins can change a live spot's car (points are worked out again) and add more blur to its photos, from the spot's page
 - **v1.37.3** (22 Dec 2026, needs the function redeployed): `sptd-blur` takes in the whole photo before replying, so its errors reach the page instead of hanging it. File size was not the cause of the stuck blur
 - **v1.49.0** (23 Dec 2026): the Lamborghini opening screen shows on every visit for anyone not signed in, not just the first. Links straight to a spot or page still open it. An opened car photo sits in a rounded box nearly the width of the phone, and closes with an X or a tap on the photo
 - **v1.48.1** (23 Dec 2026): sign-in box moved up, and the page now fits the visible screen on phones so the bottom isn't cut off. Browser tab and home screen icons are the slanted SPTD logo on black

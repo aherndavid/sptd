@@ -3,21 +3,14 @@
 What needs doing, what we're waiting for, and what's next. Claude checks this at the start of each session and keeps it up to date.
 Note: GitHub Pages publishes every file in this repo, so this list is public at sptd.uk/TODO.md. Never put keys, passwords or private details here.
 
-Last updated: 25 Dec 2026 (v1.61.3 live)
+Last updated: 25 Dec 2026 (v1.62.0 live)
 
 ## David to do
 
 - [ ] **Check v1.55.0 on your phone**: the feed should load faster; open a spot, tap a photo, swipe, close it with the X
-- [ ] **v1.50.0, faster spotting (live 24 Dec, plate reading needs steps 1 and 2)**:
-  1. Check the Plate Recognizer account can use Snapshot (plate reading) as well as Blur. Same token
-  2. Supabase → Edge Functions → `sptd-plate`: paste in the new `supabase/functions/sptd-plate/index.ts` and deploy (needs `DVLA_API_KEY` and `PLATE_RECOGNIZER_TOKEN` in Secrets). Optional: `PLATE_MMC=1` if you pay for Plate Recognizer's make and model add-on, so the model fills in too
-  3. Read the privacy page changes (sections 3, 4 and 5)
-  4. Test on a real phone: take photos, plate fills in, save a few, close the app, come back, send
+- [ ] **Test spotting on a real phone**: take photos, plate fills in make, colour and year, try "Not sure what car it is?", save a few, close the app, come back, send. `sptd-plate`, `sptd-identify` and the car check database step were deployed 25 Dec
 - [ ] **Test editing a live spot (v1.54.0)**: open a live spot → Edit this spot (admin), then try changing the car and adding blur
-- [ ] **v1.53.0, car check for every spotter (page live 25 Dec, needs steps 1 and 2)**:
-  1. Supabase SQL editor: paste and run `supabase/migrations/20261225_sptd_car_checks.sql` (the daily limit: 30 checks per spotter)
-  2. Supabase → Edge Functions → `sptd-identify`: paste in the new `supabase/functions/sptd-identify/index.ts` and deploy
-  3. Once live: `npm run log -- "1.53.0" "Spotting" "Not sure what car it is? SPTD checks it from your photos, and an admin double-checks before it goes live"`
+- [ ] **v1.62.0, dream cars**: run `supabase/migrations/20261225c_sptd_dream_cars.sql` in the Supabase SQL editor. The section stays hidden until then
 
 ## Waiting for
 
@@ -42,6 +35,7 @@ Last updated: 25 Dec 2026 (v1.61.3 live)
 
 ## Done
 
+- **v1.62.0** (25 Dec 2026): top three dream cars. Pick them from the car list under Me, and they show on your spotter page with a link to each fact sheet
 - **v1.61.3** (25 Dec 2026): new front and back photos for the men's tee. All the clothes photos are in
 - **v1.61.2** (25 Dec 2026): acid wash tee has a back photo and a sharper front, and the ladies sweatshirt has a sharper back
 - **v1.61.1** (25 Dec 2026): new, sharper front and back photos for the men's sweatshirt
